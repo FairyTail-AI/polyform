@@ -1,6 +1,7 @@
 from typing import Type
 
 from sqlalchemy.orm import Session
+
 from models import User, UserRole
 
 
@@ -9,8 +10,10 @@ class UserService:
         """Initializes User service on given database session"""
         self.session = session
 
-    def get_by_id(self, id: str) -> Type[User] | None:
-        instance = self.session.query(User).filter(User.id == id).first()
+    def get_by_pk(self, user_id: str) -> Type[User] | None:
+        instance = (
+            self.session.query(User).filter(User.user_id == user_id).first()
+        )
 
         return instance
 
@@ -30,7 +33,7 @@ class UserService:
         return instance
 
     def update_password(self, user_id: str, hashed_password: str):
-        instance = self.get_by_id(user_id)
+        instance = self.get_by_pk(user_id)
         instance.hashed_password = hashed_password
 
         self.session.commit()

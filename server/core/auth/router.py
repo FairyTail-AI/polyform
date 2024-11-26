@@ -27,7 +27,7 @@ def send_otp(payload: SendOTP, db: Session = Depends(get_db)):
 
     if user is not None:
         user_service(db).update_password(
-            user_id=user.id, hashed_password=hashed_password
+            user_id=user.user_id, hashed_password=hashed_password
         )
     else:
         user = user_service(db).create(
@@ -56,7 +56,7 @@ def login(
 
     # TODO extract this logic to verify endpoint
     if not user.is_active or not user.is_verified:
-        instance = db.query(User).filter(User.id == user.id).first()
+        instance = db.query(User).filter(User.user_id == user.user_id).first()
         instance.is_active = True
         instance.is_verified = True
 

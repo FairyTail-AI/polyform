@@ -1,64 +1,32 @@
-# import enum
 import uuid
 
 from pydantic import computed_field
-from sqlalchemy import UUID, Boolean, Enum, String
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import UUID, Boolean, String
+from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
-
-
-# class UserRole(enum.Enum):
-#     TOURIST = "tourist"
-#     COMPANY = "company"
-#     ADMIN = "admin"
 
 
 class User(Base):
     __tablename__ = "user"
 
-    id: Mapped[UUID] = mapped_column(
+    user_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
-    # phone: Mapped[str] = mapped_column(String, unique=True, index=True)
     hashed_password: Mapped[str] = mapped_column(String(length=1024))
-    # role = mapped_column(Enum(UserRole, name="user_role_enum"), nullable=False)
 
-    avatar: Mapped[str] = mapped_column(String, nullable=True)
     first_name: Mapped[str] = mapped_column(String, nullable=False)
     last_name: Mapped[str] = mapped_column(String, nullable=False)
-    email: Mapped[str] = mapped_column(String(length=320), nullable=True)
+    email: Mapped[str] = mapped_column(
+        String(length=320), nullable=True, unique=True
+    )
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=False)
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     is_superuser: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    # # One-to-Many -> User-Entity[]
-    # entities = relationship(
-    #     "Entity",
-    #     primaryjoin="User.id == Entity.owner_id",
-    #     back_populates="owner",
-    #     uselist=True,
-    # )
-
-    # # One-to-Many -> User-Review[]
-    # reviews = relationship(
-    #     "Review",
-    #     primaryjoin="User.id == Review.reviewer_id",
-    #     back_populates="reviewer",
-    #     uselist=True,
-    # )
-
-    # # One-to-Many -> User-Booking[]
-    # bookings = relationship(
-    #     "Booking",
-    #     primaryjoin="User.id == Booking.guest_id",
-    #     back_populates="guest",
-    #     uselist=True,
-    # )
-
     def __str__(self):
-        return f"{self.phone}, {self.full_name}"
+        return f"{self.email}, {self.full_name}"
 
     @computed_field
     @property
