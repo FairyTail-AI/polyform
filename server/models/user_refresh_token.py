@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 class UserRefreshToken(Base):
     """Model for storing refresh tokens"""
 
-    __tablename__ = "refresh_token"
+    __tablename__ = "user_refresh_token"
 
     refresh_token_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, primary_key=True, default=uuid.uuid4
