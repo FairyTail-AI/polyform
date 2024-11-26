@@ -15,6 +15,7 @@ from sqlalchemy.orm import (
 )
 
 from config import DB_HOST, DB_NAME, DB_PASS, DB_PORT, DB_USER
+from crud_base import CRUDBase
 
 SYNC_SQLALCHEMY_DATABASE_URL = (
     f"postgresql+psycopg2://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
@@ -47,7 +48,31 @@ class Base(DeclarativeBase):
         TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow
     )
 
-    pass
+    @classmethod
+    def __declare_last__(cls):
+        for key, column in cls.__table__.columns.items():
+            if column.nullable is None:
+                column.nullable = False
+
+    # Add CRUD class methods directly to the Base
+    @classmethod
+    def crud(cls, db: Session):
+        """
+        Factory method to create a CRUD instance for this specific model
+
+        Usage:
+            user_crud = User.crud(db)
+            user = user_crud.create(obj_in=user_data)
+        """
+        return CRUDBase(cls, db)
+
+    def to_dict(self):
+        """
+        Convert SQLAlchemy model instance to dictionary
+
+        Useful for serialization and logging
+        """
+        return {c.name: getattr(self, c.name) for c in self.__table__.columns}
 
 
 # DB Utilities
