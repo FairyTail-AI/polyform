@@ -1,35 +1,30 @@
-from typing import Optional
-from uuid import UUID
+from datetime import datetime
 
-from pydantic import BaseModel
-
-
-class SendOTP(BaseModel):
-    phone: str
+from pydantic import BaseModel, EmailStr, constr
 
 
-class UserCreate(BaseModel):
-    phone: str
-    role: str
-    hashed_password: str
+class UserRegistration(BaseModel):
+    email: EmailStr
+    password: constr(min_length=8)
+    first_name: str
+    last_name: str
 
 
-class AuthToken(BaseModel):
+class EmailVerification(BaseModel):
+    token: str
+
+
+class RegistrationResponse(BaseModel):
+    message: str
+    email: str
+
+
+class TokenResponse(BaseModel):
     access_token: str
-    token_type: str
+    refresh_token: str
+    token_type: str = "bearer"
+    expires_at: datetime
 
 
-class UserMeRead(BaseModel):
-    user_id: UUID
-
-    full_name: Optional[str]
-    first_name: Optional[str]
-    last_name: Optional[str]
-
-    is_active: bool
-    is_superuser: bool
-    is_verified: bool
-    is_ready_to_use: bool
-
-    class Config:
-        from_attributes = True
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str

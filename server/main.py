@@ -12,7 +12,8 @@ app_configs = {"title": "EazyForm API"}
 
 if ENVIRONMENT == "production":
     app_configs["openapi_url"] = None
-    origins = ["https://trip-tip-web-pzcvo.ondigitalocean.app"]
+    # TODO add prod url
+    origins = []
 else:
     origins = [
         "http://localhost",
@@ -33,13 +34,13 @@ add_pagination(app)
 admin = Admin(
     app=app,
     engine=sync_engine,
-    title="EazyForm AI",
+    title="EazyForms",
     authentication_backend=authentication_backend,
 )
 
 # Admin
 admin.add_view(UserAdmin)
 
-API_V1_PREFIX = "/api/v1"
+API_PREFIX = "/api"
 
-app.include_router(auth_router, prefix=API_V1_PREFIX)
+app.include_router(auth_router, prefix=API_PREFIX)

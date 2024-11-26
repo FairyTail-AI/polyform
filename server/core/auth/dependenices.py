@@ -1,53 +1,44 @@
-from typing import Annotated
+from typing import Annotated, Type
 
-import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jwt import InvalidTokenError
-from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 from core.auth.user_manager import UserManager
+from core.auth.user_service import UserService
+from database import get_db
 from models import User
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/v1/auth/login")
-
-
-class TokenData(BaseModel):
-    username: str | None = None
-
-
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 user_manager = UserManager()
 
 
-async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
+async def get_current_user(
+    token: Annotated[str, Depends(oauth2_scheme)],
+    db: Session = Depends(get_db),
+) -> Type[User]:
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Не удалось подтвердить учетные данные",
+        detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
-    try:
-        payload = jwt.decode(
-            token, user_manager.SECRET_KEY, algorithms=[user_manager.ALGORITHM]
-        )
-        username: str = payload.get("sub")
-        if username is None:
-            raise credentials_exception
-        token_data = TokenData(username=username)
-    except InvalidTokenError:
+
+    email = user_manager.verify_token(token)
+    if email is None:
         raise credentials_exception
-    user = user_manager.get_user_by_email(username=token_data.username)
+
+    user = UserService(db).get_by_email(email)
     if user is None:
         raise credentials_exception
+
     return user
 
 
 async def get_current_active_user(
-    current_user: Annotated[User, Depends(get_current_user)],
-):
+    current_user: Annotated[User, Depends(get_current_user)]
+) -> User:
     if not current_user.is_active:
-        raise HTTPException(
-            status_code=400, detail="Пользователь не активирован"
-        )
+        raise HTTPException(status_code=400, detail="Inactive user")
     return current_user
 
 

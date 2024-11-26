@@ -1,13 +1,20 @@
 import uuid
+from typing import TYPE_CHECKING, List
 
 from pydantic import computed_field
 from sqlalchemy import UUID, Boolean, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
 
+if TYPE_CHECKING:
+    # Import only the type annotation, not the class itself
+    from models.user_refresh_token import UserRefreshToken
+
 
 class User(Base):
+    """User model for authentication and authorization"""
+
     __tablename__ = "user"
 
     user_id: Mapped[UUID] = mapped_column(
@@ -24,6 +31,11 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=False)
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     is_superuser: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    # Relationships
+    refresh_tokens: Mapped[List["UserRefreshToken"]] = relationship(
+        "UserRefreshToken", back_populates="user", cascade="all, delete-orphan"
+    )
 
     def __str__(self):
         return f"{self.email}, {self.full_name}"

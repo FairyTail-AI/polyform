@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import AsyncGenerator
 
-from sqlalchemy import TIMESTAMP, create_engine
+from sqlalchemy import DateTime, create_engine
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import (
     DeclarativeBase,
+    Mapped,
     Session,
     mapped_column,
     sessionmaker,
@@ -43,9 +44,15 @@ async_session = async_sessionmaker(async_engine, expire_on_commit=False)
 
 
 class Base(DeclarativeBase):
-    created_at = mapped_column(TIMESTAMP, default=datetime.utcnow)
-    updated_at = mapped_column(
-        TIMESTAMP, default=datetime.utcnow, onupdate=datetime.utcnow
+    """Base class for all models with UTC DateTime fields"""
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=datetime.utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
     )
 
     @classmethod

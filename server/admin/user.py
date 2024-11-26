@@ -40,9 +40,8 @@ authentication_backend = AdminAuth(secret_key="...")
 
 class UserAdmin(ModelView, model=User):
     column_list = [
-        User.id,
-        User.phone,
-        User.role,
+        User.user_id,
+        User.email,
         User.is_active,
         User.is_verified,
         User.is_superuser,
@@ -52,7 +51,7 @@ class UserAdmin(ModelView, model=User):
     column_searchable_list = [
         User.first_name,
         User.last_name,
-        User.phone,
+        User.email,
     ]
     column_sortable_list = [
         User.created_at,
