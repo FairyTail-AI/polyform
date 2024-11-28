@@ -1,9 +1,10 @@
 import uuid
 
-from sqlalchemy import Column, String, Boolean, UUID, ForeignKey
+from sqlalchemy import UUID, Boolean, Column, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+
 
 class FlowSettings(Base):
     __tablename__ = "flow_settings"

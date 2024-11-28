@@ -7,9 +7,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
 
-if TYPE_CHECKING:
-    # Import only the type annotation, not the class itself
-    from models.user_refresh_token import UserRefreshToken
+# if TYPE_CHECKING:
+#     # Import only the type annotation, not the class itself
+#     from models.user_refresh_token import UserRefreshToken
 
 
 class User(Base):

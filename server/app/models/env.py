@@ -8,11 +8,10 @@ import alembic_postgresql_enum
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+# Import all models here
+from app.models import *
 from config import DB_HOST, DB_NAME, DB_PASS, DB_PORT, DB_USER
 from database import Base
-
-# Import all models here
-from models import *
 
 # this makes to see use env variables in src folder
 sys.path.append(os.path.join(sys.path[0], "src"))

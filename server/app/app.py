@@ -1,0 +1,59 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi_pagination import add_pagination
+
+from app.dependencies.user import auth_backend, fastapi_users
+from app.schemas import UserCreate, UserRead, UserUpdate
+from config import ENVIRONMENT
+
+app_configs = {"title": "EazyForm API"}
+
+if ENVIRONMENT == "production":
+    app_configs["openapi_url"] = None
+    # TODO add prod url
+    origins = []
+else:
+    origins = [
+        "http://localhost",
+        "http://localhost:3000",
+    ]
+app = FastAPI(**app_configs)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# third-party apps
+add_pagination(app)
+
+# routes
+
+app.include_router(
+    fastapi_users.get_auth_router(auth_backend),
+    prefix="/auth/jwt",
+    tags=["auth"],
+)
+app.include_router(
+    fastapi_users.get_register_router(UserRead, user_create_schema=UserCreate),
+    prefix="/auth",
+    tags=["auth"],
+)
+app.include_router(
+    fastapi_users.get_reset_password_router(),
+    prefix="/auth",
+    tags=["auth"],
+)
+app.include_router(
+    fastapi_users.get_verify_router(UserRead),
+    prefix="/auth",
+    tags=["auth"],
+)
+app.include_router(
+    fastapi_users.get_users_router(UserRead, UserUpdate),
+    prefix="/users",
+    tags=["users"],
+)
