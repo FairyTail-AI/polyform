@@ -2,9 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi_pagination import add_pagination
 
-from app.dependencies.user import auth_backend, fastapi_users
+from app.dependencies.user import (
+    auth_backend,
+    fastapi_users,
+    google_oauth_client,
+)
 from app.schemas import UserCreate, UserRead, UserUpdate
-from config import ENVIRONMENT
+from config import AUTH_SECRET_KEY, ENVIRONMENT
 
 app_configs = {"title": "EazyForm API"}
 
@@ -56,4 +60,14 @@ app.include_router(
     fastapi_users.get_users_router(UserRead, UserUpdate),
     prefix="/users",
     tags=["users"],
+)
+app.include_router(
+    fastapi_users.get_oauth_router(
+        google_oauth_client,
+        auth_backend,
+        AUTH_SECRET_KEY,
+        associate_by_email=True,
+    ),
+    prefix="/auth/google",
+    tags=["auth"],
 )

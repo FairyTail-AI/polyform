@@ -8,12 +8,18 @@ from fastapi_users.authentication import (
     JWTStrategy,
 )
 from fastapi_users.db import SQLAlchemyUserDatabase
+from httpx_oauth.clients.google import GoogleOAuth2
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.managers.user import UserManager
 from app.models import User
 from app.models.oauth_account import OAuthAccount
-from config import AUTH_SECRET_KEY, ENVIRONMENT
+from config import (
+    AUTH_SECRET_KEY,
+    ENVIRONMENT,
+    OAUTH_GOOGLE_CLIENT_ID,
+    OAUTH_GOOGLE_CLIENT_SECRET,
+)
 from database import get_async_session
 
 
@@ -31,7 +37,6 @@ def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
     return JWTStrategy(secret=AUTH_SECRET_KEY, lifetime_seconds=3600)
 
 
-# bearer_transport = BearerTransport(tokenUrl="auth/jwt/login")
 cookie_transport = CookieTransport(
     cookie_max_age=3600,
     cookie_httponly=True,
@@ -51,3 +56,7 @@ auth_backend = AuthenticationBackend(
 fastapi_users = FastAPIUsers[User, uuid.UUID](get_user_manager, [auth_backend])
 
 current_active_user = fastapi_users.current_user(active=True)
+
+google_oauth_client = GoogleOAuth2(
+    OAUTH_GOOGLE_CLIENT_ID, OAUTH_GOOGLE_CLIENT_SECRET
+)

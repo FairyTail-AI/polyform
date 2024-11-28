@@ -2,8 +2,9 @@ import uuid
 
 from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTableUUID
 from sqlalchemy import UUID, Boolean, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.models.oauth_account import OAuthAccount
 from database import Base
 
 
@@ -29,4 +30,7 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     )
     is_verified: Mapped[bool] = mapped_column(
         Boolean, default=False, nullable=False
+    )
+    oauth_accounts: Mapped[list[OAuthAccount]] = relationship(
+        "OAuthAccount", lazy="joined"
     )
