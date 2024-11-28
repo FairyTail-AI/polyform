@@ -1,10 +1,10 @@
 "use client"
 
-import {Blocks, CalendarDays, Home, SendToBack, Settings, UsersRound} from "lucide-react"
+import {Home, SendToBack, Settings} from "lucide-react"
 
 import {
   Sidebar,
-  SidebarContent,
+  SidebarContent, SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -13,6 +13,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import {usePathname} from "next/navigation";
+import {useAuth} from "@/context/auth-context";
+import {NavUser} from "@/components/nav-user";
 
 // Menu items.
 const items = [
@@ -21,16 +23,6 @@ const items = [
     url: "/dashboard",
     icon: Home,
   },
-  // {
-  //   title: "Schedule",
-  //   url: "/schedule",
-  //   icon: CalendarDays,
-  // },
-  // {
-  //   title: "Posts",
-  //   url: "/posts",
-  //   icon: Blocks,
-  // },
   {
     title: "Flows",
     url: "/flows",
@@ -45,6 +37,7 @@ const items = [
 
 export function AppSidebar() {
   const pathname = usePathname()
+  const {user} = useAuth()
 
   return (
     <Sidebar>
@@ -74,6 +67,12 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      {user && (
+        <SidebarFooter>
+          <NavUser user={user} />
+        </SidebarFooter>
+      )}
     </Sidebar>
   )
 }
