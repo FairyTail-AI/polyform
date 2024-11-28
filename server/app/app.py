@@ -8,14 +8,18 @@ from app.dependencies.user import (
     google_oauth_client,
 )
 from app.schemas import UserCreate, UserRead, UserUpdate
-from config import AUTH_SECRET_KEY, ENVIRONMENT
+from config import (
+    AUTH_SECRET_KEY,
+    BASE_CLIENT_URL,
+    ENVIRONMENT,
+    GOOGLE_OAUTH_REDIRECT_URL,
+)
 
 app_configs = {"title": "EazyForm API"}
 
 if ENVIRONMENT == "production":
     app_configs["openapi_url"] = None
-    # TODO add prod url
-    origins = []
+    origins = [BASE_CLIENT_URL]
 else:
     origins = [
         "http://localhost",
@@ -67,6 +71,7 @@ app.include_router(
         auth_backend,
         AUTH_SECRET_KEY,
         associate_by_email=True,
+        redirect_url=GOOGLE_OAUTH_REDIRECT_URL,
     ),
     prefix="/auth/google",
     tags=["auth"],
