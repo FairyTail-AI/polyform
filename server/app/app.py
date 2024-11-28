@@ -39,30 +39,31 @@ app.add_middleware(
 add_pagination(app)
 
 # routes
+API_PREFIX = "/api"
 
 app.include_router(
     fastapi_users.get_auth_router(auth_backend),
-    prefix="/auth/jwt",
+    prefix=f"{API_PREFIX}/auth/jwt",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_register_router(UserRead, user_create_schema=UserCreate),
-    prefix="/auth",
+    prefix=f"{API_PREFIX}/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_reset_password_router(),
-    prefix="/auth",
+    prefix=f"{API_PREFIX}/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_verify_router(UserRead),
-    prefix="/auth",
+    prefix=f"{API_PREFIX}/auth",
     tags=["auth"],
 )
 app.include_router(
     fastapi_users.get_users_router(UserRead, UserUpdate),
-    prefix="/users",
+    prefix=f"{API_PREFIX}/users",
     tags=["users"],
 )
 app.include_router(
@@ -73,6 +74,6 @@ app.include_router(
         associate_by_email=True,
         redirect_url=GOOGLE_OAUTH_REDIRECT_URL,
     ),
-    prefix="/auth/google",
+    prefix=f"{API_PREFIX}/auth/google",
     tags=["auth"],
 )

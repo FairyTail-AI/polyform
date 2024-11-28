@@ -17,8 +17,8 @@ from app.models.oauth_account import OAuthAccount
 from config import (
     AUTH_SECRET_KEY,
     ENVIRONMENT,
-    OAUTH_GOOGLE_CLIENT_ID,
-    OAUTH_GOOGLE_CLIENT_SECRET,
+    GOOGLE_OAUTH_CLIENT_ID,
+    GOOGLE_OAUTH_CLIENT_SECRET,
 )
 from database import get_async_session
 
@@ -58,5 +58,5 @@ fastapi_users = FastAPIUsers[User, uuid.UUID](get_user_manager, [auth_backend])
 current_active_user = fastapi_users.current_user(active=True)
 
 google_oauth_client = GoogleOAuth2(
-    OAUTH_GOOGLE_CLIENT_ID, OAUTH_GOOGLE_CLIENT_SECRET
+    GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET
 )
