@@ -9,7 +9,7 @@ class CommonError(Exception):
     code: str
     message: str
     additional: Any = None
-    status: int = 400
+    status: int = status.HTTP_400_BAD_REQUEST
 
     def content(self):
         return {

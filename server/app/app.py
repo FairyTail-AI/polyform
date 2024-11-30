@@ -72,6 +72,7 @@ app.include_router(
         auth_backend,
         AUTH_SECRET_KEY,
         associate_by_email=True,
+        is_verified_by_default=True,
         redirect_url=GOOGLE_OAUTH_REDIRECT_URL,
     ),
     prefix=f"{API_PREFIX}/auth/google",

@@ -11,7 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const {isLoading, isAuthenticated} = useRequireAuth()
 
   if (!isLoading && !isAuthenticated) {
-    router.replace("/")
+    router.replace("/login")
   }
 
   return (
