@@ -4,7 +4,7 @@ import {AuthProvider} from "@/context/auth-context";
 import {useState} from "react";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
 
   return (

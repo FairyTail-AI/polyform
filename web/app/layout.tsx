@@ -2,16 +2,31 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import {cn} from "@/lib/utils";
 
 
-const geistSans = localFont({
-  // src: "./fonts/GeistVF.woff",
-  src: "./fonts/Gilroy-Regular.woff",
-  variable: "--font-geist-sans",
-  weight: "100 400 500 600 700 800 900",
+const gilroyRegular = localFont({
+  src: "../public/fonts/Gilroy-Regular.ttf",
+  variable: "--font-geist-sans-regular",
+  weight: "400",
+});
+const gilroyMedium = localFont({
+  src: "../public/fonts/Gilroy-Medium.ttf",
+  variable: "--font-geist-sans-medium",
+  weight: "500",
+});
+const gilroySemibold = localFont({
+  src: "../public/fonts/Gilroy-SemiBold.ttf",
+  variable: "--font-geist-sans-semibold",
+  weight: "600",
+});
+const gilroyBold = localFont({
+  src: "../public/fonts/Gilroy-Bold.ttf",
+  variable: "--font-geist-sans-bold",
+  weight: "700",
 });
 const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
+  src: "../public/fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
 });
@@ -29,7 +44,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
+        className={cn(
+          gilroyRegular.variable,
+          gilroyMedium.variable,
+          gilroySemibold.variable,
+          gilroyBold.variable,
+          geistMono.variable,
+          `antialiased font-sans`
+        )}
       >
         {children}
       </body>
