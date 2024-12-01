@@ -1,4 +1,5 @@
 import uuid
+from datetime import timedelta
 
 from fastapi import Depends
 from fastapi_users import FastAPIUsers, models
@@ -38,10 +39,10 @@ def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
 
 
 cookie_transport = CookieTransport(
-    cookie_max_age=3600,
+    cookie_max_age=timedelta(days=7).total_seconds(),
     cookie_httponly=True,
     cookie_secure=ENVIRONMENT == "production",
-    cookie_name="eazyformsauth",
+    cookie_name="eazyformauth",
     cookie_path="/",
     cookie_samesite="lax",
 )
