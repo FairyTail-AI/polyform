@@ -2,7 +2,7 @@ from typing import Any, Dict, Generic, List, Optional, Type, TypeVar, Union
 
 from fastapi import HTTPException
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.expression import SQLColumnExpression
 
@@ -13,120 +13,237 @@ UpdateSchemaType = TypeVar("UpdateSchemaType", bound=BaseModel)
 
 
 class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
-    def __init__(self, model: Type[ModelType], db: Session):
+    def __init__(self, model: Type[ModelType], session: Session):
         """
-        CRUD object with default methods to Create, Read, Update, Delete (CRUD).
+        CRUD object with default methods following Django-style naming conventions.
 
-        Parameters:
-        - model: SQLAlchemy model class
-        - db: Database session
+        Args:
+            model: A SQLAlchemy model class
+            session: SQLAlchemy database session
         """
         self.model = model
-        self.db = db
+        self.session = session
 
-    def get(self, id: Any) -> Optional[ModelType]:
+    def get(self, **kwargs) -> ModelType:
         """
-        Retrieve a single object by its ID.
+        Get a single object using filter parameters.
+        Raises HTTPException if no object is found.
 
-        Raises HTTPException with 404 status if object is not found.
+        Args:
+            **kwargs: Field-value pairs to filter by
+
+        Returns:
+            ModelType: Single model instance
+
+        Raises:
+            HTTPException: If no object is found (404)
+
+        Example:
+            user = crud.get(email="example@email.com")
         """
-        obj = self.db.get(self.model, id)
-        if not obj:
+        query = select(self.model)
+        conditions = [
+            getattr(self.model, field) == value
+            for field, value in kwargs.items()
+        ]
+
+        if conditions:
+            query = query.where(and_(*conditions))
+
+        result = self.session.execute(query).first()
+
+        if not result:
             raise HTTPException(
                 status_code=404,
-                detail=f"{self.model.__name__} not found with id {id}",
+                detail=f"{self.model.__name__} not found with params {kwargs}",
             )
-        return obj
 
-    def get_multi(
+        return result
+
+    def get_or_none(self, **kwargs) -> Optional[ModelType]:
+        """
+        Get a single object using filter parameters or None if not found.
+
+        Args:
+            **kwargs: Field-value pairs to filter by
+
+        Returns:
+            Optional[ModelType]: Model instance or None
+
+        Example:
+            user = crud.get_or_none(email="example@email.com")
+        """
+        query = select(self.model)
+        conditions = [
+            getattr(self.model, field) == value
+            for field, value in kwargs.items()
+        ]
+
+        if conditions:
+            query = query.where(and_(*conditions))
+
+        return self.session.execute(query).first()
+
+    def filter(self, **kwargs) -> List[ModelType]:
+        """
+        Filter objects by given parameters.
+
+        Args:
+            **kwargs: Field-value pairs to filter by
+
+        Returns:
+            List[ModelType]: List of model instances
+
+        Example:
+            active_users = crud.filter(is_active=True, role="admin")
+        """
+        query = select(self.model)
+        conditions = [
+            getattr(self.model, field) == value
+            for field, value in kwargs.items()
+        ]
+
+        if conditions:
+            query = query.where(and_(*conditions))
+
+        return list(self.session.execute(query).scalars().all())
+
+    def all(self) -> List[ModelType]:
+        """
+        Get all objects.
+
+        Returns:
+            List[ModelType]: List of all model instances
+
+        Example:
+            all_users = crud.all()
+        """
+        query = select(self.model)
+        return list(self.session.execute(query).scalars().all())
+
+    def paginate(
         self,
+        *,
         skip: int = 0,
         limit: int = 100,
         order_by: Optional[SQLColumnExpression] = None,
+        **kwargs,
     ) -> List[ModelType]:
         """
-        Retrieve multiple objects with optional pagination and ordering.
+        Get paginated results with optional filtering and ordering.
+
+        Args:
+            skip: Number of records to skip
+            limit: Maximum number of records to return
+            order_by: SQLAlchemy order_by expression
+            **kwargs: Field-value pairs to filter by
+
+        Returns:
+            List[ModelType]: Paginated list of model instances
+
+        Example:
+            users = crud.paginate(skip=0, limit=10, is_active=True)
         """
-        query = select(self.model).offset(skip).limit(limit)
+        query = select(self.model)
+
+        conditions = [
+            getattr(self.model, field) == value
+            for field, value in kwargs.items()
+        ]
+        if conditions:
+            query = query.where(and_(*conditions))
 
         if order_by is not None:
             query = query.order_by(order_by)
 
-        return list(self.db.execute(query).scalars().all())
+        query = query.offset(skip).limit(limit)
+        return list(self.session.execute(query).scalars().all())
 
-    def create(self, obj_in: CreateSchemaType) -> ModelType:
+    def create(self, payload: CreateSchemaType) -> ModelType:
         """
-        Create a new object in the database.
+        Create a new object instance.
 
-        Converts Pydantic model to SQLAlchemy model and saves to database.
+        Args:
+            payload: Pydantic model with create data
+
+        Returns:
+            ModelType: Created model instance
+
+        Example:
+            user = crud.create(user_create_schema)
         """
-        # Convert Pydantic model to dictionary
-        obj_in_data = obj_in.model_dump(exclude_unset=True)
+        obj_data = payload.model_dump(exclude_unset=True)
+        instance = self.model(**obj_data)
 
-        # Create SQLAlchemy model instance
-        db_obj = self.model(**obj_in_data)
+        self.session.add(instance)
+        self.session.commit()
+        self.session.refresh(instance)
 
-        # Add to database and commit
-        self.db.add(db_obj)
-        self.db.commit()
-        self.db.refresh(db_obj)
-
-        return db_obj
+        return instance
 
     def update(
         self,
-        db_obj: ModelType,
-        obj_in: Union[UpdateSchemaType, Dict[str, Any]],
+        instance: ModelType,
+        payload: Union[UpdateSchemaType, Dict[str, Any]],
     ) -> ModelType:
         """
-        Update an existing object in the database.
+        Update an existing object instance.
 
-        Supports both Pydantic models and dictionaries as input.
+        Args:
+            instance: Existing model instance to update
+            payload: Update data (Pydantic model or dict)
+
+        Returns:
+            ModelType: Updated model instance
+
+        Example:
+            user = crud.update(user, user_update_schema)
         """
-        # Determine the update data
-        if isinstance(obj_in, dict):
-            update_data = obj_in
-        else:
-            update_data = obj_in.model_dump(exclude_unset=True)
+        update_data = (
+            payload.model_dump(exclude_unset=True)
+            if not isinstance(payload, dict)
+            else payload
+        )
 
-        # Update object attributes
         for field, value in update_data.items():
-            setattr(db_obj, field, value)
+            setattr(instance, field, value)
 
-        # Commit changes
-        self.db.add(db_obj)
-        self.db.commit()
-        self.db.refresh(db_obj)
+        self.session.add(instance)
+        self.session.commit()
+        self.session.refresh(instance)
 
-        return db_obj
+        return instance
 
-    def remove(self, id: int) -> ModelType:
+    def destroy(self, **kwargs) -> ModelType:
         """
-        Remove an object from the database by ID.
+        Remove an object instance.
 
-        Raises HTTPException with 404 status if object is not found.
+        Args:
+            **kwargs: Field-value pairs to identify object to delete
+
+        Returns:
+            ModelType: Deleted model instance
+
+        Example:
+            crud.destroy(id=1)
+            crud.destroy(email="example@email.com")
         """
-        # Retrieve the object
-        obj = self.get(id)
+        instance = self.get(**kwargs)
+        self.session.delete(instance)
+        self.session.commit()
+        return instance
 
-        # Delete the object
-        self.db.delete(obj)
-        self.db.commit()
-
-        return obj
-
-    def get_by(self, field: str, value: Any) -> Optional[ModelType]:
+    def exists(self, **kwargs) -> bool:
         """
-        Retrieve an object by a specific field value.
+        Check if object with given parameters exists.
 
-        Raises HTTPException with 404 status if object is not found.
+        Args:
+            **kwargs: Field-value pairs to filter by
+
+        Returns:
+            bool: True if object exists, False otherwise
+
+        Example:
+            exists = crud.exists(email="example@email.com")
         """
-        query = select(self.model).where(getattr(self.model, field) == value)
-        obj = self.db.execute(query).scalar_one_or_none()
-
-        if not obj:
-            raise HTTPException(
-                status_code=404,
-                detail=f"{self.model.__name__} with {field}={value} not found",
-            )
-        return obj
+        return self.get_or_none(**kwargs) is not None
