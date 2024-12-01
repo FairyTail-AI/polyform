@@ -1,8 +1,6 @@
 from datetime import datetime
 from typing import AsyncGenerator
 
-from fastapi import Depends
-from fastapi_users_db_sqlalchemy import SQLAlchemyUserDatabase
 from sqlalchemy import DateTime, create_engine
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
