@@ -1,5 +1,5 @@
 import uuid
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from fastapi_users_db_sqlalchemy import SQLAlchemyBaseUserTableUUID
 from sqlalchemy import UUID, Boolean, String
@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models.oauth_account import OAuthAccount
+    from app.models import Form, OAuthAccount
 
 
 class User(SQLAlchemyBaseUserTableUUID, Base):
@@ -36,4 +36,8 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     )
     oauth_accounts: Mapped[list["OAuthAccount"]] = relationship(
         "OAuthAccount", lazy="joined"
+    )
+
+    forms: Mapped[List["Form"]] = relationship(
+        "Form", back_populates="created_by", cascade="all, delete-orphan"
     )

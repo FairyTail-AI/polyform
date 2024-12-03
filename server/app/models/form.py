@@ -1,5 +1,5 @@
 import uuid
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import UUID, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import User
+    from app.models import FormResponse, Question, User
 
 
 class Form(Base):
@@ -25,12 +25,12 @@ class Form(Base):
 
     # Relationships
     created_by: Mapped["User"] = relationship("User", back_populates="forms")
-    # questions: Mapped[List["Question"]] = relationship(
-    #     "Question", back_populates="form", cascade="all, delete-orphan"
-    # )
-    # responses: Mapped[List["FormResponse"]] = relationship(
-    #     "FormResponse", back_populates="form"
-    # )
+    questions: Mapped[List["Question"]] = relationship(
+        "Question", back_populates="form", cascade="all, delete-orphan"
+    )
+    responses: Mapped[List["FormResponse"]] = relationship(
+        "FormResponse", back_populates="form"
+    )
 
 
 # class LogicJump(Base):
