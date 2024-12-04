@@ -68,14 +68,15 @@ const config: Config = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
     	fontFamily: {
-        sans: [
-          'var(--font-geist-sans-regular)',
-          'var(--font-geist-sans-medium)',
-          'var(--font-geist-sans-semibold)',
-          'var(--font-geist-sans-bold)',
-          'system-ui',
-          'sans-serif'
-        ],
+        // sans: [
+        //   'var(--font-geist-sans-regular)',
+        //   'var(--font-geist-sans-medium)',
+        //   'var(--font-geist-sans-semibold)',
+        //   'var(--font-geist-sans-bold)',
+        //   'system-ui',
+        //   'sans-serif'
+        // ],
+				sans: ['var(--font-gabarito)'],
         mono: ['var(--font-geist-mono)', 'monospace'],
       },
       fontWeight: {

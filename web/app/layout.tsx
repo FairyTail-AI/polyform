@@ -3,7 +3,18 @@ import localFont from "next/font/local";
 
 import "./globals.css";
 import {cn} from "@/lib/utils";
+import { Gabarito } from 'next/font/google'
 
+const gabarito = Gabarito({
+  weight: [
+    '400',
+    '500',
+    '600',
+    '700',
+  ],
+  subsets: ['latin'],
+  variable: '--font-gabarito',
+})
 
 const gilroyRegular = localFont({
   src: "../public/fonts/Gilroy-Regular.ttf",
@@ -50,6 +61,7 @@ export default function RootLayout({
           gilroySemibold.variable,
           gilroyBold.variable,
           geistMono.variable,
+          gabarito.variable,
           `antialiased font-sans`
         )}
       >
