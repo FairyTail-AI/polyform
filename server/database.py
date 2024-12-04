@@ -1,6 +1,7 @@
 from datetime import datetime
-from typing import AsyncGenerator
+from typing import Annotated, AsyncGenerator
 
+from fastapi import Depends
 from sqlalchemy import DateTime, create_engine
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -14,6 +15,7 @@ from sqlalchemy.orm import (
     mapped_column,
     sessionmaker,
 )
+from sqlalchemy.sql.coercions import expect
 
 from config import DB_HOST, DB_NAME, DB_PASS, DB_PORT, DB_USER
 from crud_base import CRUDBase
@@ -26,21 +28,68 @@ ASYNC_SQLALCHEMY_DATABASE_URL = (
 )
 
 # https://stackoverflow.com/questions/55457069/how-to-fix-operationalerror-psycopg2-operationalerror-server-closed-the-conn
-sync_engine = create_engine(
+engine = create_engine(
     SYNC_SQLALCHEMY_DATABASE_URL,
-    pool_size=10,
-    max_overflow=2,
-    pool_recycle=300,
-    pool_pre_ping=True,
-    pool_use_lifo=True,
+    pool_size=100,
+    max_overflow=20,
+    # pool_recycle=300,
+    # pool_pre_ping=True,
+    # pool_use_lifo=True,
 )
-SessionLocal = sessionmaker(
-    autocommit=False, autoflush=False, bind=sync_engine, future=True
-)
-DbSession = Session(sync_engine)
 
-async_engine = create_async_engine(ASYNC_SQLALCHEMY_DATABASE_URL)
+async_engine = create_async_engine(
+    ASYNC_SQLALCHEMY_DATABASE_URL,
+    pool_size=100,
+    max_overflow=20,
+)
 async_session = async_sessionmaker(async_engine, expire_on_commit=False)
+
+
+# DB Utilities
+# async def create_db_and_tables():
+#     async with async_engine.begin() as conn:
+#         await conn.run_sync(Base.metadata.create_all)
+
+
+# DatabaseSession = sessionmaker(
+#     autocommit=False, autoflush=False, bind=engine, future=True
+# )
+# def get_db():
+#     session = DatabaseSession()
+#     try:
+#         yield session
+#         session.commit()
+#     except Exception:
+#         session.rollback()
+#         raise
+#     finally:
+#         session.close()
+
+DatabaseSession = Session(bind=engine, autocommit=False, autoflush=False)
+
+
+def get_session():
+    with DatabaseSession as session:
+        try:
+            yield session
+            session.commit()
+        except Exception:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+
+
+async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
+    async with async_session() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+        finally:
+            await session.close()
 
 
 class Base(DeclarativeBase):
@@ -57,21 +106,12 @@ class Base(DeclarativeBase):
 
     @classmethod
     def __declare_last__(cls):
+        """
+        Make every column nullable=False by default if the 'nullable' value is not provided
+        """
         for key, column in cls.__table__.columns.items():
             if column.nullable is None:
                 column.nullable = False
-
-    # Add CRUD class methods directly to the Base
-    @classmethod
-    def crud(cls, db: Session):
-        """
-        Factory method to create a CRUD instance for this specific model
-
-        Usage:
-            user_crud = User.crud(db)
-            user = user_crud.create(obj_in=user_data)
-        """
-        return CRUDBase(cls, db)
 
     def to_dict(self):
         """
@@ -80,22 +120,3 @@ class Base(DeclarativeBase):
         Useful for serialization and logging
         """
         return {c.name: getattr(self, c.name) for c in self.__table__.columns}
-
-
-# DB Utilities
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-async def create_db_and_tables():
-    async with async_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
-
-async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
-    async with async_session() as session:
-        yield session

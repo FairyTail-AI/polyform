@@ -1,8 +1,6 @@
 from typing import Any, Dict, Generic, List, Optional, Type, TypeVar, Union
 
 from fastapi import HTTPException
-from fastapi_filter.contrib.sqlalchemy import Filter
-from fastapi_pagination import Page, paginate
 from pydantic import BaseModel
 from sqlalchemy import and_, select
 from sqlalchemy.orm import Session
@@ -12,10 +10,9 @@ from sqlalchemy.sql.expression import SQLColumnExpression
 ModelType = TypeVar("ModelType", bound="Base")
 CreateSchemaType = TypeVar("CreateSchemaType", bound=BaseModel)
 UpdateSchemaType = TypeVar("UpdateSchemaType", bound=BaseModel)
-FilterSchemaType = TypeVar("FilterSchemaType", bound=Filter)
 
 
-class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
+class CRUDBase(Generic[ModelType]):
     def __init__(self, model: Type[ModelType], session: Session):
         """
         CRUD object with default methods following Django-style naming conventions.
@@ -111,6 +108,9 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
 
         return list(self.session.execute(query).scalars().all())
 
+    def retrieve(self, pk: str) -> ModelType:
+        return self.get(pk=pk)
+
     def all(self) -> List[ModelType]:
         """
         Get all objects.
@@ -162,7 +162,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         query = query.offset(skip).limit(limit)
         return list(self.session.execute(query).scalars().all())
 
-    def create(self, payload: CreateSchemaType) -> ModelType:
+    def create(self, payload: CreateSchemaType) -> Any:
         """
         Create a new object instance.
 
@@ -251,28 +251,28 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         """
         return self.get_or_none(**kwargs) is not None
 
-    def paginated_list(
-        self,
-        filter_schema: FilterSchemaType,
-    ) -> Page[ModelType]:
-        """
-        Get paginated results using FastAPI-filter.
-
-        Args:
-            filter_schema: FastAPI-filter schema for filtering and sorting
-
-        Returns:
-            Page[ModelType]: Paginated response with items and metadata
-
-        Example:
-            results = crud.paginated_list(entity_filter)
-        """
-        query = select(self.model)
-
-        # Apply filtering
-        query = filter_schema.filter(query)
-
-        # Apply sorting
-        query = filter_schema.sort(query)
-
-        return paginate(self.session, query)
+    # def paginated_list(
+    #     self,
+    #     filter_schema: Optional[FilterSchemaType] = None,
+    # ) -> Page[ModelType]:
+    #     """
+    #     Get paginated results using FastAPI-filter.
+    #
+    #     Args:
+    #         filter_schema: FastAPI-filter schema for filtering and sorting
+    #
+    #     Returns:
+    #         Page[ModelType]: Paginated response with items and metadata
+    #
+    #     Example:
+    #         results = crud.paginated_list(entity_filter)
+    #     """
+    #     query = select(self.model)
+    #
+    #     if filter_schema:
+    #         # Apply filtering
+    #         query = filter_schema.filter(query)
+    #         # Apply sorting
+    #         query = filter_schema.sort(query)
+    #
+    #     return paginate(self.session, query)

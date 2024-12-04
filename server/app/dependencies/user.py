@@ -1,5 +1,6 @@
 import uuid
 from datetime import timedelta
+from typing import Annotated
 
 from fastapi import Depends
 from fastapi_users import FastAPIUsers, models
@@ -61,3 +62,5 @@ current_active_user = fastapi_users.current_user(active=True)
 google_oauth_client = GoogleOAuth2(
     GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET
 )
+
+CurrentActiveUserDep = Annotated[User, Depends(current_active_user)]

@@ -7,6 +7,7 @@ from app.dependencies.user import (
     fastapi_users,
     google_oauth_client,
 )
+from app.routes import form_router
 from app.schemas import UserCreate, UserRead, UserUpdate
 from config import (
     AUTH_SECRET_KEY,
@@ -34,7 +35,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # third-party apps
 add_pagination(app)
 
@@ -78,3 +78,5 @@ app.include_router(
     prefix=f"{API_PREFIX}/auth/google",
     tags=["auth"],
 )
+
+app.include_router(form_router, prefix=f"{API_PREFIX}/forms", tags=["form"])
