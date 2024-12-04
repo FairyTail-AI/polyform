@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type Body_auth_jwt_login_auth_jwt_login_post = {
+export type Body_auth_jwt_login_api_auth_jwt_login_post = {
   grant_type?: (string | null);
   username: string;
   password: string;

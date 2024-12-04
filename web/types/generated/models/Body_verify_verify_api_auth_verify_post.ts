@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type Body_reset_forgot_password_auth_forgot_password_post = {
-  email: string;
+export type Body_verify_verify_api_auth_verify_post = {
+  token: string;
 };
 

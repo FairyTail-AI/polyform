@@ -2,7 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type Body_verify_verify_auth_verify_post = {
+export type Body_reset_reset_password_api_auth_reset_password_post = {
   token: string;
+  password: string;
 };
 
