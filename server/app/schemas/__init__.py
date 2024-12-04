@@ -1,2 +1,2 @@
-from .form import *
+from .form_schemas import *
 from .user import *

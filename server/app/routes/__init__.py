@@ -1,1 +1,1 @@
-from .form import form_router
+from .form_router import *
