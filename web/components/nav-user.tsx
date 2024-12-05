@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/sidebar"
 import { CaretSortIcon, ComponentPlaceholderIcon } from "@radix-ui/react-icons"
 import {UserRead} from "@/types/generated";
+import {useAuth} from "@/context/auth-context";
 
 export function NavUser({
   user,
@@ -36,6 +37,7 @@ export function NavUser({
   user: UserRead
 }) {
   const { isMobile } = useSidebar()
+  const { logout } = useAuth()
 
   return (
     <SidebarMenu>
@@ -48,10 +50,10 @@ export function NavUser({
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg">AP</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">SC</span>
+                <span className="truncate font-semibold">Asgard</span>
                 <span className="truncate text-xs">{user.email}</span>
               </div>
               <CaretSortIcon className="ml-auto size-4" />
@@ -67,10 +69,12 @@ export function NavUser({
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
-                  <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                  <AvatarFallback className="rounded-lg">AP</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  {/*<span className="truncate font-semibold">{user.name}</span>*/}
+                  <span className="truncate font-semibold">
+                    Asgard
+                  </span>
                   <span className="truncate text-xs">{user.email}</span>
                 </div>
               </div>
@@ -98,7 +102,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={logout}>
               <LogOut />
               Log out
             </DropdownMenuItem>

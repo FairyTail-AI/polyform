@@ -1,7 +1,5 @@
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import {Plus} from "lucide-react";
 import CreateFormDialogButton from "@/components/pages/forms/create-form-dialog-button";
+import {DataTableDemo} from "@/components/pages/forms/forms-data-table";
 
 export default function AccountsPage() {
   return (
@@ -15,6 +13,8 @@ export default function AccountsPage() {
           <CreateFormDialogButton />
         </div>
       </div>
+
+      <DataTableDemo />
     </div>
   )
 }

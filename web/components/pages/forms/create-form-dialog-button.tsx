@@ -13,7 +13,7 @@ import {Button} from "@/components/ui/button";
 import {Label} from "@/components/ui/label";
 import {Input} from "@/components/ui/input";
 import {useForm} from "@mantine/form";
-import { useCreateFormMutation } from "@/hooks/form/use-create-form-mutation";
+import { useCreateForm } from "@/hooks/form/use-create-form";
 import {useRouter} from "next/navigation";
 import {useToast} from "@/hooks/use-toast";
 
@@ -26,7 +26,7 @@ interface FormValues {
 export default function CreateFormDialogButton() {
   const router = useRouter()
   const { toast } = useToast()
-  const createMutation = useCreateFormMutation()
+  const createMutation = useCreateForm()
 
   const form = useForm<FormValues>({
     mode: 'uncontrolled',
