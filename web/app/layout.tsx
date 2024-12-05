@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import {cn} from "@/lib/utils";
 import { Gabarito } from 'next/font/google'
+import {Toaster} from "@/components/ui/toaster";
 
 const gabarito = Gabarito({
   weight: [
@@ -65,7 +66,10 @@ export default function RootLayout({
           `antialiased font-sans`
         )}
       >
-        {children}
+        <main>
+          {children}
+          <Toaster />
+        </main>
       </body>
     </html>
   );
