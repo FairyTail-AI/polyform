@@ -13,6 +13,6 @@ interface FormsQueryParams {
 export const useForms = (params: FormsQueryParams = {}) => {
   return useQuery<Page_FormListRead_, AxiosError<ErrorModel>>({
     queryKey: ['forms', params],
-    queryFn: () => axiosInstance.get('/api/forms', { params }),
+    queryFn: () => axiosInstance.get('/forms', { params }),
   });
 };

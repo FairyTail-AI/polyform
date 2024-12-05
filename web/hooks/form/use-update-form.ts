@@ -11,7 +11,7 @@ export const useUpdateForm = (formId: string) => {
     AxiosError<ErrorModel>,
     FormUpdate
   >({
-    mutationFn: (data) => axiosInstance.put(`/api/forms/${formId}`, data ),
+    mutationFn: (data) => axiosInstance.put(`/forms/${formId}`, data ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['forms'] });
       queryClient.invalidateQueries({ queryKey: ['form', formId] });

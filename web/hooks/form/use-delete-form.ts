@@ -7,7 +7,7 @@ export const useDeleteForm = () => {
   const queryClient = useQueryClient();
 
   return useMutation<void, AxiosError<ErrorModel>, string>({
-    mutationFn: (formId) => axiosInstance.delete(`/api/forms/${formId}`),
+    mutationFn: (formId) => axiosInstance.delete(`/forms/${formId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['forms'] });
     },
