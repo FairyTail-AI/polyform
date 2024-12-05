@@ -37,6 +37,7 @@ import {
 import {FormListRead} from "@/types/generated";
 import {useForms} from "@/hooks/form/use-forms";
 import dayjs from "@/lib/dayjs";
+import FormDeleteAlert from "@/components/pages/forms/form-delete-alert";
 
 export const columns: ColumnDef<FormListRead>[] = [
   {
@@ -95,7 +96,7 @@ export const columns: ColumnDef<FormListRead>[] = [
       return <div className="text-right font-medium">{date}</div>
     },
   },
-  {
+{
     id: "actions",
     enableHiding: false,
     cell: ({ row }) => {
@@ -119,11 +120,13 @@ export const columns: ColumnDef<FormListRead>[] = [
             <DropdownMenuSeparator />
             <DropdownMenuItem>Edit form</DropdownMenuItem>
             <DropdownMenuItem>View responses</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <FormDeleteAlert form={form} />
           </DropdownMenuContent>
         </DropdownMenu>
       )
     },
-  },
+  }
 ]
 
 export function FormsDataTable() {
