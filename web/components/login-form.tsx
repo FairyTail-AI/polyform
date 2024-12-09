@@ -15,11 +15,25 @@ import { Label } from "@/components/ui/label"
 import {useGoogleLoginMutation} from "@/hooks/auth/use-google-login";
 import {useAuth} from "@/context/auth-context";
 import {useRouter} from "next/navigation";
+import {useForm} from "@mantine/form";
+import {Loader2} from "lucide-react";
+
+interface FormValues {
+  username: string;
+  password: string;
+}
 
 export function LoginForm() {
   const router = useRouter();
-  const { user, isLoading } = useAuth();
+  const { user, login, isLoading } = useAuth();
   const googleLoginMutation = useGoogleLoginMutation()
+
+  const form = useForm<FormValues>({
+    initialValues: {
+      username: "",
+      password: "",
+    }
+  })
 
   const handleGoogleLogin = () => {
     googleLoginMutation.mutate(undefined, {
@@ -27,6 +41,10 @@ export function LoginForm() {
         window.location.href = res.authorization_url;
       }
     })
+  }
+
+  const handleSubmit = (formValues: FormValues) => {
+    login(formValues)
   }
 
   if (!!user) {
@@ -42,14 +60,14 @@ export function LoginForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-4">
+        <form onSubmit={form.onSubmit(handleSubmit)} className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
-              placeholder="m@example.com"
-              required
+              placeholder="form-awesome@example.com"
+              {...form.getInputProps('username')}
             />
           </div>
           <div className="grid gap-2">
@@ -59,9 +77,21 @@ export function LoginForm() {
                 Forgot your password?
               </Link>
             </div>
-            <Input id="password" type="password" required />
+            <Input
+              id="password"
+              type="password"
+              required
+              {...form.getInputProps('password')}
+            />
           </div>
-          <Button type="submit" className="w-full">
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isLoading}
+          >
+            {isLoading && (
+              <Loader2 className="animate-spin"/>
+            )}
             Login
           </Button>
           <Button
@@ -71,7 +101,7 @@ export function LoginForm() {
           >
             Login with Google
           </Button>
-        </div>
+        </form>
         <div className="mt-4 text-center text-sm">
           Don&apos;t have an account?{" "}
           <Link href="#" className="underline">

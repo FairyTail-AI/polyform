@@ -15,7 +15,7 @@ import {Input} from "@/components/ui/input";
 import {useForm} from "@mantine/form";
 import { useCreateForm } from "@/hooks/form/use-create-form";
 import {useRouter} from "next/navigation";
-import {useToast} from "@/hooks/use-toast";
+import {toast} from "sonner";
 
 interface FormValues {
   title: string;
@@ -25,7 +25,6 @@ interface FormValues {
 
 export default function CreateFormDialogButton() {
   const router = useRouter()
-  const { toast } = useToast()
   const createMutation = useCreateForm()
 
   const form = useForm<FormValues>({
@@ -42,9 +41,7 @@ export default function CreateFormDialogButton() {
   const handleSubmit = (formValues: FormValues) => {
     createMutation.mutate(formValues, {
       onError: (error) => {
-        toast({
-          variant: "destructive",
-          title: "Form Create Error",
+        toast.error("Form Create Error", {
           description: error.response?.data.detail as string,
         })
       },

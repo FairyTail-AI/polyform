@@ -4,7 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import {cn} from "@/lib/utils";
 import { Gabarito } from 'next/font/google'
-import {Toaster} from "@/components/ui/toaster";
+// import {Toaster} from "@/components/ui/toaster";
+import {Toaster as SonnerToaster} from "@/components/ui/sonner";
 
 const gabarito = Gabarito({
   weight: [
@@ -68,7 +69,8 @@ export default function RootLayout({
       >
         <main>
           {children}
-          <Toaster />
+          {/*<Toaster />*/}
+          <SonnerToaster />
         </main>
       </body>
     </html>

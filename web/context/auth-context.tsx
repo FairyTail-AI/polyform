@@ -8,6 +8,7 @@ import {
   useLogoutMutation,
 } from '@/hooks/auth';
 import {useRouter} from "next/navigation";
+import {toast} from "sonner";
 
 interface AuthContextType {
   user: UserRead | null;
@@ -27,7 +28,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const logoutMutation = useLogoutMutation();
 
   const login = (payload: Body_auth_jwt_login_api_auth_jwt_login_post) => {
-    loginMutation.mutate(payload)
+    loginMutation.mutate(payload, {
+      onError: (error) => {
+        toast.error(error.response?.data.detail as string)
+      }
+    })
   };
 
   const logout = () => {
