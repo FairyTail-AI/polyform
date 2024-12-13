@@ -67,24 +67,16 @@ const config: Config = {
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
-    	fontFamily: {
-        // sans: [
-        //   'var(--font-geist-sans-regular)',
-        //   'var(--font-geist-sans-medium)',
-        //   'var(--font-geist-sans-semibold)',
-        //   'var(--font-geist-sans-bold)',
-        //   'system-ui',
-        //   'sans-serif'
-        // ],
-				sans: ['var(--font-gabarito)'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
-      },
-      fontWeight: {
-        normal: '400',
-        medium: '500',
-        semibold: '600',
-        bold: '700',
-      }
+  		fontFamily: {
+  			sans: ['var(--font-gabarito)'],
+  			mono: ['var(--font-geist-mono)', 'monospace']
+  		},
+  		fontWeight: {
+  			normal: '400',
+  			medium: '500',
+  			semibold: '600',
+  			bold: '700'
+  		}
   	}
   },
   plugins: [require("tailwindcss-animate")],
