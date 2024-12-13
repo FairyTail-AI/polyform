@@ -14,5 +14,5 @@ export default function FormDetailRoute() {
     return <LoaderFull />
   }
 
-  return <FormDetailPage initialData={form} />
+  return <FormDetailPage formData={form} />
 }

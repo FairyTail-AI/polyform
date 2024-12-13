@@ -38,6 +38,7 @@ import {FormListRead} from "@/types/generated";
 import {useForms} from "@/hooks/form/use-forms";
 import dayjs from "@/lib/dayjs";
 import FormDeleteAlert from "@/components/pages/forms/form-delete-alert";
+import Link from "next/link";
 
 export const columns: ColumnDef<FormListRead>[] = [
   {
@@ -118,7 +119,11 @@ export const columns: ColumnDef<FormListRead>[] = [
               Copy form ID
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Edit form</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={`/forms/${form.form_id}`}>
+                Edit form
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>View responses</DropdownMenuItem>
             <DropdownMenuSeparator />
             <FormDeleteAlert form={form} />
