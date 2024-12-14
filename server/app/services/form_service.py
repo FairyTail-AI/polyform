@@ -1,4 +1,4 @@
-from typing import Optional, Type
+from typing import List, Optional, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -7,20 +7,24 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, User
+from app.models import Form, Question, User
 from app.schemas import (
     FormCreate,
     FormDetailRead,
     FormFilter,
     FormListRead,
     FormUpdate,
+    QuestionCreate,
 )
 
 
 class FormService:
     def __init__(self, session: Session) -> None:
+        from app.services import QuestionService
+
         self.model = Form
         self.session = session
+        self.question_service = QuestionService
 
     def create(self, form_data: FormCreate, current_user: User):
         """Create a new form"""
@@ -30,6 +34,18 @@ class FormService:
         self.session.add(instance)
         self.session.commit()
         self.session.refresh(instance)
+        return instance
+
+    def __get_or_throw_404(self, pk: UUID4) -> Type[Form]:
+        instance = (
+            self.session.query(self.model)
+            .filter(self.model.form_id == pk)
+            .first()
+        )
+
+        if not instance:
+            raise FormNotFoundException()
+
         return instance
 
     def retrieve(self, pk: UUID4, current_user: User):
@@ -113,3 +129,25 @@ class FormService:
             raise PermissionDeniedException()
 
         return instance
+
+    def list_questions_by_pk(
+        self, pk: UUID4, current_user: User
+    ) -> List[Type[Question]]:
+        instance = self.__get_or_throw_404(pk)
+
+        questions = self.question_service(self.session).list_by_form_id(
+            instance.form_id
+        )
+
+        return questions
+
+    def create_question_by_pk(
+        self, pk: UUID4, question_data: QuestionCreate, current_user: User
+    ) -> Question:
+        instance = self.__get_or_throw_404(pk)
+
+        question = self.question_service(self.session).create_by_form_id(
+            form_id=instance.form_id, question_data=question_data
+        )
+
+        return question

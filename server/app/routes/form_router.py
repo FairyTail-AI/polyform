@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, status
 from fastapi_filter import FilterDepends
 from fastapi_pagination.links import Page
@@ -14,6 +16,7 @@ from app.schemas import (
     FormRead,
     FormUpdate,
 )
+from app.schemas.question_schemas import QuestionCreate, QuestionRead
 from app.services import FormService
 from database import get_session
 
@@ -21,12 +24,25 @@ form_router = APIRouter()
 form_service = FormService
 
 
+@form_router.get(
+    "",
+    response_model=Page[FormListRead],
+)
+async def paginated_list(
+    form_filter: FormFilter = FilterDepends(FormFilter),
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+) -> Page[FormListRead]:
+    """Get paginated list of forms"""
+    return FormService(session).paginated_list(form_filter, current_user)
+
+
 @form_router.post(
     "",
     response_model=FormRead,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_form(
+async def create(
     form_data: FormCreate,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
@@ -39,7 +55,7 @@ async def create_form(
     "/{form_id}",
     response_model=FormDetailRead,
 )
-async def get_form(
+async def retrieve(
     form_id: UUID4,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
@@ -52,7 +68,7 @@ async def get_form(
     "/{form_id}",
     response_model=FormRead,
 )
-async def update_form(
+async def update(
     form_id: UUID4,
     form_data: FormUpdate,
     current_user: User = Depends(current_active_user),
@@ -66,7 +82,7 @@ async def update_form(
     "/{form_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-async def delete_form(
+async def delete(
     form_id: UUID4,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
@@ -76,13 +92,30 @@ async def delete_form(
 
 
 @form_router.get(
-    "",
-    response_model=Page[FormListRead],
+    "/{form_id}/questions",
+    response_model=List[QuestionRead],
 )
-async def list_forms(
-    form_filter: FormFilter = FilterDepends(FormFilter),
+async def list_form_questions(
+    form_id: UUID4,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
-) -> Page[FormListRead]:
-    """Get paginated list of forms"""
-    return FormService(session).paginated_list(form_filter, current_user)
+):
+    """Get form questions by form ID"""
+    return FormService(session).list_questions_by_pk(form_id, current_user)
+
+
+@form_router.post(
+    "/{form_id}/questions",
+    response_model=QuestionRead,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_form_question(
+    form_id: UUID4,
+    question_data: QuestionCreate,
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+):
+    """Create a new question by form ID"""
+    return FormService(session).create_question_by_pk(
+        form_id, question_data, current_user
+    )
