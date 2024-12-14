@@ -2,7 +2,7 @@ import enum
 import uuid
 from typing import TYPE_CHECKING, List
 
-from sqlalchemy import UUID, Enum, ForeignKey, Integer, String
+from sqlalchemy import JSON, UUID, Boolean, Enum, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
@@ -42,12 +42,13 @@ class Question(Base):
     # info for modal which explains what is the body type for example: mesomorph, endomorp etc.
     description: Mapped[str] = mapped_column(String(1000), nullable=True)
     order: Mapped[int] = mapped_column(Integer)
-    # is_required: Mapped[bool] = mapped_column(Boolean, default=True)
-    # settings: Mapped[dict] = mapped_column(JSON, default={})
+    is_required: Mapped[bool] = mapped_column(Boolean, default=False)
+    settings: Mapped[dict] = mapped_column(JSON, default={})
 
     # For SELECT and MULTI_SELECT questions
-    # options: Mapped[List[str]] = mapped_column(JSON, default=[])
+    options: Mapped[List[str]] = mapped_column(JSON, default=[])
 
+    # TODO add once the clients need a custom validation
     # Validation settings
     # validation: Mapped[dict] = mapped_column(JSON, default={})
 
