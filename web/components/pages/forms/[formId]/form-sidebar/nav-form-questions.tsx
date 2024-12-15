@@ -2,8 +2,7 @@
 
 import {
   ArrowUpRight,
-  Link, Loader2,
-  StarOff,
+  Loader2,
   Trash2,
 } from "lucide-react"
 
@@ -25,19 +24,19 @@ import {
 } from "@/components/ui/sidebar"
 import {DotsHorizontalIcon} from "@radix-ui/react-icons"
 import {useFormQuestions} from "@/hooks/form/use-form-questions";
-import {useParams} from "next/navigation";
 import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
 import {FormQuestionRead} from "@/types/generated";
 import {toast} from "sonner";
+import {useFormDetailPage} from "@/context/form-detail-page-context";
+import {useLayoutEffect} from "react";
+import Link from "next/link";
 
-export function FormNavQuestions() {
-  const params = useParams()
-  const formId = params.formId as string
-
+export function NavFormQuestions() {
   const { isMobile } = useSidebar()
+  const {formData, setFocusedQuestionId} = useFormDetailPage()
 
-  const {data, isLoading, isError, isSuccess} = useFormQuestions(formId)
-  const deleteFormQuestionMutation = useDeleteFormQuestion(formId)
+  const {data, isLoading, isSuccess} = useFormQuestions(formData.form_id)
+  const deleteFormQuestionMutation = useDeleteFormQuestion(formData.form_id)
 
   const handleDeleteFormQuestion = (formQuestion: FormQuestionRead) => {
     deleteFormQuestionMutation.mutate(formQuestion.question_id, {
@@ -51,6 +50,12 @@ export function FormNavQuestions() {
       }
     })
   }
+
+  useLayoutEffect(() => {
+    if (isSuccess && !!data?.length) {
+      setFocusedQuestionId(data[0].question_id)
+    }
+  }, [isSuccess])
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -71,9 +76,16 @@ export function FormNavQuestions() {
           <SidebarMenuSkeleton className="w-full" />
         )}
 
+
         {isSuccess && data?.map((formQuestion) => (
-          <SidebarMenuItem key={formQuestion.question_id}>
-            <SidebarMenuButton asChild>
+          <SidebarMenuItem
+            key={formQuestion.question_id}
+          >
+            <SidebarMenuButton
+              asChild
+              onClick={() => setFocusedQuestionId(formQuestion.question_id)}
+              className="cursor-pointer"
+            >
               <div title={formQuestion.title}>
                 <span>{`${formQuestion.order}.`}</span>
                 <span>{formQuestion.title}</span>
@@ -95,14 +107,19 @@ export function FormNavQuestions() {
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <Link className="text-muted-foreground" />
-                  <span>Copy Link</span>
-                </DropdownMenuItem>
+                {/*<DropdownMenuSeparator />*/}
+                {/*<DropdownMenuItem>*/}
+                {/*  <Link className="text-muted-foreground" />*/}
+                {/*  <span>Copy Link</span>*/}
+                {/*</DropdownMenuItem>*/}
                 <DropdownMenuItem>
                   <ArrowUpRight className="text-muted-foreground" />
-                  <span>Open in New Tab</span>
+                  <Link
+                    href={`/forms/${formData.form_id}/questions/${formQuestion.question_id}`}
+                    target="_blank"
+                  >
+                    Open in New Tab
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

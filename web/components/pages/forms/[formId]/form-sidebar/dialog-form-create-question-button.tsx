@@ -22,36 +22,43 @@ const QUESTION_TYPES_SELECT: {
   type: QuestionType;
   title: string;
   description: string;
+  descriptionToApply: string | null;
 }[] = [
   {
     type: "text",
     title: "Text",
-    description: "Any text without validation (ex. name)"
+    description: "Any text without validation (ex. name)",
+    descriptionToApply: null,
   },
   {
     type: "number",
     title: "Number",
-    description: "Any number only value"
+    description: "Any number only value",
+    descriptionToApply: "",
   },
   {
     type: "measurement",
     title: "Measurement",
-    description: "Measurable values (ex. kg, inch, yard, km)"
+    description: "Measurable values (ex. kg, inch, yard, km)",
+    descriptionToApply: "",
   },
   {
     type: "boolean",
     title: "Boolean",
-    description: "Yes or No"
+    description: "Yes or No",
+    descriptionToApply: "",
   },
   {
     type: "select",
     title: "Select",
-    description: "One select out of multiple options"
+    description: "One select out of multiple options",
+    descriptionToApply: "",
   },
   {
     type: "multi_select",
     title: "Multi-Select",
-    description: "Multiple selects out of multiple options"
+    description: "Multiple selects out of multiple options",
+    descriptionToApply: "Choose all that apply",
   },
 ]
 

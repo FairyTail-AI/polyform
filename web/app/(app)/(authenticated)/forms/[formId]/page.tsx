@@ -8,11 +8,11 @@ import FormDetailPage from "@/components/pages/forms/[formId]/form-detail-page";
 export default function FormDetailRoute() {
   const params = useParams()
   const formId = params.formId as string
-  const { data: form, isLoading } = useForm(formId)
+  const { data: formData, isLoading } = useForm(formId)
 
-  if (isLoading || !form) {
+  if (isLoading || !formData) {
     return <LoaderFull />
   }
 
-  return <FormDetailPage formData={form} />
+  return <FormDetailPage formData={formData} />
 }

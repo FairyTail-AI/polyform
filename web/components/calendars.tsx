@@ -26,8 +26,8 @@ export function Calendars({
   return (
     <>
       {calendars.map((calendar, index) => (
-        <React.Fragment key={calendar.title}>
-          <SidebarGroup key={calendar.title} className="py-0">
+        <React.Fragment key={calendar.name}>
+          <SidebarGroup key={calendar.name} className="py-0">
             <Collapsible
               defaultOpen={index === 0}
               className="group/collapsible"
@@ -37,7 +37,7 @@ export function Calendars({
                 className="group/label w-full text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 <CollapsibleTrigger>
-                  {calendar.title}{" "}
+                  {calendar.name}{" "}
                   <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
                 </CollapsibleTrigger>
               </SidebarGroupLabel>

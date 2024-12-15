@@ -2,16 +2,79 @@
 
 import * as React from "react"
 import {FormQuestionRead} from "@/types/generated"
+import {cn} from "@/lib/utils";
+import FormQuestionDetailHeader
+  from "@/components/pages/forms/[formId]/form-question-detail/form-question-detail-header";
+import FormQuestionFooter from "@/components/pages/forms/[formId]/form-question-detail/form-question-footer";
+import {Input} from "@/components/ui/input";
+import {Card, CardContent} from "@/components/ui/card";
 
 interface FormDetailPageProps {
   formQuestionData: FormQuestionRead
 }
 
 export default function FormQuestionDetailPage({ formQuestionData }: FormDetailPageProps) {
+  const isHideShadow = true;
+  const isHideBorder = true;
 
   return (
-    <>
-      {formQuestionData.title}
-    </>
+    <section className="relative h-svh">
+      <FormQuestionDetailHeader />
+
+      <div className="container mx-auto px-4">
+
+        <div
+          className="max-w-[552px] flex flex-col mx-auto"
+        >
+          <h3
+            className={cn(
+              "mt-14 scroll-m-20 text-3xl md:text-4xl font-semibold tracking-tight",
+              "text-center"
+            )}
+          >
+            {formQuestionData.title}
+          </h3>
+
+          <div className="my-10	w-full">
+            <Card
+              className={cn(
+                isHideShadow && "shadow-none",
+                isHideBorder && "border-none"
+              )}
+            >
+              {/*<CardHeader>*/}
+
+              {/*</CardHeader>*/}
+              <CardContent
+                className={cn(
+                  "mt-10",
+                )}
+              >
+                <div
+                  className="p-2 border-b-2 border-foreground"
+                >
+                  <Input
+                    placeholder="Full Name"
+                    className={cn(
+                      "h-auto",
+                      "border-none",
+                      // "border-t-0 border-x-0 border-b-2 border-foreground",
+                      "rounded-none shadow-none",
+                      "text-5xl text-center"
+                    )}
+                  />
+                </div>
+                <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
+                  Please enter your real full name (plus third name if you have)
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+      </div>
+
+      <FormQuestionFooter />
+    </section>
   )
 }

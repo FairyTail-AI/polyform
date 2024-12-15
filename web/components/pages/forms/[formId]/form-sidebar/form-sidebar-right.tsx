@@ -1,6 +1,5 @@
 import * as React from "react"
 import { Calendars } from "@/components/calendars"
-import { DatePicker } from "@/components/date-picker"
 import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
@@ -10,37 +9,35 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar"
 import { PlusIcon } from "@radix-ui/react-icons"
+import {useAuth} from "@/context/auth-context";
 
 // This is sample data.
 const data = {
-  user: {
-    title: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
   calendars: [
     {
-      title: "My Calendars",
-      items: ["Personal", "Work", "Family"],
+      name: "Question",
+      items: ["Is response required?"],
     },
     {
-      title: "Favorites",
-      items: ["Holidays", "Birthdays"],
+      name: "Layout",
+      items: ["Is logo centered"],
     },
     {
-      title: "Other",
+      name: "Other",
       items: ["Travel", "Reminders", "Deadlines"],
     },
   ],
 }
 
-export function SidebarRight({
+export function FormSidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
+  const {user} = useAuth()
+
+
   return (
     <Sidebar
       collapsible="none"
@@ -48,19 +45,21 @@ export function SidebarRight({
       {...props}
     >
       <SidebarHeader className="h-16 border-b border-sidebar-border">
-        {/*<NavUser user={data.user} />*/}
+        {user && (
+          <NavUser user={user} />
+        )}
       </SidebarHeader>
       <SidebarContent>
-        <DatePicker />
+        {/*<DatePicker />*/}
         <SidebarSeparator className="mx-0" />
-        {/*<Calendars calendars={data.calendars} />*/}
+        <Calendars calendars={data.calendars} />
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton>
               <PlusIcon />
-              <span>New Calendar</span>
+              <span>Apply Custom Page Theme</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
