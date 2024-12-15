@@ -45,8 +45,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Formy",
-  description: "Eazy and attractive forms for your business",
+  title: "Formzy",
+  description: "Easy and attractive forms for your business that bring leads",
 };
 
 export default function RootLayout({

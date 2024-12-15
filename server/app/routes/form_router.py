@@ -16,7 +16,7 @@ from app.schemas import (
     FormRead,
     FormUpdate,
 )
-from app.schemas.question_schemas import QuestionCreate, QuestionRead
+from app.schemas.question_schemas import FormQuestionCreate, FormQuestionRead
 from app.services import FormService
 from database import get_session
 
@@ -93,7 +93,7 @@ async def delete(
 
 @form_router.get(
     "/{form_id}/questions",
-    response_model=List[QuestionRead],
+    response_model=List[FormQuestionRead],
 )
 async def list_form_questions(
     form_id: UUID4,
@@ -106,16 +106,32 @@ async def list_form_questions(
 
 @form_router.post(
     "/{form_id}/questions",
-    response_model=QuestionRead,
+    response_model=FormQuestionRead,
     status_code=status.HTTP_201_CREATED,
 )
 async def create_form_question(
     form_id: UUID4,
-    question_data: QuestionCreate,
+    question_data: FormQuestionCreate,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ):
     """Create a new question by form ID"""
     return FormService(session).create_question_by_pk(
         form_id, question_data, current_user
+    )
+
+
+@form_router.delete(
+    "/{form_id}/questions/{question_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def create_form_question(
+    form_id: UUID4,
+    question_id: UUID4,
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+):
+    """Delete a new question by form ID"""
+    return FormService(session).delete_question_by_pk(
+        form_id, question_id, current_user
     )

@@ -1,0 +1,14 @@
+/* generated using openapi-typescript-codegen -- do not edit */
+/* istanbul ignore file */
+/* tslint:disable */
+/* eslint-disable */
+import type { QuestionType } from './QuestionType';
+/**
+ * Schema for creating a new question
+ */
+export type FormQuestionCreate = {
+  type: QuestionType;
+  title: string;
+  description?: (string | null);
+};
+

@@ -2,7 +2,7 @@
 
 import {
   ArrowUpRight,
-  Link,
+  Link, Loader2,
   StarOff,
   Trash2,
 } from "lucide-react"
@@ -20,23 +20,37 @@ import {
   SidebarMenu,
   SidebarMenuAction,
   SidebarMenuButton,
-  SidebarMenuItem,
+  SidebarMenuItem, SidebarMenuSkeleton,
   useSidebar,
 } from "@/components/ui/sidebar"
-import {DotsHorizontalIcon, PlusIcon} from "@radix-ui/react-icons"
-import DialogFormCreateQuestionButton
-  from "@/components/pages/forms/[formId]/form-sidebar/dialog-form-create-question-button";
+import {DotsHorizontalIcon} from "@radix-ui/react-icons"
+import {useFormQuestions} from "@/hooks/form/use-form-questions";
+import {useParams} from "next/navigation";
+import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
+import {FormQuestionRead} from "@/types/generated";
+import {toast} from "sonner";
 
-export function FormNavQuestions({
-  stepsData,
-}: {
-  stepsData: {
-    title: string
-    url: string
-    order: number
-  }[]
-}) {
+export function FormNavQuestions() {
+  const params = useParams()
+  const formId = params.formId as string
+
   const { isMobile } = useSidebar()
+
+  const {data, isLoading, isError, isSuccess} = useFormQuestions(formId)
+  const deleteFormQuestionMutation = useDeleteFormQuestion(formId)
+
+  const handleDeleteFormQuestion = (formQuestion: FormQuestionRead) => {
+    deleteFormQuestionMutation.mutate(formQuestion.question_id, {
+      onError: () => {
+        toast.error("Failed to delete form question", {
+          description: `${formQuestion.title}' Delete Error.`
+        })
+      },
+      onSuccess: () => {
+        toast("Form question deleted successfully")
+      }
+    })
+  }
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
@@ -44,17 +58,34 @@ export function FormNavQuestions({
         Questions
       </SidebarGroupLabel>
       <SidebarMenu>
-        {stepsData.map((item) => (
-          <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton asChild>
-              <a href={item.url} title={item.title}>
-                <span>{item.order}</span>
-                <span>{item.title}</span>
-              </a>
+        {(isSuccess && !data?.length) && (
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild className="text-sidebar-foreground/70">
+              <span>There is No Questions yet</span>
             </SidebarMenuButton>
+          </SidebarMenuItem>
+        )}
+
+
+        {isLoading && (
+          <SidebarMenuSkeleton className="w-full" />
+        )}
+
+        {isSuccess && data?.map((formQuestion) => (
+          <SidebarMenuItem key={formQuestion.question_id}>
+            <SidebarMenuButton asChild>
+              <div title={formQuestion.title}>
+                <span>{`${formQuestion.order}.`}</span>
+                <span>{formQuestion.title}</span>
+              </div>
+            </SidebarMenuButton>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuAction showOnHover>
+                  {deleteFormQuestionMutation.isPending && (
+                    <Loader2 className="animate-spin"/>
+                  )}
                   <DotsHorizontalIcon />
                   <span className="sr-only">More</span>
                 </SidebarMenuAction>
@@ -64,10 +95,6 @@ export function FormNavQuestions({
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
-                <DropdownMenuItem>
-                  <StarOff className="text-muted-foreground" />
-                  <span>Remove from Favorites</span>
-                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <Link className="text-muted-foreground" />
@@ -78,7 +105,10 @@ export function FormNavQuestions({
                   <span>Open in New Tab</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  disabled={deleteFormQuestionMutation.isPending}
+                  onClick={() => handleDeleteFormQuestion(formQuestion)}
+                >
                   <Trash2 className="text-muted-foreground" />
                   <span>Delete</span>
                 </DropdownMenuItem>
@@ -86,16 +116,16 @@ export function FormNavQuestions({
             </DropdownMenu>
           </SidebarMenuItem>
         ))}
-        <SidebarMenuItem>
-          <SidebarMenuButton className="text-sidebar-foreground/70" asChild>
-            <DialogFormCreateQuestionButton />
-          </SidebarMenuButton>
+        {/*<SidebarMenuItem>*/}
+        {/*  <SidebarMenuButton className="text-sidebar-foreground/70" asChild>*/}
+        {/*    <DialogFormCreateQuestionButton />*/}
+        {/*  </SidebarMenuButton>*/}
 
-          {/*<SidebarMenuButton className="text-sidebar-foreground/70">*/}
-          {/*  <PlusIcon />*/}
-          {/*  <span>Add Question</span>*/}
-          {/*</SidebarMenuButton>*/}
-        </SidebarMenuItem>
+        {/*  /!*<SidebarMenuButton className="text-sidebar-foreground/70">*!/*/}
+        {/*  /!*  <PlusIcon />*!/*/}
+        {/*  /!*  <span>Add Question</span>*!/*/}
+        {/*  /!*</SidebarMenuButton>*!/*/}
+        {/*</SidebarMenuItem>*/}
 
       </SidebarMenu>
     </SidebarGroup>

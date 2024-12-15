@@ -13,8 +13,8 @@ from app.schemas import (
     FormDetailRead,
     FormFilter,
     FormListRead,
+    FormQuestionCreate,
     FormUpdate,
-    QuestionCreate,
 )
 
 
@@ -142,7 +142,7 @@ class FormService:
         return questions
 
     def create_question_by_pk(
-        self, pk: UUID4, question_data: QuestionCreate, current_user: User
+        self, pk: UUID4, question_data: FormQuestionCreate, current_user: User
     ) -> Question:
         instance = self.__get_or_throw_404(pk)
 
@@ -151,3 +151,17 @@ class FormService:
         )
 
         return question
+
+    def delete_question_by_pk(
+        self, pk: UUID4, question_id: UUID4, current_user: User
+    ) -> None:
+        instance = self.__get_or_throw_404(pk)
+
+        if instance.created_by_id != current_user.id:
+            raise PermissionDeniedException()
+
+        self.question_service(self.session).delete(
+            pk=question_id,
+        )
+
+        return None

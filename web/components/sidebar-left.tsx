@@ -19,12 +19,14 @@ import { NavWorkspaces } from "@/components/nav-workspaces"
 import { TeamSwitcher } from "@/components/team-switcher"
 import {
   Sidebar,
-  SidebarContent,
+  SidebarContent, SidebarFooter,
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
 import {cn} from "@/lib/utils";
 import {FormNavQuestions} from "@/components/pages/forms/[formId]/form-sidebar/form-nav-questions";
+import DialogFormCreateQuestionButton
+  from "@/components/pages/forms/[formId]/form-sidebar/dialog-form-create-question-button";
 
 // This is sample data.
 const data = {
@@ -275,11 +277,14 @@ export function SidebarLeft({
       {/*  <NavMain items={data.navMain} />*/}
       {/*</SidebarHeader>*/}
       <SidebarContent>
-        <FormNavQuestions stepsData={data.steps} />
+        <FormNavQuestions />
         {/*<NavWorkspaces workspaces={data.workspaces} />*/}
         {/*<NavSecondary items={data.navSecondary} className="mt-auto" />*/}
       </SidebarContent>
       <SidebarRail />
+      <SidebarFooter>
+        <DialogFormCreateQuestionButton />
+      </SidebarFooter>
     </Sidebar>
   )
 }

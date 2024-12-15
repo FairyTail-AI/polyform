@@ -10,33 +10,19 @@ import {
 } from "@/components/ui/dialog";
 import {Loader2, Plus} from "lucide-react";
 import {Button} from "@/components/ui/button";
-import {useCreateForm} from "@/hooks/form/use-create-form";
-import {useRouter} from "next/navigation";
+import {useParams} from "next/navigation";
 import {toast} from "sonner";
-import {Card, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
+import {QuestionType} from "@/types/generated";
+import {useCreateFormQuestion} from "@/hooks/form/use-create-form-question";
+import QuestionTypeCard from "@/components/pages/forms/[formId]/form-sidebar/question-type-card";
 
-interface QuestionTypeCardProps {
-  type: string;
+
+
+const QUESTION_TYPES_SELECT: {
+  type: QuestionType;
   title: string;
   description: string;
-  onClick: () => void;
-}
-
-const QuestionTypeCard = ({type, title, description, onClick}: QuestionTypeCardProps) => {
-  return (
-    <Card
-      className="hover:cursor-pointer"
-      onClick={onClick}
-    >
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-    </Card>
-  )
-}
-
-const QUESTION_TYPES_SELECT: Omit<QuestionTypeCardProps, 'onClick'>[] = [
+}[] = [
   {
     type: "text",
     title: "Text",
@@ -45,7 +31,7 @@ const QUESTION_TYPES_SELECT: Omit<QuestionTypeCardProps, 'onClick'>[] = [
   {
     type: "number",
     title: "Number",
-    description: "Any number only value (ex. amount of monthly income)"
+    description: "Any number only value"
   },
   {
     type: "measurement",
@@ -70,20 +56,29 @@ const QUESTION_TYPES_SELECT: Omit<QuestionTypeCardProps, 'onClick'>[] = [
 ]
 
 export default function DialogFormCreateQuestionButton() {
-  const router = useRouter()
-  const createMutation = useCreateForm()
+  const params = useParams()
+  const formId = params.formId as string
 
-  const isFormLoading = createMutation.isPending;
+  const createFormQuestionMutation = useCreateFormQuestion(formId)
+  const isFormLoading = createFormQuestionMutation.isPending;
 
-  const handleCreateQuestion = (questionType: string) => {
-    createMutation.mutate({}, {
+  const handleCreateQuestion = (
+    type: QuestionType,
+    title: string,
+    description: string,
+  ) => {
+    createFormQuestionMutation.mutate({
+      type: type,
+      title: `Your awesome ${title}`,
+      description: description,
+    }, {
       onError: (error) => {
         toast.error("Form Create Error", {
           description: error.response?.data.detail as string,
         })
       },
-      onSuccess: (res) => {
-        router.push(`/forms/${res.form_id}`)
+      onSuccess: () => {
+        toast("Question has been successfully created")
       },
     })
   };
@@ -91,7 +86,8 @@ export default function DialogFormCreateQuestionButton() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="w-full">
+        <Button className="w-full" disabled={isFormLoading}>
+          {isFormLoading && <Loader2 className="animate-spin"/>}
           <Plus/>
           Add Question
         </Button>
@@ -106,13 +102,14 @@ export default function DialogFormCreateQuestionButton() {
 
         <div className="grid grid-cols-2 gap-4 py-4">
           {QUESTION_TYPES_SELECT.map(qts => (
-            <QuestionTypeCard
-              key={qts.type}
-              type={qts.type}
-              title={qts.title}
-              description={qts.description}
-              onClick={() => handleCreateQuestion(qts.type)}
-            />
+            <DialogTrigger key={qts.type}>
+              <QuestionTypeCard
+                type={qts.type}
+                title={qts.title}
+                description={qts.description}
+                onClick={handleCreateQuestion}
+              />
+            </DialogTrigger>
           ))}
         </div>
 

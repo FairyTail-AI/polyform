@@ -11,22 +11,22 @@ class QuestionBase(BaseModel):
     type: QuestionType
     title: str
     description: Optional[str] = None
-    order: int
 
 
-class QuestionCreate(QuestionBase):
+class FormQuestionCreate(QuestionBase):
     """Schema for creating a new question"""
 
     pass
 
 
-class QuestionRead(QuestionBase):
+class FormQuestionRead(QuestionBase):
     """Schema for reading Question data"""
 
     question_id: UUID4
     is_required: bool
     settings: Dict[str, str] = Field(default_factory=dict)
     options: List[str] = Field(default_factory=list)
+    order: int
 
     model_config = ConfigDict(
         from_attributes=True,
