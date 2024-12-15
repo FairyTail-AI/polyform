@@ -35,12 +35,17 @@ async def get_user_manager(
     yield UserManager(user_db)
 
 
+lifetime_seconds: int = int(timedelta(days=7).total_seconds())
+
+
 def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
-    return JWTStrategy(secret=AUTH_SECRET_KEY, lifetime_seconds=3600)
+    return JWTStrategy(
+        secret=AUTH_SECRET_KEY, lifetime_seconds=lifetime_seconds
+    )
 
 
 cookie_transport = CookieTransport(
-    cookie_max_age=timedelta(days=7).total_seconds(),
+    cookie_max_age=lifetime_seconds,
     cookie_httponly=True,
     cookie_secure=ENVIRONMENT == "production",
     cookie_name="eazyformauth",
