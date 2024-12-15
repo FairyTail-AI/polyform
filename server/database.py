@@ -76,8 +76,8 @@ def get_session():
         except Exception:
             session.rollback()
             raise
-        finally:
-            session.close()
+        # finally:
+        #     session.close()
 
 
 async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
