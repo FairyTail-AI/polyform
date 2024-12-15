@@ -1,7 +1,4 @@
-import {Button} from "@/components/ui/button";
-import {ChevronLeft} from "lucide-react";
 import * as React from "react";
-import {useRouter} from "next/navigation";
 import {FormDetailRead} from "@/types/generated";
 import {SidebarTrigger} from "@/components/ui/sidebar";
 import {Separator} from "@/components/ui/separator";
@@ -19,7 +16,6 @@ export default function FormHeader({
 }: {
   formData: FormDetailRead,
 }) {
-  const router = useRouter()
 
   return (
     <>
@@ -42,7 +38,7 @@ export default function FormHeader({
     {/*  </div>*/}
     {/*</header>*/}
 
-    <header className="sticky top-0 flex h-14 shrink-0 items-center gap-2 bg-background">
+    <header className="z-20 sticky top-0 flex h-14 shrink-0 items-center gap-2 bg-background">
       <div className="flex flex-1 items-center gap-2 px-3">
         <SidebarTrigger/>
         <Separator orientation="vertical" className="mr-2 h-4"/>

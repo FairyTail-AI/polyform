@@ -92,6 +92,22 @@ async def delete(
 
 
 @form_router.get(
+    "/{form_id}/questions/{question_id}",
+    response_model=FormQuestionRead,
+)
+async def retrieve_form_questions(
+    form_id: UUID4,
+    question_id: UUID4,
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+):
+    """Get form question by form ID"""
+    return FormService(session).retrieve_question_by_pk(
+        form_id, question_id, current_user
+    )
+
+
+@form_router.get(
     "/{form_id}/questions",
     response_model=List[FormQuestionRead],
 )
@@ -125,7 +141,7 @@ async def create_form_question(
     "/{form_id}/questions/{question_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
-async def create_form_question(
+async def delete_form_question(
     form_id: UUID4,
     question_id: UUID4,
     current_user: User = Depends(current_active_user),

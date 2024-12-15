@@ -13,9 +13,8 @@ class QuestionService:
         self.model = Question
         self.session = session
 
-    def __get_or_throw_404(self, pk: UUID4) -> Type[Question]:
+    def retrieve(self, pk: UUID4) -> Type[Question]:
         """Get question by ID with form relationship loaded"""
-        # Check if user has access to the form
 
         instance = (
             self.session.query(self.model)
@@ -86,5 +85,5 @@ class QuestionService:
 
     def delete(self, pk: UUID4) -> None:
         """Delete a question"""
-        instance = self.__get_or_throw_404(pk)
+        instance = self.retrieve(pk)
         self.session.delete(instance)
