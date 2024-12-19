@@ -3,7 +3,7 @@
 import { useForm } from "@/hooks/form/use-form"
 import { useParams } from "next/navigation"
 import LoaderFull from "@/components/loader-full";
-import FormDetailPage from "@/components/pages/forms/[formId]/form-detail-page";
+import FormDetailPage from "@/components/pages/form-detail/form-detail-page";
 
 export default function FormDetailRoute() {
   const params = useParams()

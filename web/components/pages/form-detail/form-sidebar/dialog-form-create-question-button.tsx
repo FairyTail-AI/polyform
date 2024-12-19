@@ -14,7 +14,7 @@ import {useParams} from "next/navigation";
 import {toast} from "sonner";
 import {QuestionType} from "@/types/generated";
 import {useCreateFormQuestion} from "@/hooks/form/use-create-form-question";
-import QuestionTypeCard from "@/components/pages/forms/[formId]/form-sidebar/question-type-card";
+import QuestionTypeCard from "@/components/pages/form-detail/form-sidebar/question-type-card";
 
 
 

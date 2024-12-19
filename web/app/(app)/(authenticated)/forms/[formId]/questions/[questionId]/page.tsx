@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation"
 import LoaderFull from "@/components/loader-full";
-import FormQuestionDetailPage from "@/components/pages/forms/[formId]/form-question-detail/form-question-detail-page";
+import FormQuestionDetailPage from "@/components/pages/form-detail/form-question-detail/form-question-detail-page";
 import {useFormQuestion} from "@/hooks/form/use-form-question";
 
 export default function FormQuestionDetailRoute() {

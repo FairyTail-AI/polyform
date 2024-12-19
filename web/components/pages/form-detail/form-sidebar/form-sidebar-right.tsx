@@ -1,5 +1,4 @@
 import * as React from "react"
-import { Calendars } from "@/components/calendars"
 import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
@@ -13,6 +12,9 @@ import {
 } from "@/components/ui/sidebar"
 import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
+import {SidebarGroupQuestion} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question";
+import {useFormDetailPage} from "@/context/form-detail-page-context";
+import {useFormQuestion} from "@/hooks/form/use-form-question";
 
 // This is sample data.
 const data = {
@@ -36,7 +38,9 @@ export function FormSidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   const {user} = useAuth()
+  const {formData, focusedQuestionId} = useFormDetailPage()
 
+  const {data, isSuccess, isLoading} = useFormQuestion(formData.form_id, focusedQuestionId)
 
   return (
     <Sidebar
@@ -52,7 +56,10 @@ export function FormSidebarRight({
       <SidebarContent>
         {/*<DatePicker />*/}
         <SidebarSeparator className="mx-0" />
-        <Calendars calendars={data.calendars} />
+        {data && (
+          <SidebarGroupQuestion questionData={data} />
+        )}
+        <SidebarSeparator className="mx-0" />
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

@@ -4,8 +4,8 @@ import * as React from "react"
 import {FormQuestionRead} from "@/types/generated"
 import {cn} from "@/lib/utils";
 import FormQuestionDetailHeader
-  from "@/components/pages/forms/[formId]/form-question-detail/form-question-detail-header";
-import FormQuestionFooter from "@/components/pages/forms/[formId]/form-question-detail/form-question-footer";
+  from "@/components/pages/form-detail/form-question-detail/form-question-detail-header";
+import FormQuestionFooter from "@/components/pages/form-detail/form-question-detail/form-question-footer";
 import {Input} from "@/components/ui/input";
 import {Card, CardContent} from "@/components/ui/card";
 
@@ -65,7 +65,7 @@ export default function FormQuestionDetailPage({ formQuestionData }: FormDetailP
                   />
                 </div>
                 <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
-                  Please enter your real full name (plus third name if you have)
+                  {formQuestionData.description}
                 </p>
               </CardContent>
             </Card>
