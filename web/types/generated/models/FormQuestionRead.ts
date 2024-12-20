@@ -9,7 +9,8 @@ import type { QuestionType } from './QuestionType';
 export type FormQuestionRead = {
   type: QuestionType;
   title: string;
-  description?: (string | null);
+  placeholder?: (string | null);
+  help_text?: (string | null);
   question_id: string;
   is_required: boolean;
   settings?: Record<string, string>;

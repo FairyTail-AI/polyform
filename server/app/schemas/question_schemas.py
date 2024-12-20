@@ -10,7 +10,8 @@ class QuestionBase(BaseModel):
 
     type: QuestionType
     title: str
-    description: Optional[str] = None
+    placeholder: Optional[str] = None
+    help_text: Optional[str] = None
 
 
 class FormQuestionCreate(QuestionBase):
@@ -41,7 +42,7 @@ class FormQuestionRead(QuestionBase):
                 "is_required": True,
                 "settings": {
                     "display_type": "radio",
-                    "show_description": True,
+                    "show_help_text": True,
                 },
                 "options": ["Mesomorph", "Endomorph", "Ectomorph"],
             }

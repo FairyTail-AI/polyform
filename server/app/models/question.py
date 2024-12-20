@@ -39,8 +39,17 @@ class Question(Base):
     )
 
     title: Mapped[str] = mapped_column(String(500))
-    # info for modal which explains what is the body type for example: mesomorph, endomorp etc.
-    description: Mapped[str] = mapped_column(String(1000), nullable=True)
+    placeholder: Mapped[str] = mapped_column(
+        String(40),
+        nullable=True,
+        comment="Input field placeholder",
+    )
+    help_text: Mapped[str] = mapped_column(
+        String(1000),
+        nullable=True,
+        comment="The short text shown under field that helps user to enter accurate value",
+        # Example: Please enter your real full name (third name if you have)
+    )
     order: Mapped[int] = mapped_column(Integer)
     is_required: Mapped[bool] = mapped_column(Boolean, default=False)
     settings: Mapped[dict] = mapped_column(JSON, default={})
