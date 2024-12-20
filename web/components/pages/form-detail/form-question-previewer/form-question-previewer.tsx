@@ -9,7 +9,7 @@ import {cn} from "@/lib/utils";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 
 function FormQuestionBlockPreviewerView() {
-  const {resizablePanelRef, formData, focusedQuestionId} = useFormDetailPage()
+  const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
 
   const formId = formData.form_id;
 
@@ -39,19 +39,22 @@ function FormQuestionBlockPreviewerView() {
             {/*  height={900}*/}
             {/*  className="hidden object-cover dark:block md:hidden md:dark:hidden"*/}
             {/*/>*/}
-            <iframe
-              src={`/forms/${formId}/questions/${focusedQuestionId}`}
-              // height={item.meta?.iframeHeight ?? 930}
-              height={730}
-              className={cn(
-                "relative z-20 hidden w-full bg-background md:block",
-                // "h-svh",
-                // "h-[calc(100svh - 100px)]",
-              )}
-            />
+            {focusedQuestion?.question_id && (
+              <iframe
+                src={`/forms/${formId}/questions/${focusedQuestion?.question_id}`}
+                // height={item.meta?.iframeHeight ?? 930}
+                height={730}
+                className={cn(
+                  "relative z-20 hidden w-full bg-background md:block",
+                  // "h-svh",
+                  // "h-[calc(100svh - 100px)]",
+                )}
+              />
+            )}
           </ResizablePanel>
-          <ResizableHandle className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all after:hover:h-10 md:block" />
-          <ResizablePanel defaultSize={0} minSize={0} />
+          <ResizableHandle
+            className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all after:hover:h-10 md:block"/>
+          <ResizablePanel defaultSize={0} minSize={0}/>
         </ResizablePanelGroup>
       </div>
     </div>
@@ -60,7 +63,7 @@ function FormQuestionBlockPreviewerView() {
 
 
 function FormQuestionPreviewerToolbar() {
-  const {resizablePanelRef, formData, focusedQuestionId} = useFormDetailPage()
+  const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
 
   const formId = formData.form_id;
 
@@ -134,18 +137,20 @@ function FormQuestionPreviewerToolbar() {
               <Smartphone className="h-3.5 w-3.5"/>
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4"/>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-[22px] w-[22px] rounded-sm p-0"
-              asChild
-              title="Open in New Tab"
-            >
-              <Link href={`/forms/${formId}/questions/${focusedQuestionId}`} target="_blank">
-                <span className="sr-only">Open in New Tab</span>
-                <Fullscreen className="h-3.5 w-3.5"/>
-              </Link>
-            </Button>
+            {focusedQuestion?.question_id && (
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-[22px] w-[22px] rounded-sm p-0"
+                asChild
+                title="Open in New Tab"
+              >
+                <Link href={`/forms/${formId}/questions/${focusedQuestion.question_id}`} target="_blank">
+                  <span className="sr-only">Open in New Tab</span>
+                  <Fullscreen className="h-3.5 w-3.5"/>
+                </Link>
+              </Button>
+            )}
           </ToggleGroup>
         </div>
         <Separator orientation="vertical" className="mx-1 hidden h-4 md:flex"/>

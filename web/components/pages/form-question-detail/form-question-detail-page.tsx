@@ -64,9 +64,11 @@ export default function FormQuestionDetailPage({ formQuestionData }: FormDetailP
                     )}
                   />
                 </div>
-                <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
-                  {formQuestionData.description}
-                </p>
+                {formQuestionData.help_text && (
+                  <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
+                    {formQuestionData.help_text}
+                  </p>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -74,7 +76,7 @@ export default function FormQuestionDetailPage({ formQuestionData }: FormDetailP
 
       </div>
 
-      <FormQuestionFooter />
+      <FormQuestionFooter/>
     </section>
   )
 }

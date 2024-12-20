@@ -12,35 +12,12 @@ import {
 } from "@/components/ui/sidebar"
 import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
-import {SidebarGroupQuestion} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question";
-import {useFormDetailPage} from "@/context/form-detail-page-context";
-import {useFormQuestion} from "@/hooks/form/use-form-question";
-
-// This is sample data.
-const data = {
-  calendars: [
-    {
-      name: "Question",
-      items: ["Is response required?"],
-    },
-    {
-      name: "Layout",
-      items: ["Is logo centered"],
-    },
-    {
-      name: "Other",
-      items: ["Travel", "Reminders", "Deadlines"],
-    },
-  ],
-}
+import SidebarGroupQuestion from "./sidebar-group-question";
 
 export function FormSidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   const {user} = useAuth()
-  const {formData, focusedQuestionId} = useFormDetailPage()
-
-  const {data, isSuccess, isLoading} = useFormQuestion(formData.form_id, focusedQuestionId)
 
   return (
     <Sidebar
@@ -56,9 +33,7 @@ export function FormSidebarRight({
       <SidebarContent>
         {/*<DatePicker />*/}
         <SidebarSeparator className="mx-0" />
-        {data && (
-          <SidebarGroupQuestion questionData={data} />
-        )}
+        <SidebarGroupQuestion />
         <SidebarSeparator className="mx-0" />
       </SidebarContent>
       <SidebarFooter>

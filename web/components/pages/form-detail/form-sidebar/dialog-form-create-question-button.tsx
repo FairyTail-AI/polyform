@@ -77,7 +77,7 @@ export default function DialogFormCreateQuestionButton() {
     createFormQuestionMutation.mutate({
       type: type,
       title: `Your awesome ${title}`,
-      description: description,
+      help_text: description,
     }, {
       onError: (error) => {
         toast.error("Form Create Error", {

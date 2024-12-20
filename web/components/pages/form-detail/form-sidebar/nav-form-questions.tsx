@@ -33,7 +33,7 @@ import Link from "next/link";
 
 export function NavFormQuestions() {
   const { isMobile } = useSidebar()
-  const {formData, setFocusedQuestionId} = useFormDetailPage()
+  const {formData, focusedQuestion, setFocusedQuestion} = useFormDetailPage()
 
   const {data, isLoading, isSuccess} = useFormQuestions(formData.form_id)
   const deleteFormQuestionMutation = useDeleteFormQuestion(formData.form_id)
@@ -53,7 +53,7 @@ export function NavFormQuestions() {
 
   useLayoutEffect(() => {
     if (isSuccess && !!data?.length) {
-      setFocusedQuestionId(data[0].question_id)
+      setFocusedQuestion(data[0])
     }
   }, [isSuccess])
 
@@ -76,15 +76,15 @@ export function NavFormQuestions() {
           <SidebarMenuSkeleton className="w-full" />
         )}
 
-
         {isSuccess && data?.map((formQuestion) => (
           <SidebarMenuItem
             key={formQuestion.question_id}
           >
             <SidebarMenuButton
               asChild
-              onClick={() => setFocusedQuestionId(formQuestion.question_id)}
+              onClick={() => setFocusedQuestion(formQuestion)}
               className="cursor-pointer"
+              isActive={formQuestion.question_id === focusedQuestion?.question_id}
             >
               <div title={formQuestion.title}>
                 <span>{`${formQuestion.order}.`}</span>

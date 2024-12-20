@@ -45,7 +45,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "FormzWorld",
+  title: "Peazy Form",
   description: "Easy and attractive forms for your business that bring leads",
 };
 
