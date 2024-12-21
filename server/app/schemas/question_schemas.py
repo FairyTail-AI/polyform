@@ -18,7 +18,7 @@ class QuestionBase(BaseModel):
 class FormQuestionCreate(QuestionBase):
     """Schema for creating a new question"""
 
-    pass
+    is_required: Optional[bool] = True
 
 
 class FormQuestionRead(QuestionBase):
