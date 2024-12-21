@@ -3,6 +3,7 @@ from typing import Dict, List, Optional
 from pydantic import UUID4, BaseModel, ConfigDict, Field
 
 from app.models import QuestionType
+from app.schemas import OptionUpdate
 
 
 class QuestionBase(BaseModel):
@@ -62,3 +63,14 @@ class QuestionRead(QuestionBase):
     model_config = ConfigDict(
         from_attributes=True,
     )
+
+
+class QuestionUpdate(QuestionBase):
+    """Schema for updating an existing form"""
+
+    order: int
+    is_required: Optional[bool] = None
+    settings: Dict[str, str] = Field(default_factory=dict)
+    options: Optional[List[OptionUpdate]] = None
+
+    model_config = ConfigDict(from_attributes=True)

@@ -7,7 +7,7 @@ from app.dependencies.user import (
     fastapi_users,
     google_oauth_client,
 )
-from app.routes import form_router
+from app.routes import form_router, question_router
 from app.schemas import UserCreate, UserRead, UserUpdate
 from config import (
     AUTH_SECRET_KEY,
@@ -80,3 +80,6 @@ app.include_router(
 )
 
 app.include_router(form_router, prefix=f"{API_PREFIX}/forms", tags=["form"])
+app.include_router(
+    question_router, prefix=f"{API_PREFIX}/questions", tags=["question"]
+)
