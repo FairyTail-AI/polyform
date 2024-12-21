@@ -48,3 +48,17 @@ class FormQuestionRead(QuestionBase):
             }
         },
     )
+
+
+class QuestionRead(QuestionBase):
+    """Schema for reading Question data"""
+
+    question_id: UUID4
+    is_required: bool
+    settings: Dict[str, str] = Field(default_factory=dict)
+    options: List[str] = Field(default_factory=list)
+    order: int
+
+    model_config = ConfigDict(
+        from_attributes=True,
+    )

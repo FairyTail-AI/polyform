@@ -135,9 +135,11 @@ class FormService:
     ) -> Type[Question]:
         self.retrieve(pk, current_user)
 
-        questions = self.question_service(self.session).retrieve(question_id)
+        question = self.question_service(self.session).retrieve(
+            question_id, current_user
+        )
 
-        return questions
+        return question
 
     def list_questions_by_pk(
         self, pk: UUID4, current_user: User
@@ -171,6 +173,7 @@ class FormService:
 
         self.question_service(self.session).delete(
             pk=question_id,
+            current_user=current_user,
         )
 
         return None
