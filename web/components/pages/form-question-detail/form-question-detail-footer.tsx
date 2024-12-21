@@ -1,7 +1,7 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
 
-export default function FormQuestionFooter() {
+export default function FormQuestionDetailFooter() {
   return (
     <footer
       className={cn(

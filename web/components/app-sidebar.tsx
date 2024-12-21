@@ -49,7 +49,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>
-            EazyForm AI
+            EazyForm
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

@@ -5,7 +5,7 @@ import {FormQuestionRead} from "@/types/generated"
 import {cn} from "@/lib/utils";
 import FormQuestionDetailHeader
   from "@/components/pages/form-question-detail/form-question-detail-header";
-import FormQuestionFooter from "@/components/pages/form-question-detail/form-question-footer";
+import FormQuestionDetailFooter from "@/components/pages/form-question-detail/form-question-detail-footer";
 import {Input} from "@/components/ui/input";
 import {Card, CardContent} from "@/components/ui/card";
 
@@ -76,7 +76,7 @@ export default function FormQuestionDetailPage({ formQuestionData }: FormDetailP
 
       </div>
 
-      <FormQuestionFooter/>
+      <FormQuestionDetailFooter/>
     </section>
   )
 }
