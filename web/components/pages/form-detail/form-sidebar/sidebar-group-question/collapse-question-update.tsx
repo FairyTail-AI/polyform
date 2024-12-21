@@ -6,15 +6,53 @@ import {SelectQuestionType} from "@/components/autocomplete/question-type-select
 import * as React from "react";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {useForm} from "@mantine/form";
+import {type OptionUpdate, type QuestionType, QuestionUpdate} from "@/types/generated";
+import {useLayoutEffect} from "react";
+import {Input} from "@/components/ui/input";
+import {Textarea} from "@/components/ui/textarea";
+import {Checkbox} from "@/components/ui/checkbox";
+
+interface FormValues extends QuestionUpdate {
+  type: QuestionType;
+  title: string;
+  placeholder?: (string | null);
+  help_text?: (string | null);
+  order: number;
+  is_required?: (boolean | null);
+  settings?: Record<string, string>;
+  options?: (Array<OptionUpdate> | null);
+}
 
 export function CollapseQuestionUpdate() {
   const {focusedQuestion} = useFormDetailPage()
 
-  const form = useForm({
-    initialValues: {
+  const initialValues: FormValues = {
+    type: "text",
+    title: "What's your name?",
+    placeholder: "Full Name",
+    help_text: "Your help text which helps user to enter accurate value",
+    order: 1,
+    is_required: true,
+    settings: {},
+    options: null,
+  }
 
-    }
+  const form = useForm<FormValues>({
+    initialValues
   })
+
+  useLayoutEffect(() => {
+    if (focusedQuestion) {
+      form.setFieldValue("type", focusedQuestion.type)
+      form.setFieldValue("title", focusedQuestion.title)
+      form.setFieldValue("placeholder", focusedQuestion.placeholder)
+      form.setFieldValue("help_text", focusedQuestion.help_text)
+      form.setFieldValue("order", focusedQuestion.order)
+      form.setFieldValue("is_required", focusedQuestion.is_required)
+      form.setFieldValue("settings", focusedQuestion.settings)
+      // form.setFieldValue("options", focusedQuestion?.options || null)
+    }
+  }, [focusedQuestion])
 
   return (
     <Collapsible
@@ -35,13 +73,56 @@ export function CollapseQuestionUpdate() {
         {focusedQuestion && (
           <SidebarGroupContent>
             <SidebarMenu className="my-4 gap-4">
-              <SidebarMenuItem>
-                <div className="px-2 grid items-center gap-1.5">
-                  <Label htmlFor="title">
+              <SidebarMenuItem className="px-2 space-y-4">
+
+                <div className="grid items-center gap-1.5">
+                  <Label>
                     Type
                   </Label>
-                  <SelectQuestionType value={focusedQuestion.type} />
+                  <SelectQuestionType
+                    value={form.values.type}
+                    onValueChange={v => form.setFieldValue("type", v as QuestionType)}
+                  />
                 </div>
+
+                <div className="grid items-center gap-1.5">
+                  <Label>
+                    Title
+                  </Label>
+                  <Input
+                    {...form.getInputProps("title")}
+                  />
+                </div>
+
+                <div className="grid items-center gap-1.5">
+                  <Label>
+                    Placeholder
+                  </Label>
+                  <Input
+                    {...form.getInputProps("placeholder")}
+                  />
+                </div>
+
+                <div className="grid items-center gap-1.5">
+                  <Label>
+                    Help Text
+                  </Label>
+                  <Textarea
+                    {...form.getInputProps("help_text")}
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="is_required"
+                    title="Is Required"
+                    checked={!!form.values.is_required}
+                    onCheckedChange={form.getInputProps("is_required", {type: "checkbox"}).onChange}
+                  />
+                  <Label htmlFor="is_required" className="cursor-pointer">
+                    Is Response required
+                  </Label>
+                </div>
+
               </SidebarMenuItem>
               {/*<SidebarMenuItem>*/}
               {/*  <div className="px-2 grid items-center gap-1.5">*/}

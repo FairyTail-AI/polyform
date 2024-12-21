@@ -11,5 +11,6 @@ export type FormQuestionCreate = {
   title: string;
   placeholder?: (string | null);
   help_text?: (string | null);
+  is_required?: (boolean | null);
 };
 

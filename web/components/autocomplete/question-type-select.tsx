@@ -22,9 +22,11 @@ const QUESTION_TYPES: {
   {label: 'Multi-Select', value: 'multi_select'},
 ]
 
-export function SelectQuestionType({value}: {value: QuestionType}) {
+type SelectQuestionTypeProps = React.ComponentProps<typeof Select>
+
+export function SelectQuestionType(props: SelectQuestionTypeProps) {
   return (
-    <Select defaultValue={value}>
+    <Select {...props}>
       <SelectTrigger>
         <SelectValue placeholder="Select a question type" />
       </SelectTrigger>

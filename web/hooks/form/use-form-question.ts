@@ -5,7 +5,7 @@ import {axiosInstance} from "@/lib/axios-instance";
 
 export const useFormQuestion = (formId: string, questionId: string | null) => {
   return useQuery<FormQuestionRead, AxiosError<ErrorModel>>({
-    queryKey: ['formQuestion', formId, questionId],
+    queryKey: ['formQuestions', formId, questionId],
     queryFn: () => axiosInstance.get(`/forms/${formId}/questions/${questionId}`),
     enabled: !!formId && !!questionId,
   });

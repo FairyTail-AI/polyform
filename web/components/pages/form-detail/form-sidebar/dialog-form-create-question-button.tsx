@@ -18,7 +18,7 @@ import QuestionTypeCard from "@/components/pages/form-detail/form-sidebar/questi
 
 
 
-const QUESTION_TYPES_SELECT: {
+export const QUESTION_TYPES_SELECT: {
   type: QuestionType;
   title: string;
   description: string;
