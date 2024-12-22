@@ -3,6 +3,7 @@ from typing import Dict, List, Optional
 from pydantic import UUID4, BaseModel, ConfigDict, Field
 
 from app.models import QuestionType
+from app.schemas import OptionUpdate
 
 
 class QuestionBase(BaseModel):
@@ -10,16 +11,17 @@ class QuestionBase(BaseModel):
 
     type: QuestionType
     title: str
-    description: Optional[str] = None
+    placeholder: Optional[str] = None
+    help_text: Optional[str] = None
 
 
 class FormQuestionCreate(QuestionBase):
     """Schema for creating a new question"""
 
-    pass
+    is_required: Optional[bool] = True
 
 
-class FormQuestionRead(QuestionBase):
+class QuestionRead(QuestionBase):
     """Schema for reading Question data"""
 
     question_id: UUID4
@@ -41,9 +43,36 @@ class FormQuestionRead(QuestionBase):
                 "is_required": True,
                 "settings": {
                     "display_type": "radio",
-                    "show_description": True,
+                    "show_help_text": True,
                 },
                 "options": ["Mesomorph", "Endomorph", "Ectomorph"],
             }
         },
     )
+
+
+class QuestionRead(QuestionBase):
+    """Schema for reading Question data"""
+
+    question_id: UUID4
+    is_required: bool
+    settings: Dict[str, str] = Field(default_factory=dict)
+    options: Optional[List[OptionUpdate]] = None
+    order: int
+
+    form_id: UUID4
+
+    model_config = ConfigDict(
+        from_attributes=True,
+    )
+
+
+class QuestionUpdate(QuestionBase):
+    """Schema for updating an existing form"""
+
+    order: int
+    is_required: Optional[bool] = None
+    settings: Dict[str, str] = Field(default_factory=dict)
+    options: Optional[List[OptionUpdate]] = None
+
+    model_config = ConfigDict(from_attributes=True)

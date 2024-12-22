@@ -1,11 +1,11 @@
 from typing import List, Optional, Type
 
 from pydantic import UUID4
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 
-from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, Question, User
-from app.schemas import FormQuestionCreate
+from app.exceptions import QuestionNotFoundException
+from app.models import Form, Option, Question, User
+from app.schemas import FormQuestionCreate, QuestionUpdate
 
 
 class QuestionService:
@@ -13,7 +13,35 @@ class QuestionService:
         self.model = Question
         self.session = session
 
-    def retrieve(self, pk: UUID4) -> Type[Question]:
+    def _reorder_questions(
+        self, form_id: UUID4, deleted_order: Optional[UUID4] = None
+    ) -> None:
+        """
+        Reorder questions after deletion or order change
+
+        Args:
+            form_id: UUID of the form
+            deleted_order: Order number of deleted question (if applicable)
+        """
+        questions = (
+            self.session.query(self.model)
+            .filter(self.model.form_id == form_id)
+            .order_by(self.model.order)
+            .all()
+        )
+
+        # If we're reordering after deletion, decrement order for all questions
+        # that came after the deleted question
+        if deleted_order is not None:
+            for question in questions:
+                if question.order > deleted_order:
+                    question.order -= 1
+        # Otherwise just ensure sequential ordering
+        else:
+            for idx, question in enumerate(questions, start=1):
+                question.order = idx
+
+    def retrieve(self, pk: UUID4, current_user: User) -> Type[Question]:
         """Get question by ID with form relationship loaded"""
 
         instance = (
@@ -23,7 +51,7 @@ class QuestionService:
         )
 
         if not instance:
-            raise FormNotFoundException()
+            raise QuestionNotFoundException()
 
         return instance
 
@@ -83,7 +111,76 @@ class QuestionService:
 
         return questions
 
-    def delete(self, pk: UUID4) -> None:
-        """Delete a question"""
-        instance = self.retrieve(pk)
+    def delete(self, pk: UUID4, current_user: User) -> None:
+        """
+        Delete a question and reorder remaining questions
+
+        Args:
+            pk: Question ID to delete
+            current_user: Current user performing the deletion
+        """
+        instance = self.retrieve(pk, current_user)
+        form_id = instance.form_id
+        deleted_order = instance.order
+
         self.session.delete(instance)
+        self._reorder_questions(form_id, deleted_order)
+        self.session.commit()
+
+    def update(
+        self, pk: UUID4, data: QuestionUpdate, current_user: User
+    ) -> Question:
+        """
+        Update a question and its associated options
+
+        Args:
+            pk: Question ID
+            data: Question update data
+            current_user: Current user performing the update
+
+        Returns:
+            Updated Question instance
+        """
+        instance = self.retrieve(pk, current_user)
+
+        # Update basic question fields
+        update_data = data.model_dump(exclude_unset=True)
+        options_data = update_data.pop("options", None)
+
+        # Update question fields
+        for field, value in update_data.items():
+            setattr(instance, field, value)
+
+        # Handle options update if provided
+        if options_data is not None:
+            # Create a map of existing options by ID
+            existing_options = {opt.option_id: opt for opt in instance.options}
+            updated_option_ids = set()
+
+            for idx, option_data in enumerate(options_data):
+                option_id = option_data.get("option_id")
+
+                if option_id and option_id in existing_options:
+                    # Update existing option
+                    option = existing_options[option_id]
+                    for field, value in option_data.items():
+                        if field != "option_id":
+                            setattr(option, field, value)
+                    updated_option_ids.add(option_id)
+                else:
+                    # Create new option
+                    new_option = Option(
+                        question_id=instance.question_id,
+                        **option_data.dict(exclude={"option_id"}),
+                    )
+                    self.session.add(new_option)
+                    instance.options.append(new_option)
+
+            # Remove options that weren't included in the update
+            for option in list(instance.options):
+                if option.option_id not in updated_option_ids:
+                    self.session.delete(option)
+
+        self.session.commit()
+        self.session.refresh(instance)
+        return instance

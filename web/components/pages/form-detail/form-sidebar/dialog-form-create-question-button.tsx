@@ -14,44 +14,51 @@ import {useParams} from "next/navigation";
 import {toast} from "sonner";
 import {QuestionType} from "@/types/generated";
 import {useCreateFormQuestion} from "@/hooks/form/use-create-form-question";
-import QuestionTypeCard from "@/components/pages/forms/[formId]/form-sidebar/question-type-card";
+import QuestionTypeCard from "@/components/pages/form-detail/form-sidebar/question-type-card";
 
 
 
-const QUESTION_TYPES_SELECT: {
+export const QUESTION_TYPES_SELECT: {
   type: QuestionType;
   title: string;
   description: string;
+  descriptionToApply: string | null;
 }[] = [
   {
     type: "text",
     title: "Text",
-    description: "Any text without validation (ex. name)"
+    description: "Any text without validation (ex. name)",
+    descriptionToApply: null,
   },
   {
     type: "number",
     title: "Number",
-    description: "Any number only value"
+    description: "Any number only value",
+    descriptionToApply: "",
   },
   {
     type: "measurement",
     title: "Measurement",
-    description: "Measurable values (ex. kg, inch, yard, km)"
+    description: "Measurable values (ex. kg, inch, yard, km)",
+    descriptionToApply: "",
   },
   {
     type: "boolean",
     title: "Boolean",
-    description: "Yes or No"
+    description: "Yes or No",
+    descriptionToApply: "",
   },
   {
     type: "select",
     title: "Select",
-    description: "One select out of multiple options"
+    description: "One select out of multiple options",
+    descriptionToApply: "",
   },
   {
     type: "multi_select",
     title: "Multi-Select",
-    description: "Multiple selects out of multiple options"
+    description: "Multiple selects out of multiple options",
+    descriptionToApply: "Choose all that apply",
   },
 ]
 
@@ -70,15 +77,12 @@ export default function DialogFormCreateQuestionButton() {
     createFormQuestionMutation.mutate({
       type: type,
       title: `Your awesome ${title}`,
-      description: description,
+      help_text: description,
     }, {
       onError: (error) => {
-        toast.error("Form Create Error", {
+        toast.error("Question Create Error", {
           description: error.response?.data.detail as string,
         })
-      },
-      onSuccess: () => {
-        toast("Question has been successfully created")
       },
     })
   };

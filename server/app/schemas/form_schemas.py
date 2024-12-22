@@ -5,8 +5,6 @@ from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import UUID4, BaseModel, ConfigDict
 
 from app.models import Form
-
-# from app.schemas.question import QuestionRead
 from app.schemas.user import UserRead
 
 

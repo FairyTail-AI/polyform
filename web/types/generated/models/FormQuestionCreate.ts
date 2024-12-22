@@ -9,6 +9,8 @@ import type { QuestionType } from './QuestionType';
 export type FormQuestionCreate = {
   type: QuestionType;
   title: string;
-  description?: (string | null);
+  placeholder?: (string | null);
+  help_text?: (string | null);
+  is_required?: (boolean | null);
 };
 

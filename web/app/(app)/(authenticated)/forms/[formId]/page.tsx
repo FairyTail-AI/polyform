@@ -3,16 +3,16 @@
 import { useForm } from "@/hooks/form/use-form"
 import { useParams } from "next/navigation"
 import LoaderFull from "@/components/loader-full";
-import FormDetailPage from "@/components/pages/forms/[formId]/form-detail-page";
+import FormDetailPage from "@/components/pages/form-detail/form-detail-page";
 
 export default function FormDetailRoute() {
   const params = useParams()
   const formId = params.formId as string
-  const { data: form, isLoading } = useForm(formId)
+  const { data: formData, isLoading } = useForm(formId)
 
-  if (isLoading || !form) {
+  if (isLoading || !formData) {
     return <LoaderFull />
   }
 
-  return <FormDetailPage formData={form} />
+  return <FormDetailPage formData={formData} />
 }

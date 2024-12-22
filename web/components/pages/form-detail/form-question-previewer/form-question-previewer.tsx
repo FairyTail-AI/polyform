@@ -1,18 +1,18 @@
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {Separator} from "@/components/ui/separator";
 import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
-import {Fullscreen, Monitor, Share, Share2, Smartphone, Tablet} from "lucide-react";
+import {Fullscreen, Monitor, Share2, Smartphone, Tablet} from "lucide-react";
 import {ResizableHandle, ResizablePanel, ResizablePanelGroup} from "@/components/ui/resizable";
-import {
-  FormQuestionPreviewerContextValue,
-  FormQuestionPreviewerProvider,
-  useFormQuestionPreviewer
-} from "@/context/form-question-previewer-context";
 import {Button} from "@/components/ui/button";
 import Link from "next/link";
+import {cn} from "@/lib/utils";
+import {useFormDetailPage} from "@/context/form-detail-page-context";
+import {Label} from "@/components/ui/label";
 
 function FormQuestionBlockPreviewerView() {
-  const { resizablePanelRef, formId, questionId } = useFormQuestionPreviewer()
+  const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
+
+  const formId = formData.form_id;
 
   return (
     <div className="group-data-[view=code]/block-view-wrapper:hidden md:h-[--height]">
@@ -40,15 +40,30 @@ function FormQuestionBlockPreviewerView() {
             {/*  height={900}*/}
             {/*  className="hidden object-cover dark:block md:hidden md:dark:hidden"*/}
             {/*/>*/}
-            <iframe
-              src={`/forms/${formId}/questions/${questionId}`}
-              // height={item.meta?.iframeHeight ?? 930}
-              height={930}
-              className="relative z-20 hidden w-full bg-background md:block"
-            />
+            {focusedQuestion?.question_id && (
+              <iframe
+                // key={`question-${focusedQuestion.question_id}-${Date.now()}`}
+                src={`/forms/${formId}/questions/${focusedQuestion.question_id}`}
+                // height={item.meta?.iframeHeight ?? 930}
+                height={730}
+                className={cn(
+                  "relative z-20 hidden w-full bg-background md:block",
+                  // "h-svh",
+                  // "h-[calc(100svh - 100px)]",
+                )}
+              />
+            )}
+            {!focusedQuestion?.question_id && (
+              <div className="w-full flex justify-center items-center py-20">
+                <Label>
+                  Click on question to preview it here
+                </Label>
+              </div>
+            )}
           </ResizablePanel>
-          <ResizableHandle className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all after:hover:h-10 md:block" />
-          <ResizablePanel defaultSize={0} minSize={0} />
+          <ResizableHandle
+            className="relative hidden w-3 bg-transparent p-0 after:absolute after:right-0 after:top-1/2 after:h-8 after:w-[6px] after:-translate-y-1/2 after:translate-x-[-1px] after:rounded-full after:bg-border after:transition-all after:hover:h-10 md:block"/>
+          <ResizablePanel defaultSize={0} minSize={0}/>
         </ResizablePanelGroup>
       </div>
     </div>
@@ -57,7 +72,9 @@ function FormQuestionBlockPreviewerView() {
 
 
 function FormQuestionPreviewerToolbar() {
-  const { resizablePanelRef, formId, questionId } = useFormQuestionPreviewer()
+  const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
+
+  const formId = formData.form_id;
 
   return (
     <div className="flex w-full items-center gap-2 md:pr-[14px]">
@@ -89,13 +106,13 @@ function FormQuestionPreviewerToolbar() {
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      <Separator orientation="vertical" className="mx-2 hidden h-4 lg:flex"/>
-      <a
-        href={`#`}
-        className="text-sm font-medium underline-offset-2 hover:underline"
-      >
-        Hello
-      </a>
+      {/*<Separator orientation="vertical" className="mx-2 hidden h-4 lg:flex"/>*/}
+      {/*<a*/}
+      {/*  href={`#`}*/}
+      {/*  className="text-sm font-medium underline-offset-2 hover:underline"*/}
+      {/*>*/}
+      {/*  Hello*/}
+      {/*</a>*/}
       <div className="ml-auto hidden items-center gap-2 md:flex">
         <div className="hidden h-7 items-center gap-1.5 rounded-md border p-[2px] shadow-none lg:flex">
           <ToggleGroup
@@ -129,18 +146,20 @@ function FormQuestionPreviewerToolbar() {
               <Smartphone className="h-3.5 w-3.5"/>
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4"/>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-[22px] w-[22px] rounded-sm p-0"
-              asChild
-              title="Open in New Tab"
-            >
-              <Link href={`/forms/${formId}/questions/${questionId}`} target="_blank">
-                <span className="sr-only">Open in New Tab</span>
-                <Fullscreen className="h-3.5 w-3.5"/>
-              </Link>
-            </Button>
+            {focusedQuestion?.question_id && (
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-[22px] w-[22px] rounded-sm p-0"
+                asChild
+                title="Open in New Tab"
+              >
+                <Link href={`/forms/${formId}/questions/${focusedQuestion.question_id}`} target="_blank">
+                  <span className="sr-only">Open in New Tab</span>
+                  <Fullscreen className="h-3.5 w-3.5"/>
+                </Link>
+              </Button>
+            )}
           </ToggleGroup>
         </div>
         <Separator orientation="vertical" className="mx-1 hidden h-4 md:flex"/>
@@ -154,7 +173,7 @@ function FormQuestionPreviewerToolbar() {
             // }}
           >
             <Share2 />
-            Share
+            Publish
             {/*{isCopied ? <Check/> : <Terminal/>}*/}
             {/*<span className="hidden lg:inline">npx shadcn add {item.name}</span>*/}
           </Button>
@@ -170,19 +189,38 @@ function FormQuestionPreviewerToolbar() {
   )
 }
 
-function FormQuestionPreviewer({
-  formId,
-  questionId,
-}: Pick<FormQuestionPreviewerContextValue, "formId" | "questionId">) {
+export function FormQuestionPreviewerWrapper({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <FormQuestionPreviewerProvider
-      formId={formId}
-      questionId={questionId}
+    <div
+      // id={item.name}
+      // data-view={view}
+      className={cn(
+        "group/block-view-wrapper flex min-w-0 flex-col items-stretch gap-4"
+      )}
+      style={
+        {
+          // "--height": item.meta?.iframeHeight ?? "930px",
+          // "--height": "930px",
+          // "--height:"
+        } as React.CSSProperties
+      }
     >
-      <FormQuestionPreviewerToolbar />
-      <FormQuestionBlockPreviewerView />
-    </FormQuestionPreviewerProvider>
+      {children}
+    </div>
   )
 }
 
-export { FormQuestionPreviewer }
+function FormQuestionPreviewer() {
+  return (
+    <FormQuestionPreviewerWrapper>
+      <FormQuestionPreviewerToolbar/>
+      <FormQuestionBlockPreviewerView/>
+    </FormQuestionPreviewerWrapper>
+  )
+}
+
+export {FormQuestionPreviewer}

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import Answer, Form
+    from app.models import Answer, Form, Option
 
 
 class QuestionType(enum.Enum):
@@ -33,30 +33,45 @@ class Question(Base):
     question_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
-    form_id: Mapped[UUID] = mapped_column(ForeignKey("form.form_id"))
+
     type: Mapped[QuestionType] = mapped_column(
         Enum(QuestionType, name="question_type_enum")
     )
-
     title: Mapped[str] = mapped_column(String(500))
-    # info for modal which explains what is the body type for example: mesomorph, endomorp etc.
-    description: Mapped[str] = mapped_column(String(1000), nullable=True)
+    placeholder: Mapped[str] = mapped_column(
+        String(40),
+        nullable=True,
+        comment="Input field placeholder",
+    )
+    help_text: Mapped[str] = mapped_column(
+        String(1000),
+        nullable=True,
+        comment="The short text shown under field that helps user to enter accurate value",
+        # Example: Please enter your real full name (third name if you have)
+    )
     order: Mapped[int] = mapped_column(Integer)
     is_required: Mapped[bool] = mapped_column(Boolean, default=False)
     settings: Mapped[dict] = mapped_column(JSON, default={})
 
-    # For SELECT and MULTI_SELECT questions
-    options: Mapped[List[str]] = mapped_column(JSON, default=[])
-
-    # TODO add once the clients need a custom validation
-    # Validation settings
-    # validation: Mapped[dict] = mapped_column(JSON, default={})
-
     # Relationships
+    form_id: Mapped[UUID] = mapped_column(
+        ForeignKey("form.form_id", name="fk_question_form_id")
+    )
     form: Mapped["Form"] = relationship("Form", back_populates="questions")
     answers: Mapped[List["Answer"]] = relationship(
         "Answer", back_populates="question"
     )
+    # Available only for SELECT and MULTI_SELECT question types
+    options: Mapped[List["Option"]] = relationship(
+        "Option",
+        back_populates="question",
+        cascade="all, delete-orphan",
+        order_by="Option.order",  # Options will be ordered by their order field
+        uselist=True,
+    )
 
+    # Future features
+    # TODO add once the clients need a custom validation
+    # validation: Mapped[dict] = mapped_column(JSON, default={})
     # Logic jumps (branching logic)
     # logic_jumps: Mapped[List["LogicJump"]] = relationship("LogicJump", back_populates="question")
