@@ -21,7 +21,7 @@ class FormQuestionCreate(QuestionBase):
     is_required: Optional[bool] = True
 
 
-class FormQuestionRead(QuestionBase):
+class QuestionRead(QuestionBase):
     """Schema for reading Question data"""
 
     question_id: UUID4

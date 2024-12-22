@@ -130,16 +130,16 @@ class FormService:
 
         return instance
 
-    def retrieve_question_by_pk(
-        self, pk: UUID4, question_id: UUID4, current_user: User
-    ) -> Type[Question]:
-        self.retrieve(pk, current_user)
-
-        question = self.question_service(self.session).retrieve(
-            question_id, current_user
-        )
-
-        return question
+    # def retrieve_question_by_pk(
+    #     self, pk: UUID4, question_id: UUID4, current_user: User
+    # ) -> Type[Question]:
+    #     self.retrieve(pk, current_user)
+    #
+    #     question = self.question_service(self.session).retrieve(
+    #         question_id, current_user
+    #     )
+    #
+    #     return question
 
     def list_questions_by_pk(
         self, pk: UUID4, current_user: User

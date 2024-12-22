@@ -25,7 +25,7 @@ import {
 import {DotsHorizontalIcon} from "@radix-ui/react-icons"
 import {useFormQuestions} from "@/hooks/form/use-form-questions";
 import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
-import {FormQuestionRead} from "@/types/generated";
+import {QuestionRead} from "@/types/generated";
 import {toast} from "sonner";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {useLayoutEffect} from "react";
@@ -38,7 +38,7 @@ export function NavFormQuestions() {
   const {data, isLoading, isSuccess} = useFormQuestions(formData.form_id)
   const deleteFormQuestionMutation = useDeleteFormQuestion(formData.form_id)
 
-  const handleDeleteFormQuestion = (formQuestion: FormQuestionRead) => {
+  const handleDeleteFormQuestion = (formQuestion: QuestionRead) => {
     deleteFormQuestionMutation.mutate(formQuestion.question_id, {
       onError: () => {
         toast.error("Failed to delete form question", {

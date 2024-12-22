@@ -3,7 +3,7 @@ import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
+  SidebarFooter, SidebarGroup,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -12,12 +12,16 @@ import {
 } from "@/components/ui/sidebar"
 import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
-import SidebarGroupQuestion from "./sidebar-group-question";
+import {useFormDetailPage} from "@/context/form-detail-page-context";
+import {
+  CollapseQuestionUpdate
+} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question/collapse-question-update";
 
 export function FormSidebarRight({
   ...props
 }: React.ComponentProps<typeof Sidebar>) {
   const {user} = useAuth()
+  const {focusedQuestion} = useFormDetailPage()
 
   return (
     <Sidebar
@@ -31,10 +35,12 @@ export function FormSidebarRight({
         )}
       </SidebarHeader>
       <SidebarContent>
-        {/*<DatePicker />*/}
         <SidebarSeparator className="mx-0" />
-        <SidebarGroupQuestion />
+        <SidebarGroup  className="py-0">
+          <CollapseQuestionUpdate />
+        </SidebarGroup>
         <SidebarSeparator className="mx-0" />
+
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

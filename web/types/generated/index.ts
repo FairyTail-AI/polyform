@@ -13,7 +13,6 @@ export type { FormCreate } from './models/FormCreate';
 export type { FormDetailRead } from './models/FormDetailRead';
 export type { FormListRead } from './models/FormListRead';
 export type { FormQuestionCreate } from './models/FormQuestionCreate';
-export type { FormQuestionRead } from './models/FormQuestionRead';
 export type { FormRead } from './models/FormRead';
 export type { FormUpdate } from './models/FormUpdate';
 export type { HTTPValidationError } from './models/HTTPValidationError';

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {FormQuestionRead} from "@/types/generated"
+import {QuestionRead} from "@/types/generated"
 import {cn} from "@/lib/utils";
 import FormQuestionDetailHeader
   from "@/components/pages/form-question-detail/form-question-detail-header";
@@ -10,10 +10,10 @@ import {Input} from "@/components/ui/input";
 import {Card, CardContent} from "@/components/ui/card";
 
 interface FormDetailPageProps {
-  formQuestionData: FormQuestionRead
+  formQuestionData: QuestionRead
 }
 
-export default function FormQuestionDetailPage({ formQuestionData }: FormDetailPageProps) {
+export default function QuestionDetailPage({ formQuestionData }: FormDetailPageProps) {
   const isHideShadow = true;
   const isHideBorder = true;
 
@@ -54,7 +54,7 @@ export default function FormQuestionDetailPage({ formQuestionData }: FormDetailP
                   className="p-2 border-b-2 border-foreground"
                 >
                   <Input
-                    placeholder="Full Name"
+                    placeholder={formQuestionData.placeholder || undefined}
                     className={cn(
                       "h-auto",
                       "border-none",

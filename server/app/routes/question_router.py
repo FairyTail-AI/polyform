@@ -12,17 +12,32 @@ question_router = APIRouter()
 question_service = QuestionService
 
 
+@question_router.get(
+    "/{question_id}",
+    response_model=QuestionRead,
+)
+async def retrieve_question(
+    question_id: UUID4,
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+):
+    """Get question by PK"""
+    return question_service(session).retrieve(
+        pk=question_id, current_user=current_user
+    )
+
+
 @question_router.put(
     "/{question_id}",
     response_model=QuestionRead,
 )
-async def update(
+async def update_question(
     question_id: UUID4,
     question_data: QuestionUpdate,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ):
-    """Update a form"""
+    """Update a question"""
     instance = question_service(session).retrieve(question_id, current_user)
 
     response = question_service(session).update(

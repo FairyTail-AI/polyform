@@ -41,6 +41,7 @@ function FormQuestionBlockPreviewerView() {
             {/*/>*/}
             {focusedQuestion?.question_id && (
               <iframe
+                // key={`question-${focusedQuestion.question_id}-${Date.now()}`}
                 src={`/forms/${formId}/questions/${focusedQuestion.question_id}`}
                 // height={item.meta?.iframeHeight ?? 930}
                 height={730}

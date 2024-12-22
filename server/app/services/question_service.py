@@ -142,5 +142,6 @@ class QuestionService:
                 if option.option_id not in updated_option_ids:
                     self.session.delete(option)
 
+        self.session.commit()
         self.session.refresh(instance)
         return instance

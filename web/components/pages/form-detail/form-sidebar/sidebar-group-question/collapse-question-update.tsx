@@ -11,6 +11,10 @@ import {useLayoutEffect} from "react";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
 import {Checkbox} from "@/components/ui/checkbox";
+import {useUpdateQuestion} from "@/hooks/question/use-update-question";
+import {toast} from "sonner";
+import {useDebouncedCallback} from "@mantine/hooks";
+import { isEqual } from 'lodash'
 
 interface FormValues extends QuestionUpdate {
   type: QuestionType;
@@ -26,11 +30,13 @@ interface FormValues extends QuestionUpdate {
 export function CollapseQuestionUpdate() {
   const {focusedQuestion} = useFormDetailPage()
 
+  const updateQuestionMutation = useUpdateQuestion(focusedQuestion?.question_id)
+
   const initialValues: FormValues = {
     type: "text",
-    title: "What's your name?",
-    placeholder: "Full Name",
-    help_text: "Your help text which helps user to enter accurate value",
+    title: "Title",
+    placeholder: "Placeholder",
+    help_text: "Help text",
     order: 1,
     is_required: true,
     settings: {},
@@ -38,7 +44,12 @@ export function CollapseQuestionUpdate() {
   }
 
   const form = useForm<FormValues>({
-    initialValues
+    initialValues,
+    onValuesChange: (values, previous) => {
+      if (!isEqual(values, previous)) {
+        handleSubmit(values)
+      }
+    }
   })
 
   useLayoutEffect(() => {
@@ -53,6 +64,16 @@ export function CollapseQuestionUpdate() {
       // form.setFieldValue("options", focusedQuestion?.options || null)
     }
   }, [focusedQuestion])
+
+  const handleSubmit = useDebouncedCallback((formValues: FormValues) => {
+    updateQuestionMutation.mutate(formValues, {
+      onError: (e) => {
+        toast.error("Error to update question", {
+          description: e.response?.data.detail as string,
+        })
+      }
+    })
+  }, 1000)
 
   return (
     <Collapsible

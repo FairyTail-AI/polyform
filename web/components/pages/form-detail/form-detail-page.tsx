@@ -19,6 +19,7 @@ export default function FormDetailPage({ formData }: FormDetailPageProps) {
     <FormDetailPageProvider formData={formData}>
       <SidebarProvider>
         <FormSidebarLeft />
+
         <SidebarInset>
           <FormHeader formData={formData} />
 
@@ -29,8 +30,8 @@ export default function FormDetailPage({ formData }: FormDetailPageProps) {
 
             <FormQuestionPreviewer />
           </div>
-
         </SidebarInset>
+        
         <FormSidebarRight />
       </SidebarProvider>
     </FormDetailPageProvider>

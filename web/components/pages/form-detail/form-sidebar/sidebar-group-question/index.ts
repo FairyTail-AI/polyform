@@ -1,5 +1,5 @@
 import {
-  SidebarGroupQuestion
-} from "./sidebar-group-question";
+  CollapseQuestionUpdate
+} from "./collapse-question-update";
 
-export default SidebarGroupQuestion
+export default CollapseQuestionUpdate
