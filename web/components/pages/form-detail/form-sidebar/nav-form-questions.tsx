@@ -45,6 +45,11 @@ export function NavFormQuestions() {
           description: `${formQuestion.title}' Delete Error.`
         })
       },
+      onSuccess: () => {
+        if (focusedQuestion?.question_id === formQuestion.question_id) {
+          setFocusedQuestion(null)
+        }
+      }
     })
   }
 

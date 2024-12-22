@@ -7,6 +7,7 @@ import {Button} from "@/components/ui/button";
 import Link from "next/link";
 import {cn} from "@/lib/utils";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
+import {Label} from "@/components/ui/label";
 
 function FormQuestionBlockPreviewerView() {
   const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
@@ -51,6 +52,13 @@ function FormQuestionBlockPreviewerView() {
                   // "h-[calc(100svh - 100px)]",
                 )}
               />
+            )}
+            {!focusedQuestion?.question_id && (
+              <div className="w-full flex justify-center items-center py-20">
+                <Label>
+                  Click on question to preview it here
+                </Label>
+              </div>
             )}
           </ResizablePanel>
           <ResizableHandle
