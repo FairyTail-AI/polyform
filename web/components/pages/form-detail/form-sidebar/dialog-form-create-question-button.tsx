@@ -80,12 +80,9 @@ export default function DialogFormCreateQuestionButton() {
       help_text: description,
     }, {
       onError: (error) => {
-        toast.error("Form Create Error", {
+        toast.error("Question Create Error", {
           description: error.response?.data.detail as string,
         })
-      },
-      onSuccess: () => {
-        toast("Question has been successfully created")
       },
     })
   };

@@ -13,6 +13,34 @@ class QuestionService:
         self.model = Question
         self.session = session
 
+    def _reorder_questions(
+        self, form_id: UUID4, deleted_order: Optional[UUID4] = None
+    ) -> None:
+        """
+        Reorder questions after deletion or order change
+
+        Args:
+            form_id: UUID of the form
+            deleted_order: Order number of deleted question (if applicable)
+        """
+        questions = (
+            self.session.query(self.model)
+            .filter(self.model.form_id == form_id)
+            .order_by(self.model.order)
+            .all()
+        )
+
+        # If we're reordering after deletion, decrement order for all questions
+        # that came after the deleted question
+        if deleted_order is not None:
+            for question in questions:
+                if question.order > deleted_order:
+                    question.order -= 1
+        # Otherwise just ensure sequential ordering
+        else:
+            for idx, question in enumerate(questions, start=1):
+                question.order = idx
+
     def retrieve(self, pk: UUID4, current_user: User) -> Type[Question]:
         """Get question by ID with form relationship loaded"""
 
@@ -84,9 +112,20 @@ class QuestionService:
         return questions
 
     def delete(self, pk: UUID4, current_user: User) -> None:
-        """Delete a question"""
+        """
+        Delete a question and reorder remaining questions
+
+        Args:
+            pk: Question ID to delete
+            current_user: Current user performing the deletion
+        """
         instance = self.retrieve(pk, current_user)
+        form_id = instance.form_id
+        deleted_order = instance.order
+
         self.session.delete(instance)
+        self._reorder_questions(form_id, deleted_order)
+        self.session.commit()
 
     def update(
         self, pk: UUID4, data: QuestionUpdate, current_user: User

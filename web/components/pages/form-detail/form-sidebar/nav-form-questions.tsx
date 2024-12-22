@@ -41,13 +41,10 @@ export function NavFormQuestions() {
   const handleDeleteFormQuestion = (formQuestion: QuestionRead) => {
     deleteFormQuestionMutation.mutate(formQuestion.question_id, {
       onError: () => {
-        toast.error("Failed to delete form question", {
+        toast.error("Form question delete Error", {
           description: `${formQuestion.title}' Delete Error.`
         })
       },
-      onSuccess: () => {
-        toast("Form question deleted successfully")
-      }
     })
   }
 
