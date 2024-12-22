@@ -1,5 +1,5 @@
 import {createContext, Dispatch, SetStateAction, useContext, useRef, useState} from "react";
-import {FormDetailRead, QuestionRead} from "@/types/generated";
+import {FormDetailRead, type OptionUpdate, QuestionRead, type QuestionType, QuestionUpdate} from "@/types/generated";
 import {ImperativePanelHandle} from "react-resizable-panels";
 import {useFormQuestions} from "@/hooks/form/use-form-questions";
 

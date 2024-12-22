@@ -57,8 +57,10 @@ class QuestionRead(QuestionBase):
     question_id: UUID4
     is_required: bool
     settings: Dict[str, str] = Field(default_factory=dict)
-    options: List[str] = Field(default_factory=list)
+    options: Optional[List[OptionUpdate]] = None
     order: int
+
+    form_id: UUID4
 
     model_config = ConfigDict(
         from_attributes=True,

@@ -4,9 +4,8 @@ import {ChevronRightIcon} from "@radix-ui/react-icons";
 import {Label} from "@/components/ui/label";
 import {SelectQuestionType} from "@/components/autocomplete/question-type-select";
 import * as React from "react";
-import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {useForm} from "@mantine/form";
-import {type OptionUpdate, type QuestionType, QuestionUpdate} from "@/types/generated";
+import {type OptionUpdate, QuestionRead, type QuestionType, QuestionUpdate} from "@/types/generated";
 import {useLayoutEffect} from "react";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
@@ -27,45 +26,34 @@ interface FormValues extends QuestionUpdate {
   options?: (Array<OptionUpdate> | null);
 }
 
-export function CollapseQuestionUpdate() {
-  const {focusedQuestion} = useFormDetailPage()
+interface CollapseQuestionUpdateProps {
+  questionData: QuestionRead;
+}
 
-  const updateQuestionMutation = useUpdateQuestion(focusedQuestion?.question_id)
+export function CollapseQuestionUpdate({questionData}: CollapseQuestionUpdateProps) {
+  const updateQuestionMutation = useUpdateQuestion(questionData.question_id)
 
   const initialValues: FormValues = {
-    type: "text",
-    title: "Title",
-    placeholder: "Placeholder",
-    help_text: "Help text",
-    order: 1,
-    is_required: true,
-    settings: {},
-    options: null,
+    type: questionData.type,
+    title: questionData.title,
+    placeholder: questionData.placeholder,
+    help_text: questionData.help_text,
+    order: questionData.order,
+    is_required: questionData.is_required,
+    settings: questionData.settings,
+    options: questionData.options,
   }
 
   const form = useForm<FormValues>({
     initialValues,
     onValuesChange: (values, previous) => {
       if (!isEqual(values, previous)) {
-        handleSubmit(values)
+        handleUpdateQuestion(values)
       }
     }
   })
 
-  useLayoutEffect(() => {
-    if (focusedQuestion) {
-      form.setFieldValue("type", focusedQuestion.type)
-      form.setFieldValue("title", focusedQuestion.title)
-      form.setFieldValue("placeholder", focusedQuestion.placeholder)
-      form.setFieldValue("help_text", focusedQuestion.help_text)
-      form.setFieldValue("order", focusedQuestion.order)
-      form.setFieldValue("is_required", focusedQuestion.is_required)
-      form.setFieldValue("settings", focusedQuestion.settings)
-      // form.setFieldValue("options", focusedQuestion?.options || null)
-    }
-  }, [focusedQuestion])
-
-  const handleSubmit = useDebouncedCallback((formValues: FormValues) => {
+  const handleUpdateQuestion = useDebouncedCallback((formValues: FormValues) => {
     updateQuestionMutation.mutate(formValues, {
       onError: (e) => {
         toast.error("Error to update question", {
@@ -73,7 +61,7 @@ export function CollapseQuestionUpdate() {
         })
       }
     })
-  }, 1000)
+  }, 700)
 
   return (
     <Collapsible
@@ -91,7 +79,7 @@ export function CollapseQuestionUpdate() {
         </CollapsibleTrigger>
       </SidebarGroupLabel>
       <CollapsibleContent>
-        {focusedQuestion && (
+        {questionData && (
           <SidebarGroupContent>
             <SidebarMenu className="my-4 gap-4">
               <SidebarMenuItem className="px-2 space-y-4">

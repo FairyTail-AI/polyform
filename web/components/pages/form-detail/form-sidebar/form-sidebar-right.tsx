@@ -37,7 +37,12 @@ export function FormSidebarRight({
       <SidebarContent>
         <SidebarSeparator className="mx-0" />
         <SidebarGroup  className="py-0">
-          <CollapseQuestionUpdate />
+          {focusedQuestion && (
+            <CollapseQuestionUpdate
+              key={focusedQuestion.question_id}
+              questionData={focusedQuestion}
+            />
+          )}
         </SidebarGroup>
         <SidebarSeparator className="mx-0" />
 

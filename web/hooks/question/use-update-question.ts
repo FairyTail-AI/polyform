@@ -12,8 +12,9 @@ export const useUpdateQuestion = (questionId?: string) => {
     QuestionUpdate
   >({
     mutationFn: (data) => axiosInstance.put(`/questions/${questionId}`, data ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['questions', questionId] });
+    onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: ['questions', response.question_id] });
+      queryClient.invalidateQueries({ queryKey: ['formQuestions', response.form_id] });
 
       // Force refetch the iframe content
       const iframe = document.querySelector(`iframe[src*="${questionId}"]`) as HTMLIFrameElement;
