@@ -141,9 +141,8 @@ class QuestionService:
         Returns:
             Updated Question instance
         """
-        instance = self.retrieve(pk, current_user)
 
-        # Update basic question fields
+        instance = self.retrieve(pk, current_user)
         update_data = data.model_dump(exclude_unset=True)
         options_data = update_data.pop("options", None)
 
@@ -151,34 +150,37 @@ class QuestionService:
         for field, value in update_data.items():
             setattr(instance, field, value)
 
-        # Handle options update if provided
         if options_data is not None:
-            # Create a map of existing options by ID
             existing_options = {opt.option_id: opt for opt in instance.options}
+            max_order = max((opt.order for opt in instance.options), default=0)
             updated_option_ids = set()
 
-            for idx, option_data in enumerate(options_data):
+            # Update or create options
+            for option_data in options_data:
                 option_id = option_data.get("option_id")
 
                 if option_id and option_id in existing_options:
                     # Update existing option
                     option = existing_options[option_id]
-                    for field, value in option_data.items():
-                        if field != "option_id":
-                            setattr(option, field, value)
+                    option.label = option_data.get("label", option.label)
+                    option.image_url = option_data.get("image_url")
                     updated_option_ids.add(option_id)
                 else:
-                    # Create new option
-                    new_option = Option(
-                        question_id=instance.question_id,
-                        **option_data.dict(exclude={"option_id"}),
-                    )
+                    # Create new option with next order number
+                    max_order += 1
+                    option_data_dict = {
+                        "label": option_data.get("label"),
+                        "image_url": option_data.get("image_url"),
+                        "question_id": instance.question_id,
+                        "order": max_order,
+                    }
+                    new_option = Option(**option_data_dict)
                     self.session.add(new_option)
                     instance.options.append(new_option)
 
-            # Remove options that weren't included in the update
-            for option in list(instance.options):
-                if option.option_id not in updated_option_ids:
+            # Delete options that exist in DB but weren't included in update
+            for option_id, option in existing_options.items():
+                if option_id not in updated_option_ids:
                     self.session.delete(option)
 
         self.session.commit()
