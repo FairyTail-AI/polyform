@@ -1,5 +1,3 @@
-import {
-  CollapseQuestionUpdate
-} from "./collapse-question-update";
+import {SidebarGroupQuestion} from "./sidebar-group-question"
 
-export default CollapseQuestionUpdate
+export default SidebarGroupQuestion

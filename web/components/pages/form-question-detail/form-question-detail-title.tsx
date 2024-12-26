@@ -1,0 +1,29 @@
+import {QuestionRead} from "@/types/generated";
+import {cn} from "@/lib/utils";
+import * as React from "react";
+
+interface FormQuestionDetailTitleProps {
+  question: QuestionRead;
+}
+
+export default function FormQuestionDetailTitle({ question }: FormQuestionDetailTitleProps) {
+  const isHelpTextVisible = ["select"].includes(question.type)
+
+  return (
+    <div>
+      <h3
+        className={cn(
+          "mt-14 scroll-m-20 text-3xl md:text-4xl font-medium tracking-tight",
+          "text-center"
+        )}
+      >
+        {question.title}
+      </h3>
+      {isHelpTextVisible && question.help_text && (
+        <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
+          {question.help_text}
+        </p>
+      )}
+    </div>
+  )
+}
