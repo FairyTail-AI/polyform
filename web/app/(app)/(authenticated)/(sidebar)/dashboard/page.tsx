@@ -1,5 +1,3 @@
-import LoomApp from "@/components/loom/loom-app";
-import {ConsoleViewer} from "@/components/console/console-viewer";
 
 export default function DashboardPage() {
   return (
@@ -14,11 +12,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* <div>
-        <LoomApp />
-
-        <ConsoleViewer />
-      </div> */}
     </div>
   )
 }
