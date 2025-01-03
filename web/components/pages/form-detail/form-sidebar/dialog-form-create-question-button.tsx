@@ -1,8 +1,9 @@
 'use client'
 
 import {
-  Dialog, DialogClose,
-  DialogContent, DialogDescription,
+  Dialog,
+  DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
