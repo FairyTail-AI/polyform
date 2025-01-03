@@ -3,12 +3,48 @@ import {Input} from "@/components/ui/input";
 import * as React from "react";
 import {QuestionRead} from "@/types/generated";
 import {Card, CardContent} from "@/components/ui/card";
+import {useLocalStorage} from "@mantine/hooks";
+import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
+import {useMemo} from "react";
 
 interface FormQuestionTextInputProps {
   question: QuestionRead;
+  useStoreValue?: boolean
 }
 
-export default function FormQuestionTextInput({question}: FormQuestionTextInputProps) {
+export default function FormQuestionTextInput({
+  question,
+  useStoreValue = false,
+}: FormQuestionTextInputProps) {
+  const formDataKey = getFormDataKey(question.form_id);
+
+  const [formData, setFormData] = useLocalStorage<FormDataType>({
+    key: formDataKey,
+    defaultValue: {}
+  })
+
+  const value = formData[question.question_id] || "";
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (useStoreValue) {
+      setFormData({
+       ...formData,
+       [question.question_id]: e.target.value
+      });
+    }
+  }
+
+  const inputProps = useMemo(() => {
+    if (useStoreValue) {
+      return {
+        value: value,
+        onChange: handleChange
+      }
+    }
+
+    return {}
+  }, [value, handleChange, useStoreValue])
+
   return (
     <Card
       className={cn(
@@ -32,6 +68,7 @@ export default function FormQuestionTextInput({question}: FormQuestionTextInputP
               "rounded-none shadow-none",
               "text-5xl text-center"
             )}
+            {...inputProps}
           />
         </div>
         {question.help_text && (
