@@ -4,15 +4,22 @@ import * as React from "react"
 import {QuestionRead} from "@/types/generated"
 import FormQuestionDetailHeader
   from "@/components/pages/form-question-detail/form-question-detail-header";
-import {FormQuestionNumberInput, FormQuestionTextInput, FormQuestionOneSelect} from "@/components/form-question-input";
+import {
+  FormQuestionNumberInput,
+  FormQuestionTextInput,
+  FormQuestionOneSelect,
+  FormQuestionMeasurement,
+} from "@/components/form-question-input";
 import FormQuestionDetailFooter from "@/components/pages/form-question-detail/form-question-detail-footer";
 import FormQuestionDetailTitle from "@/components/pages/form-question-detail/form-question-detail-title";
+import FormQuestionMultiSelect from "@/components/form-question-input/form-question-multi-select";
 
 interface FormDetailPageProps {
   formQuestionData: QuestionRead
 }
 
 export default function QuestionDetailPage({ formQuestionData }: FormDetailPageProps) {
+
 
   return (
     <section className="relative min-h-svh">
@@ -34,6 +41,12 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
             )}
             {formQuestionData.type === "select" && (
               <FormQuestionOneSelect question={formQuestionData} />
+            )}
+            {formQuestionData.type === "multi_select" && (
+              <FormQuestionMultiSelect question={formQuestionData} />
+            )}
+            {formQuestionData.type === "measurement" && (
+              <FormQuestionMeasurement question={formQuestionData} />
             )}
 
           </div>
