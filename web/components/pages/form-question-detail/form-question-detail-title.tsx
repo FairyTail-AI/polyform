@@ -14,7 +14,7 @@ export default function FormQuestionDetailTitle({ question }: FormQuestionDetail
       <h3
         className={cn(
           "mt-14 scroll-m-20 text-3xl md:text-4xl font-medium tracking-tight",
-          "text-center"
+          "text-center text-pretty"
         )}
       >
         {question.title}
