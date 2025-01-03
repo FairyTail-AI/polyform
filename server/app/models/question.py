@@ -14,8 +14,6 @@ if TYPE_CHECKING:
 class QuestionType(enum.Enum):
     TEXT = "text"  # (ex. enter your name)
     NUMBER = "number"  # (ex. what's your weight?)
-    MEASUREMENT = "measurement"  # (ex. kg, inch, )
-    BOOLEAN = "boolean"  # (ex. yes, no)
     SELECT = "select"  # (ex. select your body type: mesomorph, endomorph etc.)
     MULTI_SELECT = "multi_select"  # (ex. select your goals: improve posture, build muscle strength.)
     # EMAIL = "email"

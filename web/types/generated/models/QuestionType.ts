@@ -2,4 +2,4 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type QuestionType = 'text' | 'number' | 'measurement' | 'boolean' | 'select' | 'multi_select';
+export type QuestionType = 'text' | 'number' | 'select' | 'multi_select';

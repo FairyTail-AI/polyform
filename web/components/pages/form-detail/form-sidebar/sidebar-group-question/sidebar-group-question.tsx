@@ -29,7 +29,7 @@ interface SidebarGroupQuestionProps {
 }
 
 export function SidebarGroupQuestion({focusedQuestion}: SidebarGroupQuestionProps) {
-    const updateQuestionMutation = useUpdateQuestion(focusedQuestion.question_id)
+  const updateQuestionMutation = useUpdateQuestion(focusedQuestion.question_id)
 
   const initialValues: FormValues = {
     type: focusedQuestion.type,

@@ -1,22 +1,21 @@
 import {Card, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import {QuestionType} from "@/types/generated";
+import {cn} from "@/lib/utils";
 
 interface QuestionTypeCardProps {
-  type: QuestionType;
   title: string;
   description: string;
-  onClick: (
-    type: QuestionType,
-    title: string,
-    description: string,
-  ) => void;
+  onClick: () => void;
+  disabled: boolean;
 }
 
-const QuestionTypeCard = ({type, title, description, onClick}: QuestionTypeCardProps) => {
+const QuestionTypeCard = ({title, description, onClick, disabled}: QuestionTypeCardProps) => {
   return (
     <Card
-      className="hover:cursor-pointer h-full"
-      onClick={() => onClick(type, title, description)}
+      className={cn(
+        "hover:cursor-pointer h-full",
+        disabled && "hover:cursor-not-allowed"
+      )}
+      onClick={onClick}
     >
       <CardHeader>
         <CardTitle>{title}</CardTitle>

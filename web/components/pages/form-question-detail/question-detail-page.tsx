@@ -8,11 +8,10 @@ import {
   FormQuestionNumberInput,
   FormQuestionTextInput,
   FormQuestionOneSelect,
-  FormQuestionMeasurement,
+  FormQuestionMultiSelect,
 } from "@/components/form-question-input";
 import FormQuestionDetailFooter from "@/components/pages/form-question-detail/form-question-detail-footer";
 import FormQuestionDetailTitle from "@/components/pages/form-question-detail/form-question-detail-title";
-import FormQuestionMultiSelect from "@/components/form-question-input/form-question-multi-select";
 
 interface FormDetailPageProps {
   formQuestionData: QuestionRead
@@ -45,10 +44,6 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
             {formQuestionData.type === "multi_select" && (
               <FormQuestionMultiSelect question={formQuestionData} />
             )}
-            {formQuestionData.type === "measurement" && (
-              <FormQuestionMeasurement question={formQuestionData} />
-            )}
-
           </div>
         </div>
 

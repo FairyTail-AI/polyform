@@ -15,8 +15,7 @@ class Answer(Base):
 
     """
     Stores form answers with support for different question types:
-    - Text, Number, Measurement, Boolean: use text_value
-    - Boolean: use boolean_value
+    - Text, Number: use text_value
     - Select/Multi-select: always returns list of options
     """
 
@@ -28,9 +27,6 @@ class Answer(Base):
         String(1000),
         nullable=True,
         comment="Value for text-based questions (TEXT, NUMBER)",
-    )
-    boolean_value: Mapped[Optional[bool]] = mapped_column(
-        Boolean, nullable=True, comment="Value for boolean questions (yes/no)"
     )
 
     # Relationships
