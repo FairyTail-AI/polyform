@@ -132,14 +132,14 @@ function FormQuestionPreviewerToolbar() {
               <Monitor className="h-3.5 w-3.5"/>
             </ToggleGroupItem>
             <ToggleGroupItem
-              value="60"
+              value="90"
               className="h-[22px] w-[22px] min-w-0 rounded-sm p-0"
               title="Tablet"
             >
               <Tablet className="h-3.5 w-3.5"/>
             </ToggleGroupItem>
             <ToggleGroupItem
-              value="30"
+              value="50"
               className="h-[22px] w-[22px] min-w-0 rounded-sm p-0"
               title="Mobile"
             >
