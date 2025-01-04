@@ -39,8 +39,7 @@ export default function FormDeleteAlert({form}: {form: FormListRead}) {
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete the
-            form "{form.title}" and all of its data.
+            {`This action cannot be undone. This will permanently delete the form "${form.title}" and all of its data.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

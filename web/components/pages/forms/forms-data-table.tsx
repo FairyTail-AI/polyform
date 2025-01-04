@@ -112,20 +112,20 @@ export const columns: ColumnDef<FormListRead>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(form.form_id)}
-            >
-              Copy form ID
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
+            {/*<DropdownMenuItem*/}
+            {/*  onClick={() => navigator.clipboard.writeText(form.form_id)}*/}
+            {/*>*/}
+            {/*  Copy form ID*/}
+            {/*</DropdownMenuItem>*/}
+            {/*<DropdownMenuSeparator />*/}
             <DropdownMenuItem asChild>
               <Link href={`/forms/${form.form_id}`}>
-                Edit form
+                Detail
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem>View responses</DropdownMenuItem>
+            <DropdownMenuItem>View Responses</DropdownMenuItem>
             <DropdownMenuSeparator />
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <FormDeleteAlert form={form} />
           </DropdownMenuContent>
         </DropdownMenu>

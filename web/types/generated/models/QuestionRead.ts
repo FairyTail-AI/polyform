@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { OptionUpdate } from './OptionUpdate';
+import type { OptionRead } from './OptionRead';
 import type { QuestionType } from './QuestionType';
 /**
  * Schema for reading Question data
@@ -15,7 +15,7 @@ export type QuestionRead = {
   question_id: string;
   is_required: boolean;
   settings?: Record<string, string>;
-  options?: (Array<OptionUpdate> | null);
+  options?: (Array<OptionRead> | null);
   order: number;
   form_id: string;
 };

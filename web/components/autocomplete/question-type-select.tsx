@@ -16,8 +16,6 @@ const QUESTION_TYPES: {
 }[] = [
   {label: 'Text', value: 'text'},
   {label: 'Number', value: 'number'},
-  {label: 'Measurement', value: 'measurement'},
-  {label: 'Boolean', value: 'boolean'},
   {label: 'Select', value: 'select'},
   {label: 'Multi-Select', value: 'multi_select'},
 ]
@@ -32,6 +30,7 @@ export function SelectQuestionType(props: SelectQuestionTypeProps) {
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
+
           {QUESTION_TYPES.map(qt => (
             <SelectItem
               key={qt.value}

@@ -3,19 +3,16 @@ import { NavUser } from "@/components/nav-user"
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter, SidebarGroup,
+  SidebarFooter,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
 } from "@/components/ui/sidebar"
 import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
-import {
-  CollapseQuestionUpdate
-} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question/collapse-question-update";
+import SidebarGroupQuestion from "@/components/pages/form-detail/form-sidebar/sidebar-group-question";
 
 export function FormSidebarRight({
   ...props
@@ -35,17 +32,12 @@ export function FormSidebarRight({
         )}
       </SidebarHeader>
       <SidebarContent>
-        <SidebarSeparator className="mx-0" />
-        <SidebarGroup  className="py-0">
-          {focusedQuestion && (
-            <CollapseQuestionUpdate
-              key={focusedQuestion.question_id}
-              questionData={focusedQuestion}
-            />
-          )}
-        </SidebarGroup>
-        <SidebarSeparator className="mx-0" />
-
+        {focusedQuestion && (
+          <SidebarGroupQuestion
+            key={focusedQuestion.question_id}
+            focusedQuestion={focusedQuestion}
+          />
+        )}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>

@@ -18,6 +18,7 @@ export type { FormUpdate } from './models/FormUpdate';
 export type { HTTPValidationError } from './models/HTTPValidationError';
 export type { Links } from './models/Links';
 export type { OAuth2AuthorizeResponse } from './models/OAuth2AuthorizeResponse';
+export type { OptionRead } from './models/OptionRead';
 export type { OptionUpdate } from './models/OptionUpdate';
 export type { Page_FormListRead_ } from './models/Page_FormListRead_';
 export type { QuestionRead } from './models/QuestionRead';

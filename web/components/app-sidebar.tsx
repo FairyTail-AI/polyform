@@ -1,6 +1,6 @@
 "use client"
 
-import {Home, Rows2, SendToBack, Settings} from "lucide-react"
+import {Home, Rows2, Settings} from "lucide-react"
 
 import {
   Sidebar,
@@ -16,17 +16,11 @@ import {usePathname} from "next/navigation";
 import {useAuth} from "@/context/auth-context";
 import {NavUser} from "@/components/nav-user";
 
-// Menu items.
 const items = [
   {
     title: "Dashboard",
     url: "/dashboard",
     icon: Home,
-  },
-  {
-    title: "Flows",
-    url: "/flows",
-    icon: SendToBack,
   },
   {
     title: "Forms",
