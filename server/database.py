@@ -113,3 +113,23 @@ class Base(DeclarativeBase):
         Useful for serialization and logging
         """
         return {c.name: getattr(self, c.name) for c in self.__table__.columns}
+
+    def model_dump(self, exclude: set | None = None) -> dict:
+        """
+        Convert model to dictionary with exclusions
+
+        Args:
+            exclude: Set of field names to exclude
+
+        Returns:
+            Dict of model fields excluding specified fields and SQLAlchemy internals
+        """
+        exclude = exclude or set()
+        default_exclude = {"created_at", "updated_at"}
+        all_exclude = exclude.union(default_exclude)
+
+        return {
+            k: v
+            for k, v in self.to_dict().items()
+            if not k.startswith("_") and k not in all_exclude
+        }

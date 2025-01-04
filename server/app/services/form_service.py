@@ -1,4 +1,4 @@
-from typing import List, Optional, Type
+from typing import List, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -7,15 +7,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, Question, User
+from app.models import Form, Option, Question, User
 from app.schemas import (
     FormCreate,
-    FormDetailRead,
     FormFilter,
     FormListRead,
     FormQuestionCreate,
     FormUpdate,
 )
+from app.utils import generate_short_slug
 
 
 class FormService:
@@ -177,3 +177,46 @@ class FormService:
         )
 
         return None
+
+    def publish(self, pk: UUID4, current_user: User) -> Type[Form]:
+        parent_form = self.retrieve(pk, current_user)
+
+        child_slug = parent_form.slug or generate_short_slug(self.session)
+
+        # Create published form
+        published_form = self.model(
+            **parent_form.model_dump(
+                exclude={"form_id", "slug", "parent_form_id"}
+            ),
+            slug=child_slug,
+            parent_form_id=parent_form.form_id,
+        )
+
+        parent_form.slug = None
+
+        self.session.add(published_form)
+        self.session.flush()
+
+        # Copy all questions
+        for question in parent_form.questions:
+            new_question = Question(
+                **question.model_dump(exclude={"question_id", "form_id"}),
+                form_id=published_form.form_id,
+            )
+
+            # Copy options if they exist
+            if question.options:
+                for option in question.options:
+                    new_option = Option(
+                        **option.model_dump(
+                            exclude={"option_id", "question_id"}
+                        )
+                    )
+                    new_question.options.append(new_option)
+
+            self.session.add(new_question)
+
+        self.session.commit()
+        self.session.refresh(published_form)
+
+        return published_form

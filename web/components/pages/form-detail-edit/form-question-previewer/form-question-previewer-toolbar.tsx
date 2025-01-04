@@ -1,15 +1,29 @@
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
-import {Fullscreen, Monitor, Share2, Smartphone, Tablet} from "lucide-react";
+import {Fullscreen, Loader2, Monitor, Share2, Smartphone, Tablet} from "lucide-react";
 import {Separator} from "@/components/ui/separator";
 import {Button} from "@/components/ui/button";
 import Link from "next/link";
+import {usePublishForm} from "@/hooks/form/use-publish-form";
+import {toast} from "sonner";
 
 export default function FormQuestionPreviewerToolbar() {
   const {resizablePanelRef, formData, focusedQuestion} = useFormDetailPage()
 
   const formId = formData.form_id;
+
+  const publishFormMutation = usePublishForm(formId);
+
+  const handlePublishForm = () => {
+    publishFormMutation.mutate(null, {
+      onError: (e) => {
+        toast.error("Error to publish form", {
+          description: e.response?.data.detail as string,
+        })
+      },
+    });
+  }
 
   return (
     <div className="flex w-full items-center gap-2 md:pr-[14px]">
@@ -103,11 +117,16 @@ export default function FormQuestionPreviewerToolbar() {
             variant="ghost"
             className="hidden h-[22px] w-auto gap-1 rounded-sm px-2 md:flex lg:w-auto"
             size="sm"
+            onClick={handlePublishForm}
             // onClick={() => {
             //   copyToClipboard(`npx shadcn@latest add ${item.name}`)
             // }}
           >
-            <Share2 />
+            {
+              publishFormMutation.isPending
+              ? <Loader2 className="animate-spin"/>
+              : <Share2 />
+            }
             Publish
             {/*{isCopied ? <Check/> : <Terminal/>}*/}
             {/*<span className="hidden lg:inline">npx shadcn add {item.name}</span>*/}

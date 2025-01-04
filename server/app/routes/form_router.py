@@ -91,6 +91,19 @@ async def delete(
     return FormService(session).delete(form_id, current_user)
 
 
+@form_router.post(
+    "/{form_id}/publish",
+    response_model=FormRead,
+    status_code=status.HTTP_201_CREATED,
+)
+async def publish_form(
+    form_id: UUID4,
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+):
+    return FormService(session).publish(form_id, current_user)
+
+
 @form_router.get(
     "/{form_id}/questions",
     response_model=List[QuestionRead],
