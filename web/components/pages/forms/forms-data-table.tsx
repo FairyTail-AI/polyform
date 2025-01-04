@@ -83,7 +83,15 @@ export const columns: ColumnDef<FormListRead>[] = [
         </Button>
       )
     },
-    cell: ({ row }) => <div className="lowercase">{row.getValue("slug")}</div>,
+    cell: ({ row }) => {
+      const slugToDisplay = row.getValue("slug") || row.original.published_slug;
+
+      return (
+        <div className="lowercase">
+          {slugToDisplay as string}
+        </div>
+      )
+    },
   },
   {
     accessorKey: "created_at",
@@ -112,12 +120,6 @@ export const columns: ColumnDef<FormListRead>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {/*<DropdownMenuItem*/}
-            {/*  onClick={() => navigator.clipboard.writeText(form.form_id)}*/}
-            {/*>*/}
-            {/*  Copy form ID*/}
-            {/*</DropdownMenuItem>*/}
-            {/*<DropdownMenuSeparator />*/}
             <DropdownMenuItem asChild>
               <Link href={`/forms/${form.form_id}`}>
                 Detail

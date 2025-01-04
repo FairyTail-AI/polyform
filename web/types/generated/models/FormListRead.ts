@@ -9,6 +9,7 @@ export type FormListRead = {
   form_id: string;
   title: string;
   slug?: (string | null);
+  published_slug?: (string | null);
   description?: (string | null);
   created_at: string;
   updated_at: (string | null);

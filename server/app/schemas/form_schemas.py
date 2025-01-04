@@ -55,6 +55,7 @@ class FormListRead(BaseModel):
     form_id: UUID4
     title: str
     slug: Optional[str] = None
+    published_slug: Optional[str] = None
     description: Optional[str] = None
 
     created_at: datetime

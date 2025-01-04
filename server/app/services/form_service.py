@@ -27,10 +27,18 @@ class FormService:
         self.question_service = QuestionService
 
     def create(self, form_data: FormCreate, current_user: User):
-        """Create a new form"""
+        form_dict = form_data.model_dump()
+
+        # Generate slug if not provided
+        if form_dict.get("slug") is None:
+            form_dict["slug"] = generate_short_slug(self.session)
+
+        # Create instance with generated or provided slug
         instance = self.model(
-            **form_data.model_dump(), created_by_id=current_user.id
+            **form_dict,
+            created_by_id=current_user.id,
         )
+
         self.session.add(instance)
         self.session.commit()
         self.session.refresh(instance)
@@ -97,6 +105,7 @@ class FormService:
             select(self.model)
             .options(joinedload(self.model.questions))
             .filter(self.model.created_by_id == current_user.id)
+            .filter(self.model.is_published == False)
         )
 
         # Apply filters and sorting
@@ -179,26 +188,35 @@ class FormService:
         return None
 
     def publish(self, pk: UUID4, current_user: User) -> Type[Form]:
-        parent_form = self.retrieve(pk, current_user)
-
-        child_slug = parent_form.slug or generate_short_slug(self.session)
+        """Publish a form by creating a published version"""
+        # Retrieve the draft form
+        draft_form = self.retrieve(pk, current_user)
 
         # Create published form
         published_form = self.model(
-            **parent_form.model_dump(
-                exclude={"form_id", "slug", "parent_form_id"}
+            **draft_form.model_dump(
+                exclude={
+                    "form_id",
+                    "published_form_id",
+                    "is_published",
+                }
             ),
-            slug=child_slug,
-            parent_form_id=parent_form.form_id,
+            is_published=True,
+            published_form_id=None,
         )
 
-        parent_form.slug = None
+        # Update draft form
+        draft_form.is_published = False
+        draft_form.slug = None
 
         self.session.add(published_form)
         self.session.flush()
 
+        # Update draft published_form_id
+        draft_form.published_form_id = published_form.form_id
+
         # Copy all questions
-        for question in parent_form.questions:
+        for question in draft_form.questions:
             new_question = Question(
                 **question.model_dump(exclude={"question_id", "form_id"}),
                 form_id=published_form.form_id,
