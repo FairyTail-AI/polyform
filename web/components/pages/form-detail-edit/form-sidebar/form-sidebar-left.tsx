@@ -6,9 +6,9 @@ import {
   SidebarContent, SidebarFooter,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import {NavFormQuestions} from "@/components/pages/form-detail/form-sidebar/nav-form-questions";
+import {NavFormQuestions} from "@/components/pages/form-detail-edit/form-sidebar/nav-form-questions";
 import DialogFormCreateQuestionButton
-  from "@/components/pages/form-detail/form-sidebar/dialog-form-create-question-button";
+  from "@/components/pages/form-detail-edit/form-sidebar/dialog-form-create-question-button";
 
 export function FormSidebarLeft({
   ...props

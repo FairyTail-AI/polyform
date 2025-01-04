@@ -1,7 +1,7 @@
 import {SidebarGroup, SidebarSeparator} from "@/components/ui/sidebar";
 import {
   CollapseQuestionGeneralUpdate
-} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question/collapse-question-general-update";
+} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-general-update";
 import * as React from "react";
 import {OptionUpdate, QuestionRead, QuestionType, QuestionUpdate} from "@/types/generated";
 import {useUpdateQuestion} from "@/hooks/question/use-update-question";
@@ -11,7 +11,7 @@ import {useDebouncedCallback} from "@mantine/hooks";
 import {toast} from "sonner";
 import {
   CollapseQuestionOptionsUpdate
-} from "@/components/pages/form-detail/form-sidebar/sidebar-group-question/collapse-question-options-update";
+} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-options-update";
 
 interface FormValues extends QuestionUpdate {
   type: QuestionType;

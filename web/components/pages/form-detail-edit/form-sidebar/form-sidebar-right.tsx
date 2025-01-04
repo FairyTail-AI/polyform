@@ -12,7 +12,7 @@ import {
 import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
-import SidebarGroupQuestion from "@/components/pages/form-detail/form-sidebar/sidebar-group-question";
+import SidebarGroupQuestion from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question";
 
 export function FormSidebarRight({
   ...props

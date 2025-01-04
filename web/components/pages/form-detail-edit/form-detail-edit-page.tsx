@@ -2,18 +2,18 @@
 
 import * as React from "react"
 import { FormDetailRead } from "@/types/generated"
-import FormHeader from "@/components/pages/form-detail/form-sidebar/form-header";
+import FormHeader from "@/components/pages/form-detail-edit/form-sidebar/form-header";
 import {SidebarInset, SidebarProvider} from "@/components/ui/sidebar";
-import {FormQuestionPreviewer} from "@/components/pages/form-detail/form-question-previewer/form-question-previewer";
-import {FormSidebarRight} from "@/components/pages/form-detail/form-sidebar/form-sidebar-right";
-import {FormSidebarLeft} from "@/components/pages/form-detail/form-sidebar/form-sidebar-left";
+import {FormQuestionPreviewer} from "@/components/pages/form-detail-edit/form-question-previewer/form-question-previewer";
+import {FormSidebarRight} from "@/components/pages/form-detail-edit/form-sidebar/form-sidebar-right";
+import {FormSidebarLeft} from "@/components/pages/form-detail-edit/form-sidebar/form-sidebar-left";
 import {FormDetailPageProvider} from "@/context/form-detail-page-context";
 
 interface FormDetailPageProps {
   formData: FormDetailRead
 }
 
-export default function FormDetailPage({ formData }: FormDetailPageProps) {
+export default function FormDetailEditPage({ formData }: FormDetailPageProps) {
 
   return (
     <FormDetailPageProvider formData={formData}>

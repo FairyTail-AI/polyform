@@ -48,11 +48,9 @@ export default function FormHeader({
               Forms
             </BreadcrumbLink>
             <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage className="line-clamp-1">
-                {formData.title}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
+            <BreadcrumbLink href={`/forms/${formData.form_id}`} className="line-clamp-1">
+              {formData.title}
+            </BreadcrumbLink>
           </BreadcrumbList>
         </Breadcrumb>
       </div>
