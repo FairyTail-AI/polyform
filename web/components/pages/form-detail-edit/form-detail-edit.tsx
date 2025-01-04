@@ -13,7 +13,7 @@ interface FormDetailPageProps {
   formData: FormDetailRead
 }
 
-export default function FormDetailEditPage({ formData }: FormDetailPageProps) {
+export default function FormDetailEdit({ formData }: FormDetailPageProps) {
 
   return (
     <FormDetailPageProvider formData={formData}>

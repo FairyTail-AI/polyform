@@ -1,7 +1,7 @@
 import CreateFormDialogButton from "@/components/pages/forms/create-form-dialog-button";
 import {FormsDataTable} from "@/components/pages/forms/forms-data-table";
 
-export default function AccountsPage() {
+export default function FormsPage() {
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
