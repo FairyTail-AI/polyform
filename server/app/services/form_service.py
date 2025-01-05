@@ -1,4 +1,4 @@
-from typing import List, Optional, Type
+from typing import List, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -7,15 +7,15 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, Question, User
+from app.models import Form, Option, Question, User
 from app.schemas import (
     FormCreate,
-    FormDetailRead,
     FormFilter,
     FormListRead,
     FormQuestionCreate,
     FormUpdate,
 )
+from app.utils import generate_short_slug
 
 
 class FormService:
@@ -27,10 +27,18 @@ class FormService:
         self.question_service = QuestionService
 
     def create(self, form_data: FormCreate, current_user: User):
-        """Create a new form"""
+        form_dict = form_data.model_dump()
+
+        # Generate slug if not provided
+        if form_dict.get("slug") is None:
+            form_dict["slug"] = generate_short_slug(self.session)
+
+        # Create instance with generated or provided slug
         instance = self.model(
-            **form_data.model_dump(), created_by_id=current_user.id
+            **form_dict,
+            created_by_id=current_user.id,
         )
+
         self.session.add(instance)
         self.session.commit()
         self.session.refresh(instance)
@@ -97,6 +105,7 @@ class FormService:
             select(self.model)
             .options(joinedload(self.model.questions))
             .filter(self.model.created_by_id == current_user.id)
+            .filter(self.model.is_published == False)
         )
 
         # Apply filters and sorting
@@ -177,3 +186,55 @@ class FormService:
         )
 
         return None
+
+    def publish(self, pk: UUID4, current_user: User) -> Type[Form]:
+        """Publish a form by creating a published version"""
+        # Retrieve the draft form
+        draft_form = self.retrieve(pk, current_user)
+
+        # Create published form
+        published_form = self.model(
+            **draft_form.model_dump(
+                exclude={
+                    "form_id",
+                    "published_form_id",
+                    "is_published",
+                }
+            ),
+            is_published=True,
+            published_form_id=None,
+        )
+
+        # Update draft form
+        draft_form.is_published = False
+        draft_form.slug = None
+
+        self.session.add(published_form)
+        self.session.flush()
+
+        # Update draft published_form_id
+        draft_form.published_form_id = published_form.form_id
+
+        # Copy all questions
+        for question in draft_form.questions:
+            new_question = Question(
+                **question.model_dump(exclude={"question_id", "form_id"}),
+                form_id=published_form.form_id,
+            )
+
+            # Copy options if they exist
+            if question.options:
+                for option in question.options:
+                    new_option = Option(
+                        **option.model_dump(
+                            exclude={"option_id", "question_id"}
+                        )
+                    )
+                    new_question.options.append(new_option)
+
+            self.session.add(new_question)
+
+        self.session.commit()
+        self.session.refresh(published_form)
+
+        return published_form

@@ -53,7 +53,9 @@ class Question(Base):
 
     # Relationships
     form_id: Mapped[UUID] = mapped_column(
-        ForeignKey("form.form_id", name="fk_question_form_id")
+        ForeignKey(
+            "form.form_id", name="fk_question_form_id", ondelete="CASCADE"
+        )
     )
     form: Mapped["Form"] = relationship("Form", back_populates="questions")
     answers: Mapped[List["Answer"]] = relationship(
