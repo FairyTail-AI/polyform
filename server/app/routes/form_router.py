@@ -1,4 +1,4 @@
-from typing import List
+from typing import Any, Dict, List
 
 from fastapi import APIRouter, Depends, status
 from fastapi_filter import FilterDepends
@@ -17,7 +17,7 @@ from app.schemas import (
     FormUpdate,
 )
 from app.schemas.question_schemas import FormQuestionCreate, QuestionRead
-from app.services import FormService
+from app.services import FormResponseService, FormService
 from database import get_session
 
 form_router = APIRouter()
@@ -147,4 +147,28 @@ async def delete_form_question(
     """Delete a new question by form ID"""
     return FormService(session).delete_question_by_pk(
         form_id, question_id, current_user
+    )
+
+
+@form_router.get(
+    "/{formSlug}/public",
+    response_model=List[QuestionRead],
+)
+async def public_list_form_questions_by_slug(
+    formSlug: str,
+    session: Session = Depends(get_session),
+):
+    """Get form questions by form slug"""
+    return FormService(session).list_questions_by_slug(formSlug)
+
+
+@form_router.post("/{formSlug}/submit")
+async def submit_form_response(
+    formSlug: str,
+    response_data: Dict[str, Any],
+    session: Session = Depends(get_session),
+):
+    """Submit a form response"""
+    return FormResponseService(session).create_response(
+        formSlug, response_data
     )

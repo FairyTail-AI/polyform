@@ -30,6 +30,7 @@ class QuestionRead(QuestionBase):
     settings: Dict[str, str] = Field(default_factory=dict)
     options: Optional[List[OptionRead]] = None
     order: int
+    next_question_id: Optional[UUID4] = None
 
     form_id: UUID4
 

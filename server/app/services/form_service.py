@@ -78,6 +78,25 @@ class FormService:
 
         return instance
 
+    def public_retrieve_by_slug(self, slug: str):
+        """Get form by ID with all relationships loaded"""
+        # Check if user has access to the form
+
+        instance = (
+            self.session.query(self.model)
+            .options(
+                joinedload(self.model.created_by),
+                joinedload(self.model.questions),
+            )
+            .filter(self.model.slug == slug)
+            .first()
+        )
+
+        if instance is None:
+            raise FormNotFoundException()
+
+        return instance
+
     def update(self, pk: UUID4, data: FormUpdate, current_user: User):
         """Update a form"""
         instance = self.retrieve(pk, current_user)
@@ -238,3 +257,15 @@ class FormService:
         self.session.refresh(published_form)
 
         return published_form
+
+    def list_questions_by_slug(
+        self,
+        slug: str,
+    ) -> List[Type[Question]]:
+        instance = self.public_retrieve_by_slug(slug)
+
+        questions = self.question_service(self.session).list_by_form_id(
+            instance.form_id
+        )
+
+        return questions

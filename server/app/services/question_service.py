@@ -109,6 +109,10 @@ class QuestionService:
             .all()
         )
 
+        # Populate next_question_id
+        for i in range(len(questions) - 1):
+            questions[i].next_question_id = questions[i + 1].question_id
+
         return questions
 
     def delete(self, pk: UUID4, current_user: User) -> None:
