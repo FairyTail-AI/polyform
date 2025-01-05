@@ -1,7 +1,52 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
+import {QuestionRead} from "@/types/generated";
+import {useParams, useRouter} from "next/navigation";
+import {useFormSubmit} from "@/hooks/form/use-form-submit";
+import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
+import {useLocalStorage} from "@mantine/hooks";
+import {toast} from "sonner";
+import {Loader2} from "lucide-react";
 
-export default function FormQuestionDetailFooter() {
+interface FormQuestionDetailFooterProps {
+  question: QuestionRead;
+  readonly?: boolean;
+}
+
+export default function FormQuestionDetailFooter({question, readonly = false}: FormQuestionDetailFooterProps) {
+  const router = useRouter()
+  const params = useParams()
+
+  const formSlug = params.formSlug as string;
+
+  const formSubmitMutation = useFormSubmit(formSlug)
+
+  const formDataKey = getFormDataKey(question.form_id);
+
+  const [formData, , removeFormData] = useLocalStorage<FormDataType>({
+    key: formDataKey
+  })
+
+  const buttonTitle = question.next_question_id ? "Continue" : "Submit";
+
+  const handleSubmit = () => {
+    if (question.next_question_id) {
+      router.push(`/r/${formSlug}?q=${question.next_question_id}`)
+    } else {
+      formSubmitMutation.mutate(formData, {
+        onError: (e) => {
+          toast.error("Submit form error", {
+            description: e.response?.data.detail as string,
+          })
+        },
+        onSuccess: () => {
+          removeFormData()
+          // TODO handle successful submit statement
+        }
+      });
+    }
+  };
+
   return (
     <footer
       className={cn(
@@ -12,8 +57,19 @@ export default function FormQuestionDetailFooter() {
     >
       <div className="container mx-auto px-4 flex flex-col flex-1 items-center gap-2">
         <button
-          className="shadow-[inset_0_0_0_2px_#616467] text-black px-12 py-4 rounded-full tracking-widest uppercase font-bold bg-transparent hover:bg-[#616467] hover:text-white dark:text-neutral-200 transition duration-200">
-          Continue
+          className={cn(
+            "shadow-[inset_0_0_0_2px_#616467]",
+            "text-black px-12 py-4 rounded-full tracking-widest uppercase font-bold bg-transparent",
+            "hover:bg-[#616467] hover:text-white",
+            "dark:text-neutral-200 transition duration-200",
+          )}
+          onClick={handleSubmit}
+          disabled={readonly || formSubmitMutation.isPending}
+        >
+          {formSubmitMutation.isPending && (
+            <Loader2 className="animate-spin"/>
+          )}
+          {buttonTitle}
         </button>
       </div>
     </footer>

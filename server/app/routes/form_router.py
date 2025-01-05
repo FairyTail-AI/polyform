@@ -162,7 +162,10 @@ async def public_list_form_questions_by_slug(
     return FormService(session).list_questions_by_slug(formSlug)
 
 
-@form_router.post("/{formSlug}/submit")
+@form_router.post(
+    "/{formSlug}/submit",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
 async def submit_form_response(
     formSlug: str,
     response_data: Dict[str, Any],
