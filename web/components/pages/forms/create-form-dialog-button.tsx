@@ -16,6 +16,7 @@ import {useForm} from "@mantine/form";
 import { useCreateForm } from "@/hooks/form/use-create-form";
 import {useRouter} from "next/navigation";
 import {toast} from "sonner";
+import {useDisclosure} from "@mantine/hooks";
 
 interface FormValues {
   title: string;
@@ -25,6 +26,8 @@ interface FormValues {
 
 export default function CreateFormDialogButton() {
   const router = useRouter()
+
+  const [isOpen, { toggle, close }] = useDisclosure(false);
   const createMutation = useCreateForm()
 
   const form = useForm<FormValues>({
@@ -47,12 +50,13 @@ export default function CreateFormDialogButton() {
       },
       onSuccess: (res) => {
         router.push(`/forms/${res.form_id}`)
+        close()
       },
     })
   };
-
+  
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={toggle}>
       <DialogTrigger asChild>
         <Button>
           <Plus/>
@@ -62,9 +66,6 @@ export default function CreateFormDialogButton() {
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>New Form</DialogTitle>
-          {/*<DialogDescription>*/}
-          {/*  Anyone who has this link will be able to view this.*/}
-          {/*</DialogDescription>*/}
         </DialogHeader>
 
         <form
