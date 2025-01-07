@@ -47,7 +47,7 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
 
       </div>
 
-      <FormQuestionDetailFooter/>
+      <FormQuestionDetailFooter question={formQuestionData} readonly />
     </section>
   )
 }

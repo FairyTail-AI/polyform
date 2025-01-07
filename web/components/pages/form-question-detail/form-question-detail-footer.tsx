@@ -7,13 +7,17 @@ import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
 import {toast} from "sonner";
 import {Loader2} from "lucide-react";
+import {useMemo} from "react";
 
 interface FormQuestionDetailFooterProps {
   question: QuestionRead;
   readonly?: boolean;
 }
 
-export default function FormQuestionDetailFooter({question, readonly = false}: FormQuestionDetailFooterProps) {
+export default function FormQuestionDetailFooter({
+  question,
+  readonly = false,
+}: FormQuestionDetailFooterProps) {
   const router = useRouter()
   const params = useParams()
 
@@ -27,7 +31,13 @@ export default function FormQuestionDetailFooter({question, readonly = false}: F
     key: formDataKey
   })
 
-  const buttonTitle = question.next_question_id ? "Continue" : "Submit";
+  const buttonTitle = useMemo(() => {
+    if (readonly) {
+      return "Continue"
+    }
+
+    return question.next_question_id ? "Continue" : "Submit"
+  }, [readonly, question]);
 
   const handleSubmit = () => {
     if (question.next_question_id) {
@@ -41,6 +51,7 @@ export default function FormQuestionDetailFooter({question, readonly = false}: F
         },
         onSuccess: () => {
           removeFormData()
+          router.push(`/r/${formSlug}`)
           // TODO handle successful submit statement
         }
       });
