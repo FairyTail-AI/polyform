@@ -66,7 +66,7 @@ class FormResponseService:
             if question_id not in answers:
                 if question.is_required:
                     raise FormValidationError(
-                        f"Required question {question_id} not answered"
+                        f"Required question: '{question.title}' not answered"
                     )
                 continue
 
