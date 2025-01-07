@@ -41,8 +41,3 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     forms: Mapped[List["Form"]] = relationship(
         "Form", back_populates="created_by", cascade="all, delete-orphan"
     )
-
-
-    is_verified_check: Mapped[bool] = mapped_column(
-        Boolean, default=False, nullable=False
-    )
