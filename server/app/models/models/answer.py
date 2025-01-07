@@ -1,7 +1,7 @@
 import uuid
 from typing import TYPE_CHECKING, List, Optional, Union
 
-from sqlalchemy import UUID, Boolean, ForeignKey, String
+from sqlalchemy import UUID, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
