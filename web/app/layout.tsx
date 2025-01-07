@@ -44,8 +44,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "EazyForm",
-  description: "Easy and attractive forms for your business that bring leads",
+  title: "PolyForm",
+  description: "One form, endless possibilities.",
 };
 
 export default function RootLayout({
