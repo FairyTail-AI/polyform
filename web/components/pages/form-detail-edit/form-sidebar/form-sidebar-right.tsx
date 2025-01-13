@@ -5,14 +5,11 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { PlusIcon } from "@radix-ui/react-icons"
 import {useAuth} from "@/context/auth-context";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import SidebarGroupQuestion from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question";
+import FormThemeEditDrawer from "@/components/pages/form-detail-edit/form-theme-edit-drawer";
 
 export function FormSidebarRight({
   ...props
@@ -40,14 +37,7 @@ export function FormSidebarRight({
         )}
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton>
-              <PlusIcon />
-              <span>Apply Custom Page Theme</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <FormThemeEditDrawer  />
       </SidebarFooter>
     </Sidebar>
   )

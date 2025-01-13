@@ -43,7 +43,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>
-            PolyForm
+            PolyForm AI
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

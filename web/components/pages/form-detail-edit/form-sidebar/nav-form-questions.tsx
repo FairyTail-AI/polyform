@@ -73,7 +73,6 @@ export function NavFormQuestions() {
           </SidebarMenuItem>
         )}
 
-
         {isLoading && (
           <SidebarMenuSkeleton className="w-full" />
         )}
