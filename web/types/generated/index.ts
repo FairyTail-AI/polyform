@@ -9,6 +9,7 @@ export type { Body_reset_forgot_password_api_auth_forgot_password_post } from '.
 export type { Body_reset_reset_password_api_auth_reset_password_post } from './models/Body_reset_reset_password_api_auth_reset_password_post';
 export type { Body_verify_request_token_api_auth_request_verify_token_post } from './models/Body_verify_request_token_api_auth_request_verify_token_post';
 export type { Body_verify_verify_api_auth_verify_post } from './models/Body_verify_verify_api_auth_verify_post';
+export type { DailySubmissionCount } from './models/DailySubmissionCount';
 export type { ErrorModel } from './models/ErrorModel';
 export type { FormCreate } from './models/FormCreate';
 export type { FormDetailRead } from './models/FormDetailRead';
@@ -16,6 +17,7 @@ export type { FormListRead } from './models/FormListRead';
 export type { FormQuestionCreate } from './models/FormQuestionCreate';
 export type { FormRead } from './models/FormRead';
 export type { FormResponseListRead } from './models/FormResponseListRead';
+export type { FormSubmissionsCount } from './models/FormSubmissionsCount';
 export type { FormUpdate } from './models/FormUpdate';
 export type { HTTPValidationError } from './models/HTTPValidationError';
 export type { Links } from './models/Links';

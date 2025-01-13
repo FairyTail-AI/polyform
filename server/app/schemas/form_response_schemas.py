@@ -30,3 +30,19 @@ class FormResponseListRead(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class DailySubmissionCount(BaseModel):
+    """Schema for daily submission counts"""
+
+    date: str
+    count: int
+
+
+class FormSubmissionsCount(BaseModel):
+    """Response schema for submissions count"""
+
+    items: List[DailySubmissionCount]
+    total: int
+    selected_year: int
+    selected_month: int

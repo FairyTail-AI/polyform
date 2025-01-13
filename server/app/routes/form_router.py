@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 from fastapi_filter import FilterDepends
 from fastapi_pagination.links import Page
 from pydantic import UUID4
@@ -16,6 +16,7 @@ from app.schemas import (
     FormRead,
     FormResponseFilter,
     FormResponseListRead,
+    FormSubmissionsCount,
     FormUpdate,
 )
 from app.schemas.question_schemas import FormQuestionCreate, QuestionRead
@@ -180,7 +181,10 @@ async def submit_form_response(
     )
 
 
-@form_router.get("/{form_id}/submissions")
+@form_router.get(
+    "/{form_id}/submissions",
+    response_model=Page[FormResponseListRead],
+)
 async def paginated_list_form_submissions(
     form_id: UUID4,
     response_filter: FormResponseFilter = FilterDepends(FormResponseFilter),
@@ -191,4 +195,23 @@ async def paginated_list_form_submissions(
         form_id,
         response_filter,
         current_user,
+    )
+
+
+@form_router.get(
+    "/{form_id}/submissions/count",
+    response_model=FormSubmissionsCount,
+)
+async def list_form_submissions_count(
+    form_id: UUID4,
+    year: Optional[int] = Query(None),
+    month: Optional[int] = Query(None),
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+) -> FormSubmissionsCount:
+    return form_response_service(session).list_submissions_count(
+        form_id=form_id,
+        year=year,
+        month=month,
+        current_user=current_user,
     )

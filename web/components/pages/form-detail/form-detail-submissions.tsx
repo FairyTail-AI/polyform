@@ -24,7 +24,7 @@ import { FormResponseListRead, AnswerRead } from "@/types/generated"
 import dayjs from "@/lib/dayjs";
 import {cn} from "@/lib/utils";
 
-interface SubmissionsTableProps {
+interface FormDetailSubmissionsProps {
   formId: string
 }
 
@@ -33,7 +33,7 @@ const getAnswerForQuestion = (answers: AnswerRead[] | undefined, questionId: str
   return answers?.find(answer => answer.question_id === questionId)
 }
 
-export function SubmissionsTable({ formId }: SubmissionsTableProps) {
+export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [pageIndex, setPageIndex] = React.useState(1)
 

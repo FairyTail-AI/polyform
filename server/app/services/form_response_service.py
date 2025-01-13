@@ -1,10 +1,12 @@
 import math
+from calendar import monthrange
+from datetime import date, datetime
 from typing import Any, Dict, Optional
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
 from pydantic import UUID4
-from sqlalchemy import distinct, func, select
+from sqlalchemy import distinct, extract, func, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, FormValidationError
@@ -18,8 +20,10 @@ from app.models import (
     User,
 )
 from app.schemas.form_response_schemas import (
+    DailySubmissionCount,
     FormResponseFilter,
     FormResponseListRead,
+    FormSubmissionsCount,
 )
 
 
@@ -195,3 +199,63 @@ class FormResponseService:
             raise FormNotFoundException()
 
         return response
+
+    def list_submissions_count(
+        self,
+        form_id: UUID4,
+        year: Optional[int] = None,
+        month: Optional[int] = None,
+        current_user: User = None,
+    ) -> FormSubmissionsCount:
+        """
+        Get analytics for form submissions grouped by day.
+        Returns all days of the month with their submission counts.
+        """
+        # Get current date for default values
+        current_date = datetime.utcnow()
+        selected_year = year or current_date.year
+        selected_month = month or current_date.month
+
+        # First verify user has access to the form
+        form = self.form_service.retrieve(form_id, current_user)
+        published_form_id = form.published_form_id or form.form_id
+
+        # Get all submissions for the month
+        query = (
+            select(
+                func.date_trunc("day", self.model.created_at).label("date"),
+                func.count(self.model.form_response_id).label("count"),
+            )
+            .where(self.model.form_id == published_form_id)
+            .where(extract("year", self.model.created_at) == selected_year)
+            .where(extract("month", self.model.created_at) == selected_month)
+            .group_by(func.date_trunc("day", self.model.created_at))
+        )
+
+        # Execute query and convert to dict for easy lookup
+        results = self.session.execute(query).all()
+        counts_by_date = {row.date.date(): row.count for row in results}
+
+        # Get the number of days in the selected month
+        _, days_in_month = monthrange(selected_year, selected_month)
+
+        # Create list of all days in month with their counts
+        items = []
+        for day in range(1, days_in_month + 1):
+            current_date = date(selected_year, selected_month, day)
+            items.append(
+                DailySubmissionCount(
+                    date=current_date.strftime("%Y-%m-%d"),
+                    count=counts_by_date.get(current_date, 0),
+                )
+            )
+
+        # Calculate total submissions
+        total_submissions = sum(counts_by_date.values())
+
+        return FormSubmissionsCount(
+            items=items,
+            total=total_submissions,
+            selected_year=selected_year,
+            selected_month=selected_month,
+        )
