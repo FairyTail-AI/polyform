@@ -20,7 +20,9 @@ import {
 } from "@/components/ui/table"
 import { useFormSubmissions } from "@/hooks/form/use-form-submissions"
 import { useFormQuestions } from "@/hooks/form/use-form-questions"
-import { FormResponseListRead, QuestionRead, AnswerRead } from "@/types/generated"
+import { FormResponseListRead, AnswerRead } from "@/types/generated"
+import dayjs from "@/lib/dayjs";
+import {cn} from "@/lib/utils";
 
 interface SubmissionsTableProps {
   formId: string
@@ -52,9 +54,13 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
         id: "submitted_at",
         header: "Submitted At",
         cell: ({ row }) => {
-          const date = row.original.created_at || row.original.started_at
-          return new Date(date).toLocaleDateString()
-        },
+          const date = dayjs(row.getValue("created_at"))
+            .utc()
+            .local()
+            .format("MMM D, YYYY h:mm A")
+
+          return <div className="text-right font-medium">{date}</div>
+        }
       },
     ]
 
@@ -68,10 +74,7 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
       ),
       cell: ({ row }) => {
         const answer = getAnswerForQuestion(row.original.answers, question.question_id)
-        console.log(row.original.answers, "row.original.answers")
-        console.log(question, "question")
 
-        console.log(answer, "answer")
         if (!answer) return <div className="text-muted-foreground">-</div>
 
         if (answer.selected_options && answer.selected_options.length > 0) {
@@ -99,14 +102,22 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
   const isLoading = isQuestionsLoading || isSubmissionsLoading
 
   return (
-    <div className="w-full">
-      <div className="rounded-md border">
+    <div
+      className={cn(
+        "flex flex-col",
+        `w-[calc(100vw-20rem-4rem)]`
+      )}
+    >
+      <div className="rounded-lg border overflow-x-auto">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead
+                    key={header.id}
+                    className="whitespace-nowrap px-6"
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -118,7 +129,8 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody>
+
+          <TableBody className="">
             {isLoading ? (
               <TableRow>
                 <TableCell
@@ -132,7 +144,10 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
               table.getRowModel().rows.map((row) => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell
+                      key={cell.id}
+                      className="px-6"
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -154,6 +169,7 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
           </TableBody>
         </Table>
       </div>
+
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
           {submissionsPage?.total ?? 0} total submissions
@@ -178,5 +194,5 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }
