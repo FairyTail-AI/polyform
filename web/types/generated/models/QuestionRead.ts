@@ -17,6 +17,7 @@ export type QuestionRead = {
   settings?: Record<string, string>;
   options?: (Array<OptionRead> | null);
   order: number;
+  next_question_id?: (string | null);
   form_id: string;
 };
 

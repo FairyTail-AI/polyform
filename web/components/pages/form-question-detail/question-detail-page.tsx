@@ -18,8 +18,6 @@ interface FormDetailPageProps {
 }
 
 export default function QuestionDetailPage({ formQuestionData }: FormDetailPageProps) {
-
-
   return (
     <section className="relative min-h-svh">
       <FormQuestionDetailHeader />
@@ -49,7 +47,7 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
 
       </div>
 
-      <FormQuestionDetailFooter/>
+      <FormQuestionDetailFooter question={formQuestionData} readonly />
     </section>
   )
 }

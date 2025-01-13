@@ -3,7 +3,7 @@
 import { useForm } from "@/hooks/form/use-form"
 import { useParams } from "next/navigation"
 import LoaderFull from "@/components/loader-full";
-import FormDetailEdit from "@/components/pages/form-detail-edit/form-detail-edit";
+import FormDetailEdit from "@/components/pages/form-detail-edit";
 
 export default function FormDetailEditPage() {
   const params = useParams()
@@ -14,5 +14,9 @@ export default function FormDetailEditPage() {
     return <LoaderFull />
   }
 
-  return <FormDetailEdit formData={formData} />
+  return (
+    <>
+      <FormDetailEdit formData={formData} />
+    </>
+  )
 }

@@ -125,9 +125,14 @@ export const columns: ColumnDef<FormListRead>[] = [
                 Detail
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem>View Responses</DropdownMenuItem>
+            <DropdownMenuItem>
+              View Responses
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem>
+              Copy Public Link
+            </DropdownMenuItem>
             <FormDeleteAlert form={form} />
           </DropdownMenuContent>
         </DropdownMenu>

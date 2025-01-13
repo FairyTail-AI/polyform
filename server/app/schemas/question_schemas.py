@@ -3,7 +3,8 @@ from typing import Dict, List, Optional
 from pydantic import UUID4, BaseModel, ConfigDict, Field
 
 from app.models import QuestionType
-from app.schemas import OptionRead, OptionUpdate
+
+from .option_schemas import OptionRead, OptionUpdate
 
 
 class QuestionBase(BaseModel):
@@ -30,6 +31,7 @@ class QuestionRead(QuestionBase):
     settings: Dict[str, str] = Field(default_factory=dict)
     options: Optional[List[OptionRead]] = None
     order: int
+    next_question_id: Optional[UUID4] = None
 
     form_id: UUID4
 

@@ -18,7 +18,7 @@ class Form(Base):
     )
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str] = mapped_column(String(1000), nullable=True)
-    slug: Mapped[str] = mapped_column(String(255), unique=True, nullable=True)
+    slug: Mapped[str] = mapped_column(String(100), unique=True, nullable=True)
     is_published: Mapped[bool] = mapped_column(
         Boolean, nullable=True, default=False
     )
@@ -64,3 +64,10 @@ class Form(Base):
             return self.published_form.slug
 
         return None
+
+    @property
+    def is_form_sharable(self):
+        if self.published_form:
+            return self.published_form.is_published
+
+        return self.is_published

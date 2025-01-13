@@ -14,8 +14,7 @@ from httpx_oauth.clients.google import GoogleOAuth2
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.managers.user import UserManager
-from app.models import User
-from app.models.oauth_account import OAuthAccount
+from app.models import OAuthAccount, User
 from config import (
     AUTH_SECRET_KEY,
     ENVIRONMENT,
