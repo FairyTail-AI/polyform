@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, status
 from fastapi_filter import FilterDepends
@@ -14,6 +14,8 @@ from app.schemas import (
     FormFilter,
     FormListRead,
     FormRead,
+    FormResponseFilter,
+    FormResponseListRead,
     FormUpdate,
 )
 from app.schemas.question_schemas import FormQuestionCreate, QuestionRead
@@ -22,6 +24,7 @@ from database import get_session
 
 form_router = APIRouter()
 form_service = FormService
+form_response_service = FormResponseService
 
 
 @form_router.get(
@@ -34,7 +37,7 @@ async def paginated_list(
     session: Session = Depends(get_session),
 ) -> Page[FormListRead]:
     """Get paginated list of forms"""
-    return FormService(session).paginated_list(form_filter, current_user)
+    return form_service(session).paginated_list(form_filter, current_user)
 
 
 @form_router.post(
@@ -48,7 +51,7 @@ async def create(
     session: Session = Depends(get_session),
 ):
     """Create a new form"""
-    return FormService(session).create(form_data, current_user)
+    return form_service(session).create(form_data, current_user)
 
 
 @form_router.get(
@@ -61,7 +64,7 @@ async def retrieve(
     session: Session = Depends(get_session),
 ):
     """Get form details by ID"""
-    return FormService(session).retrieve(form_id, current_user)
+    return form_service(session).retrieve(form_id, current_user)
 
 
 @form_router.put(
@@ -75,7 +78,7 @@ async def update(
     session: Session = Depends(get_session),
 ):
     """Update a form"""
-    return FormService(session).update(form_id, form_data, current_user)
+    return form_service(session).update(form_id, form_data, current_user)
 
 
 @form_router.delete(
@@ -88,7 +91,7 @@ async def delete(
     session: Session = Depends(get_session),
 ) -> None:
     """Delete a form"""
-    return FormService(session).delete(form_id, current_user)
+    return form_service(session).delete(form_id, current_user)
 
 
 @form_router.post(
@@ -101,7 +104,7 @@ async def publish_form(
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ):
-    return FormService(session).publish(form_id, current_user)
+    return form_service(session).publish(form_id, current_user)
 
 
 @form_router.get(
@@ -114,7 +117,7 @@ async def list_form_questions(
     session: Session = Depends(get_session),
 ):
     """Get form questions by form ID"""
-    return FormService(session).list_questions_by_pk(form_id, current_user)
+    return form_service(session).list_questions_by_pk(form_id, current_user)
 
 
 @form_router.post(
@@ -129,7 +132,7 @@ async def create_form_question(
     session: Session = Depends(get_session),
 ):
     """Create a new question by form ID"""
-    return FormService(session).create_question_by_pk(
+    return form_service(session).create_question_by_pk(
         form_id, question_data, current_user
     )
 
@@ -145,7 +148,7 @@ async def delete_form_question(
     session: Session = Depends(get_session),
 ):
     """Delete a new question by form ID"""
-    return FormService(session).delete_question_by_pk(
+    return form_service(session).delete_question_by_pk(
         form_id, question_id, current_user
     )
 
@@ -159,7 +162,7 @@ async def public_list_form_questions_by_slug(
     session: Session = Depends(get_session),
 ):
     """Get form questions by form slug"""
-    return FormService(session).list_questions_by_slug(formSlug)
+    return form_service(session).list_questions_by_slug(formSlug)
 
 
 @form_router.post(
@@ -172,6 +175,20 @@ async def submit_form_response(
     session: Session = Depends(get_session),
 ):
     """Submit a form response"""
-    return FormResponseService(session).create_response(
+    return form_response_service(session).create_response(
         formSlug, response_data
+    )
+
+
+@form_router.get("/{form_id}/submissions")
+async def paginated_list_form_submissions(
+    form_id: UUID4,
+    response_filter: FormResponseFilter = FilterDepends(FormResponseFilter),
+    current_user: User = Depends(current_active_user),
+    session: Session = Depends(get_session),
+) -> Page[FormResponseListRead]:
+    return form_response_service(session).paginated_list(
+        form_id,
+        response_filter,
+        current_user,
     )

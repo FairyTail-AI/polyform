@@ -1,0 +1,32 @@
+from datetime import datetime
+from typing import List, Optional
+
+from fastapi_filter.contrib.sqlalchemy import Filter
+from pydantic import UUID4, BaseModel
+
+from app.models import FormResponse
+
+from .answer_schemas import AnswerRead
+
+
+class FormResponseFilter(Filter):
+    """Filter for form responses with search and ordering"""
+
+    order_by: List[str] = ["created_at"]  # Default ordering by creation date
+
+    class Constants(Filter.Constants):
+        model = FormResponse
+        search_model_fields = []  # No text search fields needed for responses
+        ordering_field_name = "order_by"
+
+
+class FormResponseListRead(BaseModel):
+    """Schema for form response list items"""
+
+    form_response_id: UUID4
+    started_at: datetime
+    created_at: Optional[datetime]
+    answers: List[AnswerRead] = []
+
+    class Config:
+        from_attributes = True

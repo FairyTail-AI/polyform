@@ -4,6 +4,7 @@ import Link from "next/link";
 import FormDetailOverview from "@/components/pages/form-detail/form-detail-overview";
 import {Button} from "@/components/ui/button";
 import {EllipsisIcon, PencilLineIcon} from "lucide-react";
+import {SubmissionsTable} from "@/components/pages/form-detail/form-detail-submissions";
 
 interface FormDetailProps {
   formData: FormDetailRead;
@@ -56,7 +57,9 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
           <TabsContent value="overview">
             <FormDetailOverview />
           </TabsContent>
-          <TabsContent value="submissions">Change your password here.</TabsContent>
+          <TabsContent value="submissions">
+            <SubmissionsTable formId={formData.published_form_id} />
+          </TabsContent>
           <TabsContent value="settings">Change your password here.</TabsContent>
         </Tabs>
 

@@ -3,6 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type OptionUpdate = {
+  option_id: string;
   label: string;
   image_url?: (string | null);
 };

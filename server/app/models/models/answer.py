@@ -76,7 +76,4 @@ class Answer(Base):
         ]:
             return self.selected_options
 
-        elif self.question.type == QuestionType.BOOLEAN:
-            return self.boolean_value
-
         return self.text_value

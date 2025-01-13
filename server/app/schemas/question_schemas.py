@@ -3,7 +3,8 @@ from typing import Dict, List, Optional
 from pydantic import UUID4, BaseModel, ConfigDict, Field
 
 from app.models import QuestionType
-from app.schemas import OptionRead, OptionUpdate
+
+from .option_schemas import OptionRead, OptionUpdate
 
 
 class QuestionBase(BaseModel):

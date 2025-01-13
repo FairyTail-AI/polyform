@@ -1,19 +1,69 @@
-from typing import Any, Dict
-from uuid import UUID
+import math
+from typing import Any, Dict, Optional
 
-from sqlalchemy.orm import Session
+from fastapi_pagination.ext.sqlalchemy import paginate
+from fastapi_pagination.links import Page
+from pydantic import UUID4
+from sqlalchemy import distinct, func, select
+from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, FormValidationError
-from app.models import Answer, Form, FormResponse, Option, Question
+from app.models import (
+    Answer,
+    Form,
+    FormResponse,
+    Option,
+    Question,
+    QuestionType,
+    User,
+)
+from app.schemas.form_response_schemas import (
+    FormResponseFilter,
+    FormResponseListRead,
+)
+
+
+class ResponseFilter:
+    pass
 
 
 class FormResponseService:
     def __init__(self, session: Session) -> None:
         from app.services import FormService, QuestionService
 
+        self.model = FormResponse
         self.session = session
         self.form_service = FormService(session)
         self.question_service = QuestionService(session)
+
+    # def get_paginated_list
+
+    def paginated_list(
+        self,
+        form_id: UUID4,
+        form_response_filter: FormResponseFilter,
+        current_user: User,
+    ) -> Page[FormResponseListRead]:
+        """Get paginated list of form responses for a specific form"""
+        # First verify user has access to the form
+        form = self.form_service.retrieve(form_id, current_user)
+
+        query = (
+            select(self.model)
+            .options(
+                joinedload(self.model.answers).joinedload(
+                    Answer.selected_options
+                ),
+                joinedload(self.model.answers).joinedload(Answer.question),
+            )
+            .filter(self.model.form_id == form.form_id)
+        )
+
+        # Apply filters and sorting
+        query = form_response_filter.filter(query)
+        query = form_response_filter.sort(query)
+
+        return paginate(self.session, query)
 
     def create_response(
         self, slug: str, answers: Dict[str, Any]
@@ -37,6 +87,7 @@ class FormResponseService:
         self.session.flush()  # To get form_response_id
 
         # Validate and create answers
+
         self._process_answers(form_response, form, answers)
 
         # Try to complete the response if all required questions are answered
@@ -80,14 +131,14 @@ class FormResponseService:
             self.session.add(answer)
 
             # Handle different question types
-            if question.type in ["SELECT", "MULTI_SELECT"]:
+            if question.type == QuestionType.TEXT:
+                answer.text_value = str(answer_value)
+            elif question.type == QuestionType.NUMBER:
+                answer.text_value = str(answer_value)
+            elif question.type == QuestionType.SELECT:
                 self._process_select_answer(answer, question, answer_value)
-            elif question.type == "TEXT":
-                answer.text_value = str(answer_value)
-            elif question.type == "NUMBER":
-                answer.text_value = str(answer_value)
-            elif question.type == "BOOLEAN":
-                answer.text_value = str(answer_value)
+            elif question.type == QuestionType.MULTI_SELECT:
+                self._process_select_answer(answer, question, answer_value)
 
     def _process_select_answer(
         self, answer: Answer, question: Question, answer_value: Any
@@ -122,7 +173,7 @@ class FormResponseService:
         answer.selected_options = options
 
     def get_response_by_id(
-        self, response_id: UUID, current_user: Any
+        self, response_id: UUID4, current_user: Any
     ) -> FormResponse:
         """
         Retrieve a form response by its ID
