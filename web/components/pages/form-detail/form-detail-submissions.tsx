@@ -37,7 +37,6 @@ export function SubmissionsTable({ formId }: SubmissionsTableProps) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [pageIndex, setPageIndex] = React.useState(1)
 
-  // Fetch data
   const { data: questions, isLoading: isQuestionsLoading } = useFormQuestions(formId)
   const { data: submissionsPage, isLoading: isSubmissionsLoading } = useFormSubmissions({
     formId,

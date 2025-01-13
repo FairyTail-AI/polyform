@@ -35,9 +35,9 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
         </div>
       </div>
 
-      <div className="w-full mt-4">
+      <div className="w-full">
         <Tabs defaultValue={defaultTabValue}>
-          <TabsList>
+          <TabsList className="mb-2">
             <TabsTrigger value="overview" asChild>
               <Link href={`/forms/${formData.form_id}`}>
                 Overview
