@@ -43,7 +43,7 @@ class FormDetailRead(FormRead):
     """Schema for detailed form reading including relationships"""
 
     created_by: UserRead
-    published_form_id: UUID4
+    published_form_id: Optional[UUID4]
 
     created_at: datetime
     updated_at: Optional[datetime]

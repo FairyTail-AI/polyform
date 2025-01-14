@@ -4,7 +4,7 @@ import {AxiosError} from "axios";
 import {axiosInstance} from "@/lib/axios-instance";
 
 interface UseFormSubmissionsCountParams {
-  formId: string;
+  formId: string | null;
   month?: string;
   year?: string;
 }

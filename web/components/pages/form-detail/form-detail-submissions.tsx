@@ -25,7 +25,7 @@ import dayjs from "@/lib/dayjs";
 import {cn} from "@/lib/utils";
 
 interface FormDetailSubmissionsProps {
-  formId: string
+  formId: string | null;
 }
 
 // Helper function to get answer for a question

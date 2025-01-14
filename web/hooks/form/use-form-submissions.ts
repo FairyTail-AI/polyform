@@ -4,7 +4,7 @@ import {AxiosError} from "axios";
 import {axiosInstance} from "@/lib/axios-instance";
 
 interface UseFormSubmissionsParams {
-  formId: string;
+  formId: string | null;
   page?: number;
   size?: number;
   orderBy?: string;

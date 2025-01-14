@@ -13,7 +13,7 @@ export type FormDetailRead = {
   form_id: string;
   created_by_id: string;
   created_by: UserRead;
-  published_form_id: string;
+  published_form_id: (string | null);
   created_at: string;
   updated_at: (string | null);
 };
