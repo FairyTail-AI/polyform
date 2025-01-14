@@ -4,10 +4,8 @@ import {SidebarTrigger} from "@/components/ui/sidebar";
 import {Separator} from "@/components/ui/separator";
 import {
   Breadcrumb,
-  BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
-  BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb";
 
@@ -16,28 +14,7 @@ export default function FormHeader({
 }: {
   formData: FormDetailRead,
 }) {
-
   return (
-    <>
-    {/*<header className="border-b">*/}
-    {/*  <div className="flex h-16 items-center px-4">*/}
-    {/*    <Button*/}
-    {/*      variant="ghost"*/}
-    {/*      size="icon"*/}
-    {/*      onClick={() => router.push('/forms')}*/}
-    {/*    >*/}
-    {/*      <ChevronLeft className="h-4 w-4"/>*/}
-    {/*    </Button>*/}
-    {/*    <div className="ml-4 flex-1">*/}
-    {/*      <h1 className="text-lg font-semibold">{formData.title}</h1>*/}
-    {/*      <p className="text-sm text-muted-foreground">*/}
-    {/*        {`/${formData.slug}`}*/}
-    {/*      </p>*/}
-    {/*    </div>*/}
-    {/*    /!* Rest of the header content remains the same *!/*/}
-    {/*  </div>*/}
-    {/*</header>*/}
-
     <header className="z-20 sticky top-0 flex h-14 shrink-0 items-center gap-2 bg-background">
       <div className="flex flex-1 items-center gap-2 px-3">
         <SidebarTrigger/>
@@ -47,7 +24,7 @@ export default function FormHeader({
             <BreadcrumbLink href="/forms">
               Forms
             </BreadcrumbLink>
-            <BreadcrumbSeparator />
+            <BreadcrumbSeparator/>
             <BreadcrumbLink href={`/forms/${formData.form_id}`} className="line-clamp-1">
               {formData.title}
             </BreadcrumbLink>
@@ -55,6 +32,5 @@ export default function FormHeader({
         </Breadcrumb>
       </div>
     </header>
-    </>
   )
 }

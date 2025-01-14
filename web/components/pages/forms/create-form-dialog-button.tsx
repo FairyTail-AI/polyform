@@ -17,12 +17,15 @@ import { useCreateForm } from "@/hooks/form/use-create-form";
 import {useRouter} from "next/navigation";
 import {toast} from "sonner";
 import {useDisclosure} from "@mantine/hooks";
+import {env} from "@/env.mjs";
 
 interface FormValues {
   title: string;
   description: string | null;
   slug: string | null;
 }
+
+const MEMORABLE_URL_EXAMPLE = `${env.NEXT_PUBLIC_BASE_CLIENT_URL}/my-awesome-form`;
 
 export default function CreateFormDialogButton() {
   const router = useRouter()
@@ -93,10 +96,10 @@ export default function CreateFormDialogButton() {
               />
               <p className="text-sm text-muted-foreground">
                 Give your form a memorable URL:
-                {" "}
+                <br />
                 <span className="font-semibold italic">
-              eazyform.com/my-awesome-form
-            </span>
+                  {MEMORABLE_URL_EXAMPLE}
+                </span>
               </p>
             </div>
           </div>
@@ -112,11 +115,8 @@ export default function CreateFormDialogButton() {
           <Button
             type="submit"
             form="create-form"
-            disabled={isFormLoading}
+            loading={isFormLoading}
           >
-            {isFormLoading && (
-              <Loader2 className="animate-spin"/>
-            )}
             Add form
           </Button>
         </DialogFooter>
