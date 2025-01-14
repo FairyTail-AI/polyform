@@ -3,8 +3,12 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import Link from "next/link";
 import FormDetailOverview from "@/components/pages/form-detail/form-detail-overview";
 import {Button} from "@/components/ui/button";
-import {EllipsisIcon, PencilLineIcon} from "lucide-react";
+import {EllipsisIcon, LinkIcon, PencilLineIcon} from "lucide-react";
 import {FormDetailSubmissions} from "@/components/pages/form-detail/form-detail-submissions";
+import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip";
+import {Separator} from "@/components/ui/separator";
+import {useClipboard} from "@mantine/hooks";
+import {env} from "@/env.mjs";
 
 interface FormDetailProps {
   formData: FormDetailRead;
@@ -12,6 +16,15 @@ interface FormDetailProps {
 }
 
 export default function FormDetail({ formData, defaultTabValue }: FormDetailProps) {
+  const clipboard = useClipboard({ timeout: 500 });
+
+  const isCopyFormShareableLinkDisabled = !formData.is_published_sharable;
+
+  const handleCopyFormShareableLink = () => {
+    if (formData.published_slug) {
+      clipboard.copy(`${env.NEXT_PUBLIC_BASE_CLIENT_URL}/r/${formData.published_slug}`);
+    }
+  };
 
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
@@ -26,8 +39,29 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
         </div>
 
         <div className="flex items-center space-x-2">
+          <Tooltip>
+            <TooltipTrigger>
+              <Button
+                variant="secondary"
+                size="icon"
+                disabled={isCopyFormShareableLinkDisabled}
+                onClick={handleCopyFormShareableLink}
+              >
+                <LinkIcon />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Copy link to share</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Separator orientation="vertical" className="mx-1 hidden h-4 md:flex"/>
+
           <Button variant="link">
-            <Link href={`/forms/${formData.form_id}/edit`} className="inline-flex gap-2 items-center">
+            <Link
+              href={`/forms/${formData.form_id}/edit`}
+              className="inline-flex gap-2 items-center"
+            >
               <PencilLineIcon />
               Edit
             </Link>
