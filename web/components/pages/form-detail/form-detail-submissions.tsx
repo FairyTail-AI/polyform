@@ -53,7 +53,7 @@ export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
         id: "submitted_at",
         header: "Submitted At",
         cell: ({ row }) => {
-          const date = dayjs(row.getValue("created_at"))
+          const date = dayjs(row.original.created_at)
             .utc()
             .local()
             .format("MMM D, YYYY h:mm A")
