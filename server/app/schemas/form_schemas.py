@@ -43,7 +43,11 @@ class FormDetailRead(FormRead):
     """Schema for detailed form reading including relationships"""
 
     created_by: UserRead
+
     published_form_id: Optional[UUID4]
+    published_slug: Optional[str] = None
+
+    is_published_sharable: bool
 
     created_at: datetime
     updated_at: Optional[datetime]
@@ -54,9 +58,11 @@ class FormListRead(BaseModel):
 
     form_id: UUID4
     title: str
-    slug: Optional[str] = None
-    published_slug: Optional[str] = None
     description: Optional[str] = None
+    slug: Optional[str] = None
+
+    published_slug: Optional[str] = None
+    is_published_sharable: bool
 
     created_at: datetime
     updated_at: Optional[datetime]
@@ -84,5 +90,5 @@ class FormFilter(Filter):
 
     class Constants(Filter.Constants):
         model = Form
-        search_model_fields = ["title", "description", "slug"]
+        search_model_fields = ["title", "description"]
         ordering_field_name = "order_by"

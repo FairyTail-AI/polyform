@@ -66,7 +66,7 @@ class Form(Base):
         return None
 
     @property
-    def is_form_sharable(self):
+    def is_published_sharable(self):
         if self.published_form:
             return self.published_form.is_published
 
