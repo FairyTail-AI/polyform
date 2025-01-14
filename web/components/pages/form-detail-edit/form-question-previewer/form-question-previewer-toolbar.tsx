@@ -1,7 +1,7 @@
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
-import {Fullscreen, Loader2, Monitor, Share2, Smartphone, Tablet} from "lucide-react";
+import {Fullscreen, Monitor, Share2, Smartphone, Tablet} from "lucide-react";
 import {Separator} from "@/components/ui/separator";
 import {Button} from "@/components/ui/button";
 import Link from "next/link";
@@ -29,7 +29,6 @@ export default function FormQuestionPreviewerToolbar() {
     <div className="flex w-full items-center gap-2 md:pr-[14px]">
       <Tabs
         defaultValue="content"
-        // onValueChange={(value) => setView(value as "preview" | "code")}
         className="hidden lg:flex"
       >
         <TabsList className="h-7 items-center rounded-md p-0 px-[calc(theme(spacing.1)_-_2px)] py-[theme(spacing.1)]">
@@ -40,7 +39,6 @@ export default function FormQuestionPreviewerToolbar() {
             Content
           </TabsTrigger>
           <TabsTrigger
-            disabled
             value="logic"
             className="h-[1.45rem] rounded-sm px-2 text-xs"
           >
@@ -55,13 +53,7 @@ export default function FormQuestionPreviewerToolbar() {
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      {/*<Separator orientation="vertical" className="mx-2 hidden h-4 lg:flex"/>*/}
-      {/*<a*/}
-      {/*  href={`#`}*/}
-      {/*  className="text-sm font-medium underline-offset-2 hover:underline"*/}
-      {/*>*/}
-      {/*  Hello*/}
-      {/*</a>*/}
+
       <div className="ml-auto hidden items-center gap-2 md:flex">
         <div className="hidden h-7 items-center gap-1.5 rounded-md border p-[2px] shadow-none lg:flex">
           <ToggleGroup
@@ -111,33 +103,22 @@ export default function FormQuestionPreviewerToolbar() {
             )}
           </ToggleGroup>
         </div>
+
         <Separator orientation="vertical" className="mx-1 hidden h-4 md:flex"/>
+
         <div className="flex h-7 items-center gap-1 rounded-md border p-[2px]">
           <Button
             variant="ghost"
             className="hidden h-[22px] w-auto gap-1 rounded-sm px-2 md:flex lg:w-auto"
             size="sm"
             onClick={handlePublishForm}
-            // onClick={() => {
-            //   copyToClipboard(`npx shadcn@latest add ${item.name}`)
-            // }}
+            loading={publishFormMutation.isPending}
           >
-            {
-              publishFormMutation.isPending
-              ? <Loader2 className="animate-spin"/>
-              : <Share2 />
-            }
+            <Share2 />
             Publish
-            {/*{isCopied ? <Check/> : <Terminal/>}*/}
-            {/*<span className="hidden lg:inline">npx shadcn add {item.name}</span>*/}
           </Button>
         </div>
-        {/*<Separator orientation="vertical" className="mx-1 hidden h-4 xl:flex"/>*/}
-        {/*<V0Button*/}
-        {/*  className="hidden shadow-none sm:flex"*/}
-        {/*  id={`v0-button-${item.name}`}*/}
-        {/*  name={`${item.name}`}*/}
-        {/*/>*/}
+
       </div>
     </div>
   )

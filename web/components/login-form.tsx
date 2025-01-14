@@ -16,7 +16,6 @@ import {useGoogleLoginMutation} from "@/hooks/auth/use-google-login";
 import {useAuth} from "@/context/auth-context";
 import {useRouter} from "next/navigation";
 import {useForm} from "@mantine/form";
-import {Loader2} from "lucide-react";
 
 interface FormValues {
   username: string;
@@ -87,11 +86,8 @@ export function LoginForm() {
           <Button
             type="submit"
             className="w-full"
-            disabled={isLoading}
+            loading={isLoading}
           >
-            {isLoading && (
-              <Loader2 className="animate-spin"/>
-            )}
             Login
           </Button>
           <Button
