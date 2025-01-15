@@ -92,7 +92,6 @@ export default function FormQuestionPreviewerToolbar() {
                 size="icon"
                 variant="ghost"
                 className="h-[22px] w-[22px] rounded-sm p-0"
-                asChild
                 title="Open in New Tab"
               >
                 <Link href={`/forms/${formId}/questions/${focusedQuestion.question_id}`} target="_blank">

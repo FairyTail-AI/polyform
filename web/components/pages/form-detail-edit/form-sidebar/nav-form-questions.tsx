@@ -134,17 +134,6 @@ export function NavFormQuestions() {
             </DropdownMenu>
           </SidebarMenuItem>
         ))}
-        {/*<SidebarMenuItem>*/}
-        {/*  <SidebarMenuButton className="text-sidebar-foreground/70" asChild>*/}
-        {/*    <DialogFormCreateQuestionButton />*/}
-        {/*  </SidebarMenuButton>*/}
-
-        {/*  /!*<SidebarMenuButton className="text-sidebar-foreground/70">*!/*/}
-        {/*  /!*  <PlusIcon />*!/*/}
-        {/*  /!*  <span>Add Question</span>*!/*/}
-        {/*  /!*</SidebarMenuButton>*!/*/}
-        {/*</SidebarMenuItem>*/}
-
       </SidebarMenu>
     </SidebarGroup>
   )

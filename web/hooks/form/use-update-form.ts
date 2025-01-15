@@ -13,8 +13,7 @@ export const useUpdateForm = (formId: string) => {
   >({
     mutationFn: (data) => axiosInstance.put(`/forms/${formId}`, data ),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['forms'] });
-      queryClient.invalidateQueries({ queryKey: ['formQuestions', formId] });
+      queryClient.invalidateQueries({ queryKey: ['form', formId] });
     },
   });
 };

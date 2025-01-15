@@ -16,7 +16,8 @@ interface CollapseQuestionUpdateProps {
 }
 
 export function CollapseQuestionGeneralUpdate({form}: CollapseQuestionUpdateProps) {
-
+  const helpTextFieldDisabledValues: Array<QuestionType> = ["select", "multi_select"];
+  const isHelpTextFieldDisabled = helpTextFieldDisabledValues.includes(form.values.type);
 
   return (
     <Collapsible
@@ -70,7 +71,9 @@ export function CollapseQuestionGeneralUpdate({form}: CollapseQuestionUpdateProp
                   Help Text
                 </Label>
                 <Textarea
+                  disabled={isHelpTextFieldDisabled}
                   {...form.getInputProps("help_text")}
+                  value={isHelpTextFieldDisabled ? "" : form.getInputProps("help_text").value}
                 />
               </div>
 

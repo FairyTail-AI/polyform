@@ -3,6 +3,7 @@
 import {AuthProvider} from "@/context/auth-context";
 import {useState} from "react";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {TooltipProvider} from "@/components/ui/tooltip";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
@@ -10,7 +11,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        {children}
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>
   )

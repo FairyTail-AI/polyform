@@ -41,7 +41,13 @@ export const columns: ColumnDef<FormListRead>[] = [
     accessorKey: "title",
     header: "Name",
     cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("title")}</div>
+      <div className="capitalize">
+        <Button variant="link">
+          <Link href={`/forms/${row.original.form_id}`}>
+            {row.getValue("title")}
+          </Link>
+        </Button>
+      </div>
     ),
   },
   {
@@ -116,6 +122,7 @@ export const columns: ColumnDef<FormListRead>[] = [
             <DropdownMenuItem>
               Copy Public Link
             </DropdownMenuItem>
+
             <FormDeleteAlert form={form} />
           </DropdownMenuContent>
         </DropdownMenu>

@@ -11,7 +11,13 @@ import {useDeleteForm} from "@/hooks/form/use-delete-form";
 import {FormListRead} from "@/types/generated";
 import {toast} from "sonner";
 
-export default function FormDeleteAlert({form}: {form: FormListRead}) {
+interface FormDeleteAlertProps {
+  form: FormListRead;
+}
+
+export default function FormDeleteAlert({
+  form,
+}: FormDeleteAlertProps) {
   const deleteForm = useDeleteForm()
 
   const handleDelete = () => {
