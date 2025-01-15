@@ -41,6 +41,8 @@ async def update_question(
     instance = question_service(session).retrieve(question_id, current_user)
 
     response = question_service(session).update(
-        pk=instance.question_id, data=question_data, current_user=current_user
+        pk=instance.form_question_id,
+        data=question_data,
+        current_user=current_user,
     )
     return response

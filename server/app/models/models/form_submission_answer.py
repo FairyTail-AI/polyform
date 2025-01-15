@@ -7,11 +7,16 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import FormResponse, Option, Question, QuestionType
+    from app.models import (
+        FormSubmission,
+        PublicFormQuestion,
+        PublicFormQuestionOption,
+        QuestionType,
+    )
 
 
-class Answer(Base):
-    __tablename__ = "answer"
+class FormSubmissionAnswer(Base):
+    __tablename__ = "form_submission_answer"
 
     """
     Stores form answers with support for different question types:
@@ -19,7 +24,7 @@ class Answer(Base):
     - Select/Multi-select: always returns list of options
     """
 
-    answer_id: Mapped[UUID] = mapped_column(
+    form_submission_answer_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
 
@@ -30,38 +35,39 @@ class Answer(Base):
     )
 
     # Relationships
-    response_id: Mapped[UUID] = mapped_column(
+    form_submission_id: Mapped[UUID] = mapped_column(
         ForeignKey(
-            "form_response.form_response_id",
+            "form_submission.form_submission_id",
             ondelete="CASCADE",
-            name="fk_answer_response_id",
+            name="fk_answer_form_submission_id",
         ),
         comment="Reference to the form response this answer belongs to",
     )
+    form_submission: Mapped["FormSubmission"] = relationship(
+        "FormSubmission", back_populates="answers"
+    )
+
     question_id: Mapped[UUID] = mapped_column(
         ForeignKey(
-            "question.question_id",
+            "public_form_question.public_form_question_id",
             ondelete="CASCADE",
-            name="fk_answer_question_id",
+            name="fk_answer_public_question_id",
         ),
         comment="Reference to the question being answered",
     )
+    question: Mapped["PublicFormQuestion"] = relationship(
+        "PublicFormQuestion", back_populates="answers"
+    )
 
-    response: Mapped["FormResponse"] = relationship(
-        "FormResponse", back_populates="answers"
-    )
-    question: Mapped["Question"] = relationship(
-        "Question", back_populates="answers"
-    )
-    selected_options: Mapped[List["Option"]] = relationship(
-        "Option",
-        secondary="answer_option",  # Add this line
+    selected_options: Mapped[List["PublicFormQuestionOption"]] = relationship(
+        "PublicFormQuestionOption",
+        secondary="answer_option",
         back_populates="answers",
         uselist=True,
     )
 
     @property
-    def value(self) -> Union[str, bool, List["Option"]]:
+    def value(self) -> Union[str, bool, List["PublicFormQuestionOption"]]:
         """
         Get the answer value based on question type.
 

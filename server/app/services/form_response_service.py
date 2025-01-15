@@ -11,11 +11,11 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, FormValidationError
 from app.models import (
-    Answer,
     Form,
-    FormResponse,
-    Option,
-    Question,
+    FormQuestion,
+    FormQuestionOption,
+    FormSubmission,
+    FormSubmissionAnswer,
     QuestionType,
     User,
 )
@@ -31,11 +31,11 @@ class ResponseFilter:
     pass
 
 
-class FormResponseService:
+class FormSubmissionService:
     def __init__(self, session: Session) -> None:
         from app.services import FormService, QuestionService
 
-        self.model = FormResponse
+        self.model = FormSubmission
         self.session = session
         self.form_service = FormService(session)
         self.question_service = QuestionService(session)
@@ -56,9 +56,11 @@ class FormResponseService:
             select(self.model)
             .options(
                 joinedload(self.model.answers).joinedload(
-                    Answer.selected_options
+                    FormSubmissionAnswer.selected_options
                 ),
-                joinedload(self.model.answers).joinedload(Answer.question),
+                joinedload(self.model.answers).joinedload(
+                    FormSubmissionAnswer.question
+                ),
             )
             .filter(self.model.form_id == form.form_id)
         )
@@ -71,7 +73,7 @@ class FormResponseService:
 
     def create_response(
         self, slug: str, answers: Dict[str, Any]
-    ) -> FormResponse:
+    ) -> FormSubmission:
         """
         Create a form response
 
@@ -86,7 +88,7 @@ class FormResponseService:
         form = self.form_service.public_retrieve_by_slug(slug)
 
         # Create form response
-        form_response = FormResponse(form_id=form.form_id)
+        form_response = FormSubmission(form_id=form.form_id)
         self.session.add(form_response)
         self.session.flush()  # To get form_response_id
 
@@ -103,7 +105,10 @@ class FormResponseService:
         return form_response
 
     def _process_answers(
-        self, form_response: FormResponse, form: Form, answers: Dict[str, Any]
+        self,
+        form_response: FormSubmission,
+        form: Form,
+        answers: Dict[str, Any],
     ):
         """
         Process and validate answers for a form response
@@ -115,7 +120,7 @@ class FormResponseService:
         """
         # Validate answers against form questions
         for question in form.questions:
-            question_id = str(question.question_id)
+            question_id = str(question.form_question_id)
 
             # Check if answer exists for the question
             if question_id not in answers:
@@ -128,9 +133,9 @@ class FormResponseService:
             answer_value = answers[question_id]
 
             # Create answer
-            answer = Answer(
+            answer = FormSubmissionAnswer(
                 response_id=form_response.form_response_id,
-                question_id=question.question_id,
+                question_id=question.form_question_id,
             )
             self.session.add(answer)
 
@@ -145,7 +150,10 @@ class FormResponseService:
                 self._process_select_answer(answer, question, answer_value)
 
     def _process_select_answer(
-        self, answer: Answer, question: Question, answer_value: Any
+        self,
+        answer: FormSubmissionAnswer,
+        question: FormQuestion,
+        answer_value: Any,
     ):
         """
         Process SELECT and MULTI_SELECT type answers
@@ -162,10 +170,12 @@ class FormResponseService:
 
         # Validate selected options
         options = (
-            self.session.query(Option)
+            self.session.query(FormQuestionOption)
             .filter(
-                Option.option_id.in_(selected_values),
-                Option.question_id == question.question_id,
+                FormQuestionOption.form_question_option_id.in_(
+                    selected_values
+                ),
+                FormQuestionOption.question_id == question.form_question_id,
             )
             .all()
         )
@@ -178,7 +188,7 @@ class FormResponseService:
 
     def get_response_by_id(
         self, response_id: UUID4, current_user: Any
-    ) -> FormResponse:
+    ) -> FormSubmission:
         """
         Retrieve a form response by its ID
 
@@ -190,8 +200,8 @@ class FormResponseService:
             FormResponse instance
         """
         response = (
-            self.session.query(FormResponse)
-            .filter(FormResponse.form_response_id == response_id)
+            self.session.query(FormSubmission)
+            .filter(FormSubmission.form_submission_id == response_id)
             .first()
         )
 

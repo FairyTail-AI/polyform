@@ -20,12 +20,12 @@ from app.schemas import (
     FormUpdate,
 )
 from app.schemas.question_schemas import FormQuestionCreate, QuestionRead
-from app.services import FormResponseService, FormService
+from app.services import FormService, FormSubmissionService
 from database import get_session
 
 form_router = APIRouter()
 form_service = FormService
-form_response_service = FormResponseService
+form_response_service = FormSubmissionService
 
 
 @form_router.get(

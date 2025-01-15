@@ -7,13 +7,13 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import Answer, Question
+    from app.models import FormSubmissionAnswer, PublicFormQuestion
 
 
-class Option(Base):
-    __tablename__ = "option"
+class PublicFormQuestionOption(Base):
+    __tablename__ = "public_form_question_option"
 
-    option_id: Mapped[UUID] = mapped_column(
+    public_form_question_option_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
 
@@ -31,22 +31,18 @@ class Option(Base):
     # Relationships
     question_id: Mapped[UUID] = mapped_column(
         ForeignKey(
-            "question.question_id",
+            "public_form_question.public_form_question_id",
             ondelete="CASCADE",
-            name="fk_option_question_id",
+            name="fk__public_form_question_option__public_form_question_id",
         )
     )
-    question: Mapped["Question"] = relationship(
-        "Question", back_populates="options"
-    )
-    answers: Mapped[List["Answer"]] = relationship(
-        "Answer",
-        secondary="answer_option",  # Add this line
-        back_populates="selected_options",  # Change this from "selected_option" to "selected_options"
-        uselist=True,
+    question: Mapped["PublicFormQuestion"] = relationship(
+        "PublicFormQuestion", back_populates="options"
     )
 
-    @property
-    def selection_count(self) -> int:
-        """Get the number of times this option was selected."""
-        return len(self.answers)
+    answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
+        "FormSubmissionAnswer",
+        secondary="answer_option",
+        back_populates="selected_options",
+        uselist=True,
+    )

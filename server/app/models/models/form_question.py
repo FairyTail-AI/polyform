@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import Answer, Form, Option
+    from app.models import Form, FormQuestionOption
 
 
 class QuestionType(enum.Enum):
@@ -25,10 +25,10 @@ class QuestionType(enum.Enum):
     # LONG_TEXT = "long_text"
 
 
-class Question(Base):
-    __tablename__ = "question"
+class FormQuestion(Base):
+    __tablename__ = "form_question"
 
-    question_id: Mapped[UUID] = mapped_column(
+    form_question_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
 
@@ -58,15 +58,13 @@ class Question(Base):
         )
     )
     form: Mapped["Form"] = relationship("Form", back_populates="questions")
-    answers: Mapped[List["Answer"]] = relationship(
-        "Answer", back_populates="question"
-    )
+
     # Available only for SELECT and MULTI_SELECT question types
-    options: Mapped[List["Option"]] = relationship(
-        "Option",
+    options: Mapped[List["FormQuestionOption"]] = relationship(
+        "FormQuestionOption",
         back_populates="question",
         cascade="all, delete-orphan",
-        order_by="Option.order",  # Options will be ordered by their order field
+        order_by="FormQuestionOption.order",  # Options will be ordered by their order field
         uselist=True,
     )
 

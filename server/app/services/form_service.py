@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, Option, Question, User
+from app.models import Form, FormQuestion, FormQuestionOption, User
 from app.schemas import (
     FormCreate,
     FormFilter,
@@ -171,7 +171,7 @@ class FormService:
 
     def list_questions_by_pk(
         self, pk: UUID4, current_user: User
-    ) -> List[Type[Question]]:
+    ) -> List[Type[FormQuestion]]:
         instance = self.retrieve(pk, current_user)
 
         questions = self.question_service(self.session).list_by_form_id(
@@ -182,7 +182,7 @@ class FormService:
 
     def create_question_by_pk(
         self, pk: UUID4, question_data: FormQuestionCreate, current_user: User
-    ) -> Question:
+    ) -> FormQuestion:
         instance = self.__get_or_throw_404(pk)
 
         question = self.question_service(self.session).create_by_form_id(
@@ -236,7 +236,7 @@ class FormService:
 
         # Copy all questions
         for question in draft_form.questions:
-            new_question = Question(
+            new_question = FormQuestion(
                 **question.model_dump(exclude={"question_id", "form_id"}),
                 form_id=published_form.form_id,
             )
@@ -244,7 +244,7 @@ class FormService:
             # Copy options if they exist
             if question.options:
                 for option in question.options:
-                    new_option = Option(
+                    new_option = FormQuestionOption(
                         **option.model_dump(
                             exclude={"option_id", "question_id"}
                         )
@@ -261,7 +261,7 @@ class FormService:
     def list_questions_by_slug(
         self,
         slug: str,
-    ) -> List[Type[Question]]:
+    ) -> List[Type[FormQuestion]]:
         instance = self.public_retrieve_by_slug(slug)
 
         questions = self.question_service(self.session).list_by_form_id(

@@ -4,7 +4,7 @@ from typing import List, Optional
 from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import UUID4, BaseModel
 
-from app.models import FormResponse
+from app.models import FormSubmission
 
 from .answer_schemas import AnswerRead
 
@@ -15,7 +15,7 @@ class FormResponseFilter(Filter):
     order_by: List[str] = ["created_at"]  # Default ordering by creation date
 
     class Constants(Filter.Constants):
-        model = FormResponse
+        model = FormSubmission
         search_model_fields = []  # No text search fields needed for responses
         ordering_field_name = "order_by"
 

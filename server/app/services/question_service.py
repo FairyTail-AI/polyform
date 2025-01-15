@@ -4,13 +4,13 @@ from pydantic import UUID4
 from sqlalchemy.orm import Session
 
 from app.exceptions import QuestionNotFoundException
-from app.models import Form, Option, Question, User
+from app.models import Form, FormQuestion, FormQuestionOption, User
 from app.schemas import FormQuestionCreate, QuestionUpdate
 
 
 class QuestionService:
     def __init__(self, session: Session) -> None:
-        self.model = Question
+        self.model = FormQuestion
         self.session = session
 
     def _reorder_questions(
@@ -41,12 +41,12 @@ class QuestionService:
             for idx, question in enumerate(questions, start=1):
                 question.order = idx
 
-    def retrieve(self, pk: UUID4, current_user: User) -> Type[Question]:
+    def retrieve(self, pk: UUID4, current_user: User) -> Type[FormQuestion]:
         """Get question by ID with form relationship loaded"""
 
         instance = (
             self.session.query(self.model)
-            .filter(self.model.question_id == pk)
+            .filter(self.model.form_question_id == pk)
             .first()
         )
 
@@ -55,7 +55,7 @@ class QuestionService:
 
         return instance
 
-    def get_latest_by_order(self, form_id: UUID4) -> Optional[Question]:
+    def get_latest_by_order(self, form_id: UUID4) -> Optional[FormQuestion]:
         """
         Get the latest question for a form based on order number
 
@@ -74,7 +74,7 @@ class QuestionService:
 
     def create_by_form_id(
         self, form_id: UUID4, question_data: FormQuestionCreate
-    ) -> Question:
+    ) -> FormQuestion:
         """Create a new question for form"""
 
         # Get existing questions to determine the next order number
@@ -89,7 +89,7 @@ class QuestionService:
         self.session.refresh(instance)
         return instance
 
-    def list_by_form_id(self, form_id: UUID4) -> List[Type[Question]]:
+    def list_by_form_id(self, form_id: UUID4) -> List[Type[FormQuestion]]:
         """
         Get all questions for a specific form
 
@@ -111,7 +111,7 @@ class QuestionService:
 
         # Populate next_question_id
         for i in range(len(questions) - 1):
-            questions[i].next_question_id = questions[i + 1].question_id
+            questions[i].next_question_id = questions[i + 1].form_question_id
 
         return questions
 
@@ -133,7 +133,7 @@ class QuestionService:
 
     def update(
         self, pk: UUID4, data: QuestionUpdate, current_user: User
-    ) -> Question:
+    ) -> FormQuestion:
         """
         Update a question and its associated options
 
@@ -175,10 +175,10 @@ class QuestionService:
                     option_data_dict = {
                         "label": option_data.get("label"),
                         "image_url": option_data.get("image_url"),
-                        "question_id": instance.question_id,
+                        "question_id": instance.form_question_id,
                         "order": max_order,
                     }
-                    new_option = Option(**option_data_dict)
+                    new_option = FormQuestionOption(**option_data_dict)
                     self.session.add(new_option)
                     instance.options.append(new_option)
 
