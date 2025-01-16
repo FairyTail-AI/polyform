@@ -7,7 +7,6 @@
  */
 export type FormUpdate = {
   title?: (string | null);
-  description?: (string | null);
   slug?: (string | null);
 };
 

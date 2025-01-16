@@ -2,19 +2,19 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { OptionUpdate } from './OptionUpdate';
+import type { FormOptionUpdate } from './FormOptionUpdate';
 import type { QuestionType } from './QuestionType';
 /**
- * Schema for updating an existing form
+ * Schema for updating an existing question
  */
-export type QuestionUpdate = {
+export type FormQuestionUpdate = {
   type: QuestionType;
-  title: string;
+  title?: (string | null);
   placeholder?: (string | null);
   help_text?: (string | null);
-  order: number;
   is_required?: (boolean | null);
   settings?: Record<string, string>;
-  options?: (Array<OptionUpdate> | null);
+  order: number;
+  options?: (Array<FormOptionUpdate> | null);
 };
 

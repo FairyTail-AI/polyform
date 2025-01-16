@@ -2,22 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { OptionRead } from './OptionRead';
+import type { FormQuestionOptionRead } from './FormQuestionOptionRead';
 import type { QuestionType } from './QuestionType';
 /**
- * Schema for reading Question data
+ * Schema for reading draft question data
  */
-export type QuestionRead = {
+export type FormQuestionRead = {
   type: QuestionType;
   title: string;
   placeholder?: (string | null);
   help_text?: (string | null);
-  question_id: string;
-  is_required: boolean;
+  is_required?: boolean;
   settings?: Record<string, string>;
-  options?: (Array<OptionRead> | null);
   order: number;
-  next_question_id?: (string | null);
+  form_question_id: string;
   form_id: string;
+  options?: (Array<FormQuestionOptionRead> | null);
+  next_question_id?: (string | null);
 };
 

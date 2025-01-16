@@ -3,10 +3,10 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Schema for daily submission counts
+ * Schema for updating option data
  */
-export type DailySubmissionCount = {
-  date: string;
-  count: number;
+export type FormOptionUpdate = {
+  label: string;
+  image_url?: (string | null);
 };
 
