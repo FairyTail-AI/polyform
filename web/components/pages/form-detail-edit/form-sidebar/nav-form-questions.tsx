@@ -25,7 +25,7 @@ import {
 import {DotsHorizontalIcon} from "@radix-ui/react-icons"
 import {useFormQuestions} from "@/hooks/form/use-form-questions";
 import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
-import {QuestionRead} from "@/types/generated";
+import {FormQuestionRead} from "@/types/generated";
 import {toast} from "sonner";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import {useLayoutEffect} from "react";
@@ -38,15 +38,15 @@ export function NavFormQuestions() {
   const {data, isLoading, isSuccess} = useFormQuestions(formData.form_id)
   const deleteFormQuestionMutation = useDeleteFormQuestion(formData.form_id)
 
-  const handleDeleteFormQuestion = (formQuestion: QuestionRead) => {
-    deleteFormQuestionMutation.mutate(formQuestion.question_id, {
+  const handleDeleteFormQuestion = (formQuestion: FormQuestionRead) => {
+    deleteFormQuestionMutation.mutate(formQuestion.form_question_id, {
       onError: () => {
         toast.error("Form question delete Error", {
           description: `${formQuestion.title}' Delete Error.`
         })
       },
       onSuccess: () => {
-        if (focusedQuestion?.question_id === formQuestion.question_id) {
+        if (focusedQuestion?.question_id === formQuestion.form_question_id) {
           setFocusedQuestion(null)
         }
       }
@@ -79,13 +79,13 @@ export function NavFormQuestions() {
 
         {isSuccess && data?.map((formQuestion) => (
           <SidebarMenuItem
-            key={formQuestion.question_id}
+            key={formQuestion.form_question_id}
           >
             <SidebarMenuButton
               asChild
               onClick={() => setFocusedQuestion(formQuestion)}
               className="cursor-pointer"
-              isActive={formQuestion.question_id === focusedQuestion?.question_id}
+              isActive={formQuestion.form_question_id === focusedQuestion?.form_question_id}
             >
               <div title={formQuestion.title}>
                 <span>{`${formQuestion.order}.`}</span>

@@ -1,18 +1,18 @@
 import {createContext, Dispatch, SetStateAction, useContext, useRef, useState} from "react";
-import {FormDetailRead, type OptionUpdate, QuestionRead, type QuestionType, QuestionUpdate} from "@/types/generated";
+import {FormDetailRead, FormQuestionRead} from "@/types/generated";
 import {ImperativePanelHandle} from "react-resizable-panels";
 import {useFormQuestions} from "@/hooks/form/use-form-questions";
 
 export type FormDetailPageContextValue = {
   formData: FormDetailRead;
 
-  formQuestionsData: QuestionRead[] | undefined;
+  formQuestionsData: FormQuestionRead[] | undefined;
   isFormQuestionsDataLoading: boolean;
   isFormQuestionsDataSuccess: boolean;
   isFormQuestionsDataError: boolean;
 
-  focusedQuestion: QuestionRead | null;
-  setFocusedQuestion: Dispatch<SetStateAction<QuestionRead | null>>;
+  focusedQuestion: FormQuestionRead | null;
+  setFocusedQuestion: Dispatch<SetStateAction<FormQuestionRead | null>>;
 
   resizablePanelRef: React.RefObject<ImperativePanelHandle> | null;
 }
@@ -33,7 +33,7 @@ export function FormDetailPageProvider({
 }: Pick<FormDetailPageContextValue, 'formData'> & {
   children: React.ReactNode
 }) {
-  const [focusedQuestion, setFocusedQuestion] = useState<QuestionRead | null>(null)
+  const [focusedQuestion, setFocusedQuestion] = useState<FormQuestionRead | null>(null)
   const resizablePanelRef = useRef<ImperativePanelHandle>(null)
 
   const {

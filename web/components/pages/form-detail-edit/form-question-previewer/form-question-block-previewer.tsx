@@ -34,10 +34,10 @@ export default function FormQuestionBlockPreviewerView() {
             {/*  height={900}*/}
             {/*  className="hidden object-cover dark:block md:hidden md:dark:hidden"*/}
             {/*/>*/}
-            {focusedQuestion?.question_id && (
+            {focusedQuestion?.form_question_id && (
               <iframe
                 // key={`question-${focusedQuestion.question_id}-${Date.now()}`}
-                src={`/forms/${formId}/questions/${focusedQuestion.question_id}`}
+                src={`/forms/${formId}/questions/${focusedQuestion.form_question_id}`}
                 // height={item.meta?.iframeHeight ?? 930}
                 height={730}
                 className={cn(
@@ -47,7 +47,7 @@ export default function FormQuestionBlockPreviewerView() {
                 )}
               />
             )}
-            {!focusedQuestion?.question_id && (
+            {!focusedQuestion?.form_question_id && (
               <div className="w-full flex justify-center items-center py-20">
                 <Label>
                   Click on question to preview it here
