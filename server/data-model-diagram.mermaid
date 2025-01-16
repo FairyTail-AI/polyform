@@ -1,0 +1,104 @@
+erDiagram
+    User ||--o{ Form : creates
+    User ||--o{ OAuthAccount : has
+    
+    Form ||--o{ FormQuestion : "has draft questions"
+    Form ||--o| PublicForm : "published as"
+    FormQuestion ||--o{ FormQuestionOption : "has draft options"
+
+    PublicForm ||--o{ PublicFormQuestion : "has public questions"
+    PublicFormQuestion ||--o{ PublicFormQuestionOption : "has public options"
+    
+    PublicForm ||--o{ FormSubmission : "receives submissions"
+    FormSubmission ||--o{ FormSubmissionAnswer : contains
+    
+    FormSubmissionAnswer ||--o| PublicFormQuestion : "answers"
+    FormSubmissionAnswer }|--|{ PublicFormQuestionOption : "selects" 
+
+    Form {
+        UUID form_id PK
+        string title
+        string slug UK
+        UUID public_form_id FK
+        UUID created_by_id FK
+    }
+
+    FormQuestion {
+        UUID form_question_id PK
+        QuestionType type
+        string title
+        string placeholder
+        string help_text
+        integer order
+        boolean is_required
+        json settings
+        UUID form_id FK
+    }
+
+    FormQuestionOption {
+        UUID form_question_option_id PK
+        string label
+        string image_url
+        integer order
+        UUID question_id FK
+    }
+
+    PublicForm {
+        UUID public_form_id PK
+        string title
+        string slug UK
+    }
+
+    PublicFormQuestion {
+        UUID public_form_question_id PK
+        QuestionType type
+        string title
+        string placeholder
+        string help_text
+        integer order
+        boolean is_required
+        json settings
+        UUID form_id FK
+    }
+
+    PublicFormQuestionOption {
+        UUID public_form_question_option_id PK
+        string label
+        string image_url
+        integer order
+        UUID question_id FK
+    }
+
+    FormSubmission {
+        UUID form_submission_id PK
+        datetime started_at
+        datetime created_at
+        UUID public_form_id FK
+    }
+
+    FormSubmissionAnswer {
+        UUID form_submission_answer_id PK
+        string text_value
+        UUID form_submission_id FK
+        UUID question_id FK
+    }
+
+    User {
+        UUID id PK
+        string email
+        string hashed_password
+        boolean is_active
+        boolean is_superuser
+        boolean is_verified
+    }
+
+    OAuthAccount {
+        UUID id PK
+        UUID user_id FK
+        string oauth_name
+        string access_token
+        string refresh_token
+        datetime expires_at
+        string account_id
+        string account_email
+    }
