@@ -21,17 +21,6 @@ class Form(Base):
     slug: Mapped[str] = mapped_column(String(100), unique=True)
 
     # Relationships
-    public_form_id: Mapped[Optional[UUID]] = mapped_column(
-        UUID,
-        ForeignKey(
-            "public_form.public_form_id", name="fk_form_public_form_id"
-        ),
-        nullable=True,
-    )
-    public_form: Mapped[Optional["PublicForm"]] = relationship(
-        "PublicForm", back_populates="draft_form"
-    )
-
     created_by_id: Mapped[UUID] = mapped_column(
         UUID, ForeignKey("user.id", name="fk_form_user_id")
     )
@@ -44,16 +33,27 @@ class Form(Base):
         passive_deletes=True,  # This tells SQLAlchemy to handle the deletion in the database
     )
 
-    @property
-    def published_slug(self) -> Optional[str]:
-        if self.public_form:
-            return self.public_form.slug
+    # public_form_id: Mapped[Optional[UUID]] = mapped_column(
+    #     UUID,
+    #     ForeignKey(
+    #         "public_form.public_form_id", name="fk_form_public_form_id"
+    #     ),
+    #     nullable=True,
+    # )
+    # public_form: Mapped[Optional["PublicForm"]] = relationship(
+    #     "PublicForm", back_populates="draft_form"
+    # )
 
-        return None
-
-    @property
-    def is_published_sharable(self) -> bool:
-        if self.public_form:
-            return True
-
-        return False
+    # @property
+    # def published_slug(self) -> Optional[str]:
+    #     if self.public_form:
+    #         return self.public_form.slug
+    #
+    #     return None
+    #
+    # @property
+    # def is_published_sharable(self) -> bool:
+    #     if self.public_form:
+    #         return True
+    #
+    #     return False

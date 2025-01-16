@@ -59,17 +59,11 @@ class FormQuestion(Base):
     )
     form: Mapped["Form"] = relationship("Form", back_populates="questions")
 
-    # Available only for SELECT and MULTI_SELECT question types
     options: Mapped[List["FormQuestionOption"]] = relationship(
+        # Available only for SELECT and MULTI_SELECT question types
         "FormQuestionOption",
         back_populates="question",
         cascade="all, delete-orphan",
         order_by="FormQuestionOption.order",  # Options will be ordered by their order field
         uselist=True,
     )
-
-    # Future features
-    # TODO add once the clients need a custom validation
-    # validation: Mapped[dict] = mapped_column(JSON, default={})
-    # Logic jumps (branching logic)
-    # logic_jumps: Mapped[List["LogicJump"]] = relationship("LogicJump", back_populates="question")
