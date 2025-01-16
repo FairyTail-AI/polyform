@@ -58,7 +58,7 @@ class FormService:
                 joinedload(self.model.questions).joinedload(
                     FormQuestion.options
                 ),
-                # joinedload(self.model.public_form),
+                joinedload(self.model.public_form),
             )
             .filter(self.model.form_id == pk)
             .first()

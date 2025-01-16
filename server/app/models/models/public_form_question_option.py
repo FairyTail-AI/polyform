@@ -40,9 +40,8 @@ class PublicFormQuestionOption(Base):
         "PublicFormQuestion", back_populates="options"
     )
 
-    answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
-        "FormSubmissionAnswer",
-        secondary="answer_option",
-        back_populates="selected_options",
-        uselist=True,
-    )
+    # answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
+    #     "FormSubmissionAnswer",
+    #     secondary="form_submission_answer_option",
+    #     back_populates="selected_options",
+    # )

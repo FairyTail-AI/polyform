@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 if TYPE_CHECKING:
-    from app.models import Form, FormSubmission, PublicFormQuestion
+    from app.models import Form, PublicFormQuestion
 
 
 class PublicForm(Base):
@@ -24,7 +24,9 @@ class PublicForm(Base):
 
     # Back reference to Form
     draft_form: Mapped["Form"] = relationship(
-        "Form", back_populates="public_form", uselist=False
+        "Form",
+        back_populates="public_form",
+        uselist=False,
     )
 
     questions: Mapped[List["PublicFormQuestion"]] = relationship(
@@ -33,9 +35,9 @@ class PublicForm(Base):
         cascade="all, delete-orphan",  # This ensures questions are deleted when form is deleted
         passive_deletes=True,  # This tells SQLAlchemy to handle the deletion in the database
     )
-    submissions: Mapped[List["FormSubmission"]] = relationship(
-        "FormSubmission",
-        back_populates="form",
-        cascade="all, delete-orphan",  # Optional: also delete responses
-        passive_deletes=True,
-    )
+    # submissions: Mapped[List["FormSubmission"]] = relationship(
+    #     "FormSubmission",
+    #     back_populates="form",
+    #     cascade="all, delete-orphan",  # Optional: also delete responses
+    #     passive_deletes=True,
+    # )

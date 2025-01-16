@@ -43,28 +43,27 @@ class PublicFormQuestion(Base):
     is_required: Mapped[bool] = mapped_column(Boolean, default=False)
     settings: Mapped[dict] = mapped_column(JSON, default={})
 
-    # Relationship to PublicForm
+    # Relationships
     form_id: Mapped[UUID] = mapped_column(
         ForeignKey(
             "public_form.public_form_id",
-            name="fk_question_public_form_id",
+            name="fk_public_form_question__public_form_id",
             ondelete="CASCADE",
         )
     )
     form: Mapped["PublicForm"] = relationship(
-        "Form", back_populates="questions"
+        "PublicForm", back_populates="questions"
     )
 
-    # Relationships
     options: Mapped[List["PublicFormQuestionOption"]] = relationship(
+        # Available only for SELECT and MULTI_SELECT question types
         "PublicFormQuestionOption",
         back_populates="question",
         cascade="all, delete-orphan",
         order_by="PublicFormQuestionOption.order",  # Options will be ordered by their order field
         uselist=True,
-        # Available only for SELECT and MULTI_SELECT question types
     )
 
-    answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
-        "Answer", back_populates="question"
-    )
+    # answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
+    #     "FormSubmissionAnswer", back_populates="question"
+    # )
