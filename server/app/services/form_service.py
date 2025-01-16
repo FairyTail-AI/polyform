@@ -1,4 +1,4 @@
-from typing import List, Type
+from typing import List, Optional, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -7,7 +7,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import Form, FormQuestion, FormQuestionOption, User
+from app.models import (  # PublicForm,; PublicFormQuestion,; PublicFormQuestionOption,
+    Form,
+    FormQuestion,
+    User,
+)
 from app.schemas import (
     FormCreate,
     FormFilter,
@@ -23,17 +27,18 @@ class FormService:
         from app.services import QuestionService
 
         self.model = Form
+        # self.public_model = PublicForm
         self.session = session
         self.question_service = QuestionService
 
-    def create(self, form_data: FormCreate, current_user: User):
+    def create(self, form_data: FormCreate, current_user: User) -> Form:
+        """Create a new draft form"""
         form_dict = form_data.model_dump()
 
         # Generate slug if not provided
         if form_dict.get("slug") is None:
             form_dict["slug"] = generate_short_slug(self.session)
 
-        # Create instance with generated or provided slug
         instance = self.model(
             **form_dict,
             created_by_id=current_user.id,
@@ -44,27 +49,16 @@ class FormService:
         self.session.refresh(instance)
         return instance
 
-    def __get_or_throw_404(self, pk: UUID4) -> Type[Form]:
-        instance = (
-            self.session.query(self.model)
-            .filter(self.model.form_id == pk)
-            .first()
-        )
-
-        if not instance:
-            raise FormNotFoundException()
-
-        return instance
-
-    def retrieve(self, pk: UUID4, current_user: User):
+    def retrieve(self, pk: UUID4, current_user: User) -> Form:
         """Get form by ID with all relationships loaded"""
-        # Check if user has access to the form
-
         instance = (
             self.session.query(self.model)
             .options(
                 joinedload(self.model.created_by),
-                joinedload(self.model.questions),
+                joinedload(self.model.questions).joinedload(
+                    FormQuestion.options
+                ),
+                # joinedload(self.model.public_form),
             )
             .filter(self.model.form_id == pk)
             .first()
@@ -78,27 +72,26 @@ class FormService:
 
         return instance
 
-    def public_retrieve_by_slug(self, slug: str):
-        """Get form by ID with all relationships loaded"""
-        # Check if user has access to the form
+    # def public_retrieve_by_slug(self, slug: str) -> PublicForm:
+    #     """Get public form by slug with all relationships loaded"""
+    #     instance = (
+    #         self.session.query(self.public_model)
+    #         .options(
+    #             joinedload(self.public_model.questions).joinedload(
+    #                 PublicFormQuestion.options
+    #             )
+    #         )
+    #         .filter(self.public_model.slug == slug)
+    #         .first()
+    #     )
+    #
+    #     if instance is None:
+    #         raise FormNotFoundException()
+    #
+    #     return instance
 
-        instance = (
-            self.session.query(self.model)
-            .options(
-                joinedload(self.model.created_by),
-                joinedload(self.model.questions),
-            )
-            .filter(self.model.slug == slug)
-            .first()
-        )
-
-        if instance is None:
-            raise FormNotFoundException()
-
-        return instance
-
-    def update(self, pk: UUID4, data: FormUpdate, current_user: User):
-        """Update a form"""
+    def update(self, pk: UUID4, data: FormUpdate, current_user: User) -> Form:
+        """Update a draft form"""
         instance = self.retrieve(pk, current_user)
 
         # Update fields
@@ -110,21 +103,78 @@ class FormService:
         return instance
 
     def delete(self, pk: UUID4, current_user: User) -> None:
-        """Delete a form"""
+        """Delete a form and its public version if exists"""
         instance = self.retrieve(pk, current_user)
+
+        # Delete associated public form if exists
+        if instance.public_form:
+            self.session.delete(instance.public_form)
+
         self.session.delete(instance)
+        self.session.commit()
+
+    # def publish(self, pk: UUID4, current_user: User) -> PublicForm:
+    #     """Publish a form by creating/updating its public version"""
+    #     # Retrieve the draft form
+    #     draft_form = self.retrieve(pk, current_user)
+    #
+    #     # Create or update public form
+    #     if draft_form.public_form:
+    #         public_form = draft_form.public_form
+    #         public_form.title = draft_form.title
+    #         public_form.slug = draft_form.slug
+    #
+    #         # Clear existing questions to rebuild them
+    #         self.session.query(PublicFormQuestion).filter(
+    #             PublicFormQuestion.form_id == public_form.public_form_id
+    #         ).delete()
+    #     else:
+    #         public_form = PublicForm(
+    #             title=draft_form.title, slug=draft_form.slug
+    #         )
+    #         self.session.add(public_form)
+    #         self.session.flush()
+    #
+    #         # Link draft to public form
+    #         draft_form.public_form = public_form
+    #
+    #     # Copy questions and options
+    #     for question in draft_form.questions:
+    #         public_question = PublicFormQuestion(
+    #             type=question.type,
+    #             title=question.title,
+    #             placeholder=question.placeholder,
+    #             help_text=question.help_text,
+    #             order=question.order,
+    #             is_required=question.is_required,
+    #             settings=question.settings,
+    #             form_id=public_form.public_form_id,
+    #         )
+    #
+    #         # Copy options if they exist
+    #         if question.options:
+    #             for option in question.options:
+    #                 public_option = PublicFormQuestionOption(
+    #                     label=option.label,
+    #                     image_url=option.image_url,
+    #                     order=option.order,
+    #                 )
+    #                 public_question.options.append(public_option)
+    #
+    #         self.session.add(public_question)
+    #
+    #     self.session.commit()
+    #     self.session.refresh(public_form)
+    #     return public_form
 
     def paginated_list(
         self,
         form_filter: FormFilter,
         current_user: User,
     ) -> Page[FormListRead]:
-        """Get paginated list of forms"""
-        query = (
-            select(self.model)
-            .options(joinedload(self.model.questions))
-            .filter(self.model.created_by_id == current_user.id)
-            .filter(self.model.is_published == False)
+        """Get paginated list of draft forms"""
+        query = select(self.model).filter(
+            self.model.created_by_id == current_user.id
         )
 
         # Apply filters and sorting
@@ -133,45 +183,10 @@ class FormService:
 
         return paginate(self.session, query)
 
-    def get_by_slug(
-        self,
-        slug: str,
-        current_user: User,
-    ) -> Type[Form]:
-        """Get form by slug"""
-        instance = (
-            self.session.query(self.model)
-            .options(
-                joinedload(self.model.created_by),
-                joinedload(self.model.questions),
-            )
-            .filter(self.model.slug == slug)
-            .first()
-        )
-
-        if instance is None:
-            raise FormNotFoundException()
-
-        # Check if user has access to the form
-        if instance.created_by_id != current_user.id:
-            raise PermissionDeniedException()
-
-        return instance
-
-    # def retrieve_question_by_pk(
-    #     self, pk: UUID4, question_id: UUID4, current_user: User
-    # ) -> Type[Question]:
-    #     self.retrieve(pk, current_user)
-    #
-    #     question = self.question_service(self.session).retrieve(
-    #         question_id, current_user
-    #     )
-    #
-    #     return question
-
     def list_questions_by_pk(
         self, pk: UUID4, current_user: User
     ) -> List[Type[FormQuestion]]:
+        """Get list of questions for a draft form"""
         instance = self.retrieve(pk, current_user)
 
         questions = self.question_service(self.session).list_by_form_id(
@@ -180,10 +195,26 @@ class FormService:
 
         return questions
 
+    # def list_questions_by_slug(
+    #     self, slug: str
+    # ) -> List[Type[PublicFormQuestion]]:
+    #     """Get list of questions for a public form by slug"""
+    #     instance = self.public_retrieve_by_slug(slug)
+    #
+    #     questions = (
+    #         self.session.query(PublicFormQuestion)
+    #         .filter(PublicFormQuestion.form_id == instance.public_form_id)
+    #         .order_by(PublicFormQuestion.order)
+    #         .all()
+    #     )
+    #
+    #     return questions
+
     def create_question_by_pk(
         self, pk: UUID4, question_data: FormQuestionCreate, current_user: User
     ) -> FormQuestion:
-        instance = self.__get_or_throw_404(pk)
+        """Create a new question for a draft form"""
+        instance = self.retrieve(pk, current_user)
 
         question = self.question_service(self.session).create_by_form_id(
             form_id=instance.form_id, question_data=question_data
@@ -194,78 +225,10 @@ class FormService:
     def delete_question_by_pk(
         self, pk: UUID4, question_id: UUID4, current_user: User
     ) -> None:
-        instance = self.__get_or_throw_404(pk)
-
-        if instance.created_by_id != current_user.id:
-            raise PermissionDeniedException()
+        """Delete a question from a draft form"""
+        instance = self.retrieve(pk, current_user)
 
         self.question_service(self.session).delete(
             pk=question_id,
             current_user=current_user,
         )
-
-        return None
-
-    def publish(self, pk: UUID4, current_user: User) -> Type[Form]:
-        """Publish a form by creating a published version"""
-        # Retrieve the draft form
-        draft_form = self.retrieve(pk, current_user)
-
-        # Create published form
-        published_form = self.model(
-            **draft_form.model_dump(
-                exclude={
-                    "form_id",
-                    "published_form_id",
-                    "is_published",
-                }
-            ),
-            is_published=True,
-            published_form_id=None,
-        )
-
-        # Update draft form
-        draft_form.is_published = False
-        draft_form.slug = None
-
-        self.session.add(published_form)
-        self.session.flush()
-
-        # Update draft published_form_id
-        draft_form.published_form_id = published_form.form_id
-
-        # Copy all questions
-        for question in draft_form.questions:
-            new_question = FormQuestion(
-                **question.model_dump(exclude={"question_id", "form_id"}),
-                form_id=published_form.form_id,
-            )
-
-            # Copy options if they exist
-            if question.options:
-                for option in question.options:
-                    new_option = FormQuestionOption(
-                        **option.model_dump(
-                            exclude={"option_id", "question_id"}
-                        )
-                    )
-                    new_question.options.append(new_option)
-
-            self.session.add(new_question)
-
-        self.session.commit()
-        self.session.refresh(published_form)
-
-        return published_form
-
-    def list_questions_by_slug(
-        self,
-        slug: str,
-    ) -> List[Type[FormQuestion]]:
-        instance = self.public_retrieve_by_slug(slug)
-
-        questions = self.question_service(self.session).list_by_form_id(
-            instance.form_id
-        )
-
-        return questions

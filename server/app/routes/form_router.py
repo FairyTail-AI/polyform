@@ -19,13 +19,16 @@ from app.schemas import (
     FormSubmissionsCount,
     FormUpdate,
 )
-from app.schemas.question_schemas import FormQuestionCreate, QuestionRead
-from app.services import FormService, FormSubmissionService
+from app.schemas.form_question_schemas import (
+    FormQuestionCreate,
+    FormQuestionRead,
+)
+from app.services import FormService  # FormSubmissionService
 from database import get_session
 
 form_router = APIRouter()
 form_service = FormService
-form_response_service = FormSubmissionService
+# form_response_service = FormSubmissionService
 
 
 @form_router.get(
@@ -110,7 +113,7 @@ async def publish_form(
 
 @form_router.get(
     "/{form_id}/questions",
-    response_model=List[QuestionRead],
+    response_model=List[FormQuestionRead],
 )
 async def list_form_questions(
     form_id: UUID4,
@@ -123,7 +126,7 @@ async def list_form_questions(
 
 @form_router.post(
     "/{form_id}/questions",
-    response_model=QuestionRead,
+    response_model=FormQuestionRead,
     status_code=status.HTTP_201_CREATED,
 )
 async def create_form_question(
@@ -156,7 +159,7 @@ async def delete_form_question(
 
 @form_router.get(
     "/{formSlug}/public",
-    response_model=List[QuestionRead],
+    response_model=List[FormQuestionRead],
 )
 async def public_list_form_questions_by_slug(
     formSlug: str,
@@ -166,52 +169,52 @@ async def public_list_form_questions_by_slug(
     return form_service(session).list_questions_by_slug(formSlug)
 
 
-@form_router.post(
-    "/{formSlug}/submit",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-async def submit_form_response(
-    formSlug: str,
-    response_data: Dict[str, Any],
-    session: Session = Depends(get_session),
-):
-    """Submit a form response"""
-    return form_response_service(session).create_response(
-        formSlug, response_data
-    )
-
-
-@form_router.get(
-    "/{form_id}/submissions",
-    response_model=Page[FormResponseListRead],
-)
-async def paginated_list_form_submissions(
-    form_id: UUID4,
-    response_filter: FormResponseFilter = FilterDepends(FormResponseFilter),
-    current_user: User = Depends(current_active_user),
-    session: Session = Depends(get_session),
-) -> Page[FormResponseListRead]:
-    return form_response_service(session).paginated_list(
-        form_id,
-        response_filter,
-        current_user,
-    )
-
-
-@form_router.get(
-    "/{form_id}/submissions/count",
-    response_model=FormSubmissionsCount,
-)
-async def list_form_submissions_count(
-    form_id: UUID4,
-    year: Optional[int] = Query(None),
-    month: Optional[int] = Query(None),
-    current_user: User = Depends(current_active_user),
-    session: Session = Depends(get_session),
-) -> FormSubmissionsCount:
-    return form_response_service(session).list_submissions_count(
-        form_id=form_id,
-        year=year,
-        month=month,
-        current_user=current_user,
-    )
+# @form_router.post(
+#     "/{formSlug}/submit",
+#     status_code=status.HTTP_204_NO_CONTENT,
+# )
+# async def submit_form_response(
+#     formSlug: str,
+#     response_data: Dict[str, Any],
+#     session: Session = Depends(get_session),
+# ):
+#     """Submit a form response"""
+#     return form_response_service(session).create_response(
+#         formSlug, response_data
+#     )
+#
+#
+# @form_router.get(
+#     "/{form_id}/submissions",
+#     response_model=Page[FormResponseListRead],
+# )
+# async def paginated_list_form_submissions(
+#     form_id: UUID4,
+#     response_filter: FormResponseFilter = FilterDepends(FormResponseFilter),
+#     current_user: User = Depends(current_active_user),
+#     session: Session = Depends(get_session),
+# ) -> Page[FormResponseListRead]:
+#     return form_response_service(session).paginated_list(
+#         form_id,
+#         response_filter,
+#         current_user,
+#     )
+#
+#
+# @form_router.get(
+#     "/{form_id}/submissions/count",
+#     response_model=FormSubmissionsCount,
+# )
+# async def list_form_submissions_count(
+#     form_id: UUID4,
+#     year: Optional[int] = Query(None),
+#     month: Optional[int] = Query(None),
+#     current_user: User = Depends(current_active_user),
+#     session: Session = Depends(get_session),
+# ) -> FormSubmissionsCount:
+#     return form_response_service(session).list_submissions_count(
+#         form_id=form_id,
+#         year=year,
+#         month=month,
+#         current_user=current_user,
+#     )
