@@ -4,7 +4,7 @@ from pydantic import UUID4
 
 from app.dependencies.user import current_active_user
 from app.models import User
-from app.schemas import QuestionRead, QuestionUpdate
+from app.schemas import FormQuestionRead, FormQuestionUpdate
 from app.services import QuestionService
 from database import get_session
 
@@ -14,7 +14,7 @@ question_service = QuestionService
 
 @question_router.get(
     "/{question_id}",
-    response_model=QuestionRead,
+    response_model=FormQuestionRead,
 )
 async def retrieve_question(
     question_id: UUID4,
@@ -29,11 +29,11 @@ async def retrieve_question(
 
 @question_router.put(
     "/{question_id}",
-    response_model=QuestionRead,
+    response_model=FormQuestionRead,
 )
 async def update_question(
     question_id: UUID4,
-    question_data: QuestionUpdate,
+    question_data: FormQuestionUpdate,
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ):
