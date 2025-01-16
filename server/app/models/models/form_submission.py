@@ -49,7 +49,7 @@ class FormSubmission(Base):
     )
 
     answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
-        "Answer",
+        "FormSubmissionAnswer",
         back_populates="form_submission",
         cascade="all, delete-orphan",
         # All answers submitted in this response

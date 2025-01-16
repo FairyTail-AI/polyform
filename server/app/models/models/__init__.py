@@ -9,9 +9,9 @@ from .public_form import PublicForm
 from .public_form_question import PublicFormQuestion
 from .public_form_question_option import PublicFormQuestionOption
 
-# from .form_submission import FormSubmission
-# from .form_submission_answer import FormSubmissionAnswer
-# from .form_submission_answer_option import FormSubmissionAnswerOption
+from .form_submission import FormSubmission
+from .form_submission_answer import FormSubmissionAnswer
+from .form_submission_answer_option import FormSubmissionAnswerOption
 
 
 __all__ = [
@@ -26,8 +26,8 @@ __all__ = [
     "PublicForm",
     "PublicFormQuestion",
     "PublicFormQuestionOption",
-    # # Submissions
-    # "FormSubmission",
-    # "FormSubmissionAnswer",
-    # "FormSubmissionAnswerOption",
+    # Submissions
+    "FormSubmission",
+    "FormSubmissionAnswer",
+    "FormSubmissionAnswerOption",
 ]

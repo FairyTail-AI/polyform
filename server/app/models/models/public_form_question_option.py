@@ -17,15 +17,8 @@ class PublicFormQuestionOption(Base):
         UUID, primary_key=True, default=uuid.uuid4
     )
 
-    label: Mapped[str] = mapped_column(
-        String(255),
-        comment="The option text shown to users (e.g., 'Mesomorph')",
-    )
-    image_url: Mapped[str] = mapped_column(
-        String(500),
-        nullable=True,
-        comment="URL to the option image if applicable",
-    )
+    label: Mapped[str] = mapped_column(String(255))
+    image_url: Mapped[str] = mapped_column(String(500), nullable=True)
     order: Mapped[int] = mapped_column(Integer)
 
     # Relationships
@@ -40,8 +33,8 @@ class PublicFormQuestionOption(Base):
         "PublicFormQuestion", back_populates="options"
     )
 
-    # answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
-    #     "FormSubmissionAnswer",
-    #     secondary="form_submission_answer_option",
-    #     back_populates="selected_options",
-    # )
+    selected_answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
+        "FormSubmissionAnswer",
+        secondary="form_submission_answer_option",
+        back_populates="selected_options",
+    )

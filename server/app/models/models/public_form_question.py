@@ -28,17 +28,8 @@ class PublicFormQuestion(Base):
         Enum(QuestionType, name="question_type_enum")
     )
     title: Mapped[str] = mapped_column(String(500))
-    placeholder: Mapped[str] = mapped_column(
-        String(40),
-        nullable=True,
-        comment="Input field placeholder",
-    )
-    help_text: Mapped[str] = mapped_column(
-        String(1000),
-        nullable=True,
-        comment="The short text shown under field that helps user to enter accurate value",
-        # Example: Please enter your real full name (third name if you have)
-    )
+    placeholder: Mapped[str] = mapped_column(String(40), nullable=True)
+    help_text: Mapped[str] = mapped_column(String(1000), nullable=True)
     order: Mapped[int] = mapped_column(Integer)
     is_required: Mapped[bool] = mapped_column(Boolean, default=False)
     settings: Mapped[dict] = mapped_column(JSON, default={})
@@ -56,14 +47,9 @@ class PublicFormQuestion(Base):
     )
 
     options: Mapped[List["PublicFormQuestionOption"]] = relationship(
-        # Available only for SELECT and MULTI_SELECT question types
         "PublicFormQuestionOption",
         back_populates="question",
         cascade="all, delete-orphan",
-        order_by="PublicFormQuestionOption.order",  # Options will be ordered by their order field
+        order_by="PublicFormQuestionOption.order",
         uselist=True,
     )
-
-    # answers: Mapped[List["FormSubmissionAnswer"]] = relationship(
-    #     "FormSubmissionAnswer", back_populates="question"
-    # )

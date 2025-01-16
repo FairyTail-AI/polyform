@@ -13,15 +13,15 @@ class FormSubmissionAnswerOption(Base):
         ForeignKey(
             "form_submission_answer.form_submission_answer_id",
             ondelete="CASCADE",
-            name="fk__form_submission_answer__form_submission_answer_id",
+            name="fk_answer_id",
         ),
         primary_key=True,
     )
     option_id: Mapped[UUID] = mapped_column(
         ForeignKey(
-            "form_question_option.form_question_option_id",
+            "public_form_question_option.public_form_question_option_id",
             ondelete="CASCADE",
-            name="fk__form_submission_answer_option__form_question_option_id",
+            name="fk_option_id",
         ),
         primary_key=True,
     )

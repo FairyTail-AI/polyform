@@ -18,12 +18,6 @@ if TYPE_CHECKING:
 class FormSubmissionAnswer(Base):
     __tablename__ = "form_submission_answer"
 
-    """
-    Stores form answers with support for different question types:
-    - Text, Number: use text_value
-    - Select/Multi-select: always returns list of options
-    """
-
     form_submission_answer_id: Mapped[UUID] = mapped_column(
         UUID, primary_key=True, default=uuid.uuid4
     )
@@ -41,7 +35,6 @@ class FormSubmissionAnswer(Base):
             ondelete="CASCADE",
             name="fk_answer_form_submission_id",
         ),
-        comment="Reference to the form response this answer belongs to",
     )
     form_submission: Mapped["FormSubmission"] = relationship(
         "FormSubmission", back_populates="answers"
@@ -53,33 +46,13 @@ class FormSubmissionAnswer(Base):
             ondelete="CASCADE",
             name="fk_answer_public_question_id",
         ),
-        comment="Reference to the question being answered",
     )
     question: Mapped["PublicFormQuestion"] = relationship(
-        "PublicFormQuestion", back_populates="answers"
+        "PublicFormQuestion"  # Removed back_populates
     )
 
     selected_options: Mapped[List["PublicFormQuestionOption"]] = relationship(
         "PublicFormQuestionOption",
-        secondary="answer_option",
-        back_populates="answers",
-        uselist=True,
+        secondary="form_submission_answer_option",
+        back_populates="selected_answers",
     )
-
-    @property
-    def value(self) -> Union[str, bool, List["PublicFormQuestionOption"]]:
-        """
-        Get the answer value based on question type.
-
-        Returns:
-            - str: For text-based questions
-            - List[Option]: For SELECT and MULTI_SELECT questions
-            - bool: For boolean questions
-        """
-        if self.question.type in [
-            QuestionType.SELECT,
-            QuestionType.MULTI_SELECT,
-        ]:
-            return self.selected_options
-
-        return self.text_value
