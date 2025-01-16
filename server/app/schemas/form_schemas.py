@@ -5,14 +5,13 @@ from fastapi_filter.contrib.sqlalchemy import Filter
 from pydantic import UUID4, BaseModel, ConfigDict
 
 from app.models import Form
-from app.schemas.user import UserRead
+from app.schemas.user_schemas import UserRead
 
 
 class FormBase(BaseModel):
     """Base Form schema with common attributes"""
 
     title: str
-    description: Optional[str] = None
     slug: Optional[str] = None
 
 
@@ -44,9 +43,8 @@ class FormDetailRead(FormRead):
 
     created_by: UserRead
 
-    published_form_id: Optional[UUID4]
-    published_slug: Optional[str] = None
-
+    public_form_id: Optional[UUID4]
+    published_slug: Optional[str]
     is_published_sharable: bool
 
     created_at: datetime
@@ -90,5 +88,5 @@ class FormFilter(Filter):
 
     class Constants(Filter.Constants):
         model = Form
-        search_model_fields = ["title", "description"]
+        search_model_fields = ["title", "slug"]
         ordering_field_name = "order_by"

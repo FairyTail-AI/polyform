@@ -98,17 +98,17 @@ async def delete(
     return form_service(session).delete(form_id, current_user)
 
 
-@form_router.post(
-    "/{form_id}/publish",
-    response_model=FormRead,
-    status_code=status.HTTP_201_CREATED,
-)
-async def publish_form(
-    form_id: UUID4,
-    current_user: User = Depends(current_active_user),
-    session: Session = Depends(get_session),
-):
-    return form_service(session).publish(form_id, current_user)
+# @form_router.post(
+#     "/{form_id}/publish",
+#     response_model=FormRead,
+#     status_code=status.HTTP_201_CREATED,
+# )
+# async def publish_form(
+#     form_id: UUID4,
+#     current_user: User = Depends(current_active_user),
+#     session: Session = Depends(get_session),
+# ):
+#     return form_service(session).publish(form_id, current_user)
 
 
 @form_router.get(
@@ -141,33 +141,34 @@ async def create_form_question(
     )
 
 
-@form_router.delete(
-    "/{form_id}/questions/{question_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-async def delete_form_question(
-    form_id: UUID4,
-    question_id: UUID4,
-    current_user: User = Depends(current_active_user),
-    session: Session = Depends(get_session),
-):
-    """Delete a new question by form ID"""
-    return form_service(session).delete_question_by_pk(
-        form_id, question_id, current_user
-    )
-
-
-@form_router.get(
-    "/{formSlug}/public",
-    response_model=List[FormQuestionRead],
-)
-async def public_list_form_questions_by_slug(
-    formSlug: str,
-    session: Session = Depends(get_session),
-):
-    """Get form questions by form slug"""
-    return form_service(session).list_questions_by_slug(formSlug)
-
+#
+# @form_router.delete(
+#     "/{form_id}/questions/{question_id}",
+#     status_code=status.HTTP_204_NO_CONTENT,
+# )
+# async def delete_form_question(
+#     form_id: UUID4,
+#     question_id: UUID4,
+#     current_user: User = Depends(current_active_user),
+#     session: Session = Depends(get_session),
+# ):
+#     """Delete a new question by form ID"""
+#     return form_service(session).delete_question_by_pk(
+#         form_id, question_id, current_user
+#     )
+#
+#
+# @form_router.get(
+#     "/{formSlug}/public",
+#     response_model=List[FormQuestionRead],
+# )
+# async def public_list_form_questions_by_slug(
+#     formSlug: str,
+#     session: Session = Depends(get_session),
+# ):
+#     """Get form questions by form slug"""
+#     return form_service(session).list_questions_by_slug(formSlug)
+#
 
 # @form_router.post(
 #     "/{formSlug}/submit",

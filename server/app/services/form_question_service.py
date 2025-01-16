@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.exceptions import QuestionNotFoundException
 from app.models import Form, FormQuestion, FormQuestionOption, User
-from app.schemas import FormQuestionCreate, QuestionUpdate
+from app.schemas import FormQuestionCreate, FormQuestionUpdate
 
 
 class QuestionService:
@@ -132,7 +132,7 @@ class QuestionService:
         self.session.commit()
 
     def update(
-        self, pk: UUID4, data: QuestionUpdate, current_user: User
+        self, pk: UUID4, data: FormQuestionUpdate, current_user: User
     ) -> FormQuestion:
         """
         Update a question and its associated options
