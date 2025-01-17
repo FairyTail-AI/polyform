@@ -87,14 +87,14 @@ export default function FormQuestionPreviewerToolbar() {
               <Smartphone className="h-3.5 w-3.5"/>
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4"/>
-            {focusedQuestion?.question_id && (
+            {focusedQuestion?.form_question_id && (
               <Button
                 size="icon"
                 variant="ghost"
                 className="h-[22px] w-[22px] rounded-sm p-0"
                 title="Open in New Tab"
               >
-                <Link href={`/forms/${formId}/questions/${focusedQuestion.question_id}`} target="_blank">
+                <Link href={`/forms/${formId}/questions/${focusedQuestion.form_question_id}`} target="_blank">
                   <span className="sr-only">Open in New Tab</span>
                   <Fullscreen className="h-3.5 w-3.5"/>
                 </Link>
