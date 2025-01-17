@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { FormOptionUpdate } from './FormOptionUpdate';
+import type { FormQuestionOptionUpdate } from './FormQuestionOptionUpdate';
 import type { QuestionType } from './QuestionType';
 /**
  * Schema for updating an existing question
@@ -15,6 +15,7 @@ export type FormQuestionUpdate = {
   is_required?: (boolean | null);
   settings?: Record<string, string>;
   order: number;
-  options?: (Array<FormOptionUpdate> | null);
+  form_question_id: string;
+  options?: (Array<FormQuestionOptionUpdate> | null);
 };
 

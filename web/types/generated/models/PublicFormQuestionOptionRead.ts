@@ -3,10 +3,12 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Schema for updating option data
+ * Schema for reading public form option data
  */
-export type FormOptionUpdate = {
+export type PublicFormQuestionOptionRead = {
   label: string;
   image_url?: (string | null);
+  order: number;
+  public_form_question_option_id: string;
 };
 
