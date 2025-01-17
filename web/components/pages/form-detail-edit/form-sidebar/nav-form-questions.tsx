@@ -23,7 +23,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import {DotsHorizontalIcon} from "@radix-ui/react-icons"
-import {useFormQuestions} from "@/hooks/form/use-form-questions";
+import {useFormQuestions} from "@/hooks/question/use-form-questions";
 import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
 import {FormQuestionRead} from "@/types/generated";
 import {toast} from "sonner";
@@ -46,7 +46,7 @@ export function NavFormQuestions() {
         })
       },
       onSuccess: () => {
-        if (focusedQuestion?.question_id === formQuestion.form_question_id) {
+        if (focusedQuestion?.form_question_id === formQuestion.form_question_id) {
           setFocusedQuestion(null)
         }
       }
@@ -116,7 +116,7 @@ export function NavFormQuestions() {
                 <DropdownMenuItem>
                   <ArrowUpRight className="text-muted-foreground" />
                   <Link
-                    href={`/forms/${formData.form_id}/questions/${formQuestion.question_id}`}
+                    href={`/forms/${formData.form_id}/questions/${formQuestion.form_question_id}`}
                     target="_blank"
                   >
                     Open in New Tab

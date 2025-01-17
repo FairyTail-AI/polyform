@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {QuestionRead} from "@/types/generated"
+import {FormQuestionRead} from "@/types/generated"
 import FormQuestionDetailHeader
   from "@/components/pages/form-question-detail/form-question-detail-header";
 import {
@@ -14,7 +14,7 @@ import FormQuestionDetailFooter from "@/components/pages/form-question-detail/fo
 import FormQuestionDetailTitle from "@/components/pages/form-question-detail/form-question-detail-title";
 
 interface FormDetailPageProps {
-  formQuestionData: QuestionRead
+  formQuestionData: FormQuestionRead
 }
 
 export default function QuestionDetailPage({ formQuestionData }: FormDetailPageProps) {

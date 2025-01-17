@@ -1,9 +1,9 @@
-import {QuestionRead} from "@/types/generated";
+import {FormQuestionRead} from "@/types/generated";
 import {cn} from "@/lib/utils";
 import * as React from "react";
 
 interface FormQuestionDetailTitleProps {
-  question: QuestionRead;
+  question: FormQuestionRead;
 }
 
 export default function FormQuestionDetailTitle({ question }: FormQuestionDetailTitleProps) {

@@ -4,7 +4,7 @@ import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/
 import {ChevronRightIcon} from "@radix-ui/react-icons";
 import {Label} from "@/components/ui/label";
 import {SelectQuestionType} from "@/components/autocomplete/question-type-select";
-import {QuestionType, QuestionUpdate} from "@/types/generated";
+import {QuestionType, FormQuestionUpdate} from "@/types/generated";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
 import {Checkbox} from "@/components/ui/checkbox";
@@ -12,12 +12,12 @@ import {UseFormReturnType} from "@mantine/form";
 
 
 interface CollapseQuestionUpdateProps {
-  form: UseFormReturnType<QuestionUpdate>;
+  form: UseFormReturnType<FormQuestionUpdate>;
 }
 
 export function CollapseQuestionGeneralUpdate({form}: CollapseQuestionUpdateProps) {
-  const helpTextFieldDisabledValues: Array<QuestionType> = ["select", "multi_select"];
-  const isHelpTextFieldDisabled = helpTextFieldDisabledValues.includes(form.values.type);
+  const placeholderFieldHiddenValues: Array<QuestionType> = ["select", "multi_select"];
+  const isPlaceholderFieldVisible = !placeholderFieldHiddenValues.includes(form.values.type);
 
   return (
     <Collapsible
@@ -57,23 +57,23 @@ export function CollapseQuestionGeneralUpdate({form}: CollapseQuestionUpdateProp
                 />
               </div>
 
-              <div className="grid items-center gap-1.5">
-                <Label>
-                  Placeholder
-                </Label>
-                <Input
-                  {...form.getInputProps("placeholder")}
-                />
-              </div>
+              {isPlaceholderFieldVisible && (
+                <div className="grid items-center gap-1.5">
+                  <Label>
+                    Placeholder
+                  </Label>
+                  <Input
+                    {...form.getInputProps("placeholder")}
+                  />
+                </div>
+              )}
 
               <div className="grid items-center gap-1.5">
                 <Label>
                   Help Text
                 </Label>
                 <Textarea
-                  disabled={isHelpTextFieldDisabled}
                   {...form.getInputProps("help_text")}
-                  value={isHelpTextFieldDisabled ? "" : form.getInputProps("help_text").value}
                 />
               </div>
 

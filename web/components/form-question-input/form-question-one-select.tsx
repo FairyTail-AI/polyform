@@ -1,13 +1,13 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
 import {useState} from "react";
-import {QuestionRead} from "@/types/generated";
+import {FormQuestionRead} from "@/types/generated";
 import {Checkbox} from "@/components/ui/checkbox";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
 
 interface FormQuestionOneSelectProps {
- question: QuestionRead;
+ question: FormQuestionRead;
  useStoreValue?: boolean;
 }
 
@@ -23,13 +23,13 @@ export default function FormQuestionOneSelect({
    defaultValue: {}
  });
 
- const value = useStoreValue ? formData[question.question_id] : localValue;
+ const value = useStoreValue ? formData[question.form_question_id] : localValue;
 
  const handleChange = (optionId: string) => {
    if (useStoreValue) {
      setFormData({
        ...formData,
-       [question.question_id]: optionId
+       [question.form_question_id]: optionId
      });
    } else {
      setLocalValue(optionId);
@@ -44,11 +44,11 @@ export default function FormQuestionOneSelect({
    >
      {question.options?.map(o => (
        <label
-         key={o.option_id}
-         htmlFor={o.option_id}
+         key={o.form_question_option_id}
+         htmlFor={o.form_question_option_id}
          className={cn(
            "p-6 border rounded-2xl cursor-pointer transition-colors border-gray-200",
-           value === o.option_id && "bg-gray-200"
+           value === o.form_question_option_id && "bg-gray-200"
          )}
        >
          <div
@@ -59,9 +59,9 @@ export default function FormQuestionOneSelect({
            </span>
 
            <Checkbox
-             id={o.option_id}
-             checked={value === o.option_id}
-             onCheckedChange={() => handleChange(o.option_id)}
+             id={o.form_question_option_id}
+             checked={value === o.form_question_option_id}
+             onCheckedChange={() => handleChange(o.form_question_option_id)}
              className="rounded-2xl"
            />
          </div>
