@@ -1,4 +1,4 @@
-from typing import List, Optional, Type
+from typing import List, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -7,9 +7,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from app.exceptions import FormNotFoundException, PermissionDeniedException
-from app.models import (  # PublicForm,; PublicFormQuestion,; PublicFormQuestionOption,
+from app.models import (
     Form,
     FormQuestion,
+    PublicForm,
+    PublicFormQuestion,
+    PublicFormQuestionOption,
     User,
 )
 from app.schemas import (
@@ -72,23 +75,23 @@ class FormService:
 
         return instance
 
-    # def public_retrieve_by_slug(self, slug: str) -> PublicForm:
-    #     """Get public form by slug with all relationships loaded"""
-    #     instance = (
-    #         self.session.query(self.public_model)
-    #         .options(
-    #             joinedload(self.public_model.questions).joinedload(
-    #                 PublicFormQuestion.options
-    #             )
-    #         )
-    #         .filter(self.public_model.slug == slug)
-    #         .first()
-    #     )
-    #
-    #     if instance is None:
-    #         raise FormNotFoundException()
-    #
-    #     return instance
+    def public_retrieve_by_slug(self, slug: str) -> PublicForm:
+        """Get public form by slug with all relationships loaded"""
+        instance = (
+            self.session.query(PublicForm)
+            .options(
+                joinedload(PublicForm.questions).joinedload(
+                    PublicFormQuestion.options
+                )
+            )
+            .filter(PublicForm.slug == slug)
+            .first()
+        )
+
+        if instance is None:
+            raise FormNotFoundException()
+
+        return instance
 
     def update(self, pk: UUID4, data: FormUpdate, current_user: User) -> Form:
         """Update a draft form"""
@@ -113,59 +116,59 @@ class FormService:
         self.session.delete(instance)
         self.session.commit()
 
-    # def publish(self, pk: UUID4, current_user: User) -> PublicForm:
-    #     """Publish a form by creating/updating its public version"""
-    #     # Retrieve the draft form
-    #     draft_form = self.retrieve(pk, current_user)
-    #
-    #     # Create or update public form
-    #     if draft_form.public_form:
-    #         public_form = draft_form.public_form
-    #         public_form.title = draft_form.title
-    #         public_form.slug = draft_form.slug
-    #
-    #         # Clear existing questions to rebuild them
-    #         self.session.query(PublicFormQuestion).filter(
-    #             PublicFormQuestion.form_id == public_form.public_form_id
-    #         ).delete()
-    #     else:
-    #         public_form = PublicForm(
-    #             title=draft_form.title, slug=draft_form.slug
-    #         )
-    #         self.session.add(public_form)
-    #         self.session.flush()
-    #
-    #         # Link draft to public form
-    #         draft_form.public_form = public_form
-    #
-    #     # Copy questions and options
-    #     for question in draft_form.questions:
-    #         public_question = PublicFormQuestion(
-    #             type=question.type,
-    #             title=question.title,
-    #             placeholder=question.placeholder,
-    #             help_text=question.help_text,
-    #             order=question.order,
-    #             is_required=question.is_required,
-    #             settings=question.settings,
-    #             form_id=public_form.public_form_id,
-    #         )
-    #
-    #         # Copy options if they exist
-    #         if question.options:
-    #             for option in question.options:
-    #                 public_option = PublicFormQuestionOption(
-    #                     label=option.label,
-    #                     image_url=option.image_url,
-    #                     order=option.order,
-    #                 )
-    #                 public_question.options.append(public_option)
-    #
-    #         self.session.add(public_question)
-    #
-    #     self.session.commit()
-    #     self.session.refresh(public_form)
-    #     return public_form
+    def publish(self, pk: UUID4, current_user: User) -> PublicForm:
+        """Publish a form by creating/updating its public version"""
+        # Retrieve the draft form
+        draft_form = self.retrieve(pk, current_user)
+
+        # Create or update public form
+        if draft_form.public_form:
+            public_form = draft_form.public_form
+            public_form.title = draft_form.title
+            public_form.slug = draft_form.slug
+
+            # Clear existing questions to rebuild them
+            self.session.query(PublicFormQuestion).filter(
+                PublicFormQuestion.form_id == public_form.public_form_id
+            ).delete()
+        else:
+            public_form = PublicForm(
+                title=draft_form.title, slug=draft_form.slug
+            )
+            self.session.add(public_form)
+            self.session.flush()
+
+            # Link draft to public form
+            draft_form.public_form = public_form
+
+        # Copy questions and options
+        for question in draft_form.questions:
+            public_question = PublicFormQuestion(
+                type=question.type,
+                title=question.title,
+                placeholder=question.placeholder,
+                help_text=question.help_text,
+                order=question.order,
+                is_required=question.is_required,
+                settings=question.settings,
+                form_id=public_form.public_form_id,
+            )
+
+            # Copy options if they exist
+            if question.options:
+                for option in question.options:
+                    public_option = PublicFormQuestionOption(
+                        label=option.label,
+                        image_url=option.image_url,
+                        order=option.order,
+                    )
+                    public_question.options.append(public_option)
+
+            self.session.add(public_question)
+
+        self.session.commit()
+        self.session.refresh(public_form)
+        return public_form
 
     def paginated_list(
         self,
@@ -195,20 +198,20 @@ class FormService:
 
         return questions
 
-    # def list_questions_by_slug(
-    #     self, slug: str
-    # ) -> List[Type[PublicFormQuestion]]:
-    #     """Get list of questions for a public form by slug"""
-    #     instance = self.public_retrieve_by_slug(slug)
-    #
-    #     questions = (
-    #         self.session.query(PublicFormQuestion)
-    #         .filter(PublicFormQuestion.form_id == instance.public_form_id)
-    #         .order_by(PublicFormQuestion.order)
-    #         .all()
-    #     )
-    #
-    #     return questions
+    def list_questions_by_slug(
+        self, slug: str
+    ) -> List[Type[PublicFormQuestion]]:
+        """Get list of questions for a public form by slug"""
+        instance = self.public_retrieve_by_slug(slug)
+
+        questions = (
+            self.session.query(PublicFormQuestion)
+            .filter(PublicFormQuestion.form_id == instance.public_form_id)
+            .order_by(PublicFormQuestion.order)
+            .all()
+        )
+
+        return questions
 
     def create_question_by_pk(
         self, pk: UUID4, question_data: FormQuestionCreate, current_user: User

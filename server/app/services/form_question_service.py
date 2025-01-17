@@ -155,20 +155,28 @@ class QuestionService:
             setattr(instance, field, value)
 
         if options_data is not None:
-            existing_options = {opt.option_id: opt for opt in instance.options}
+            existing_options = {
+                option.form_question_option_id: option
+                for option in instance.options
+            }
             max_order = max((opt.order for opt in instance.options), default=0)
             updated_option_ids = set()
 
             # Update or create options
             for option_data in options_data:
-                option_id = option_data.get("option_id")
+                form_question_option_id = option_data.get(
+                    "form_question_option_id"
+                )
 
-                if option_id and option_id in existing_options:
+                if (
+                    form_question_option_id
+                    and form_question_option_id in existing_options
+                ):
                     # Update existing option
-                    option = existing_options[option_id]
+                    option = existing_options[form_question_option_id]
                     option.label = option_data.get("label", option.label)
                     option.image_url = option_data.get("image_url")
-                    updated_option_ids.add(option_id)
+                    updated_option_ids.add(form_question_option_id)
                 else:
                     # Create new option with next order number
                     max_order += 1
@@ -183,8 +191,8 @@ class QuestionService:
                     instance.options.append(new_option)
 
             # Delete options that exist in DB but weren't included in update
-            for option_id, option in existing_options.items():
-                if option_id not in updated_option_ids:
+            for form_question_option_id, option in existing_options.items():
+                if form_question_option_id not in updated_option_ids:
                     self.session.delete(option)
 
         self.session.commit()

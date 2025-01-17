@@ -3,7 +3,7 @@ from typing import Optional
 from pydantic import UUID4, BaseModel, ConfigDict
 
 
-class FormOptionBase(BaseModel):
+class FormQuestionOptionBase(BaseModel):
     """Base schema for both draft and public options"""
 
     label: str
@@ -11,7 +11,7 @@ class FormOptionBase(BaseModel):
     order: int
 
 
-class FormQuestionOptionRead(FormOptionBase):
+class FormQuestionOptionRead(FormQuestionOptionBase):
     """Schema for reading draft form option data"""
 
     form_question_option_id: UUID4
@@ -19,7 +19,7 @@ class FormQuestionOptionRead(FormOptionBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-class FormOptionUpdate(BaseModel):
+class FormQuestionOptionUpdate(BaseModel):
     """Schema for updating option data"""
 
     label: str
