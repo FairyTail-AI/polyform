@@ -57,6 +57,7 @@ export function NavFormQuestions() {
     if (isSuccess && !!data?.length) {
       setFocusedQuestion(data[0])
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuccess])
 
   return (

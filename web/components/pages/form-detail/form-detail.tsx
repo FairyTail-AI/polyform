@@ -14,7 +14,6 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 import UpdateForm from "@/components/pages/forms/update-form";
 import React, {useState} from "react";
 import {ResponsiveDialog} from "@/components/responsive-dialog";
-import FormDeleteAlert from "@/components/pages/forms/form-delete-alert";
 
 interface FormDetailProps {
   formData: FormDetailRead;
@@ -35,9 +34,9 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
     }
   };
 
-  const handleOpenUpdateForm = () => {
-    setIsUpdateFormOpen(true);
-  };
+  // const handleOpenUpdateForm = () => {
+  //   setIsUpdateFormOpen(true);
+  // };
 
   return (
     <>

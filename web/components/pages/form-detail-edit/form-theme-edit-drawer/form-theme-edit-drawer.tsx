@@ -1,23 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {AppWindow, ChevronsUpDown, Minus, Plus} from "lucide-react"
-import { Bar, BarChart, ResponsiveContainer } from "recharts"
+import {AppWindow, ChevronsUpDown} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import {Label} from "@/components/ui/label";
-import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
-import {cn} from "@/lib/utils";
 import FormThemeColorButton from "@/components/pages/form-detail-edit/form-theme-edit-drawer/form-theme-color-button";
 import FormThemeFontButton from "@/components/pages/form-detail-edit/form-theme-edit-drawer/form-theme-font-button";
 
