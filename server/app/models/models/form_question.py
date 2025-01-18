@@ -67,3 +67,7 @@ class FormQuestion(Base):
         order_by="FormQuestionOption.order",  # Options will be ordered by their order field
         uselist=True,
     )
+
+    @property
+    def question_id(self) -> UUID:
+        return self.form_question_id

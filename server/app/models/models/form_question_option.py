@@ -39,3 +39,7 @@ class FormQuestionOption(Base):
     question: Mapped["FormQuestion"] = relationship(
         "FormQuestion", back_populates="options"
     )
+
+    @property
+    def option_id(self) -> UUID:
+        return self.form_question_option_id

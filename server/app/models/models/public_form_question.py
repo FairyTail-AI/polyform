@@ -53,3 +53,7 @@ class PublicFormQuestion(Base):
         order_by="PublicFormQuestionOption.order",
         uselist=True,
     )
+
+    @property
+    def question_id(self) -> UUID:
+        return self.public_form_question_id
