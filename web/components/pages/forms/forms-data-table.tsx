@@ -163,7 +163,7 @@ export function FormsDataTable() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter forms..."
+          placeholder="Filter forms by title and slug"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           className="max-w-sm"

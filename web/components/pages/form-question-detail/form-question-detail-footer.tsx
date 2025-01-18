@@ -1,6 +1,6 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
-import {FormQuestionRead} from "@/types/generated";
+import {PublicFormQuestionRead} from "@/types/generated";
 import {useParams, useRouter} from "next/navigation";
 import {useFormSubmit} from "@/hooks/form/use-form-submit";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
@@ -10,7 +10,7 @@ import {Loader2} from "lucide-react";
 import {useMemo} from "react";
 
 interface FormQuestionDetailFooterProps {
-  question: FormQuestionRead;
+  question: PublicFormQuestionRead;
   readonly?: boolean;
 }
 

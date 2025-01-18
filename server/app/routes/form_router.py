@@ -18,6 +18,7 @@ from app.schemas import (
     FormSubmissionListRead,
     FormSubmissionsCount,
     FormUpdate,
+    PublicFormQuestionRead,
 )
 from app.schemas.form_question_schemas import (
     FormQuestionCreate,
@@ -114,6 +115,9 @@ async def publish_form(
     return form_service(session).publish(form_id, current_user)
 
 
+# Form Questions Routes
+
+
 @form_router.get(
     "/{form_id}/questions",
     response_model=List[FormQuestionRead],
@@ -144,30 +148,18 @@ async def create_form_question(
     )
 
 
-@form_router.get(
-    "/{formSlug}/public",
-    response_model=List[FormQuestionRead],
-)
-async def list_public_form_questions_by_slug(
-    formSlug: str,
-    session: Session = Depends(get_session),
-):
-    """Get form questions by form slug"""
-    return form_service(session).list_questions_by_slug(formSlug)
-
-
 @form_router.post(
-    "/{formSlug}/submissions",
+    "/{form_slug}/submissions",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def create_form_submission(
-    formSlug: str,
+    form_slug: str,
     response_data: Dict[str, Any],
     session: Session = Depends(get_session),
 ):
     """Submit a form response"""
     return form_response_service(session).create_response(
-        formSlug, response_data
+        form_slug, response_data
     )
 
 
@@ -207,3 +199,16 @@ async def list_form_submissions_count(
         month=month,
         current_user=current_user,
     )
+
+
+@form_router.get(
+    "/{form_slug}/public",
+    response_model=List[PublicFormQuestionRead],
+    tags=["Public Forms"],
+)
+async def list_public_form_questions_by_slug(
+    form_slug: str,
+    session: Session = Depends(get_session),
+):
+    """Get published form questions by form slug"""
+    return form_service(session).list_questions_by_slug(form_slug)

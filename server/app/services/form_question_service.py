@@ -4,7 +4,14 @@ from pydantic import UUID4
 from sqlalchemy.orm import Session
 
 from app.exceptions import QuestionNotFoundException
-from app.models import Form, FormQuestion, FormQuestionOption, User
+from app.models import (
+    Form,
+    FormQuestion,
+    FormQuestionOption,
+    User,
+    PublicFormQuestion,
+    PublicForm,
+)
 from app.schemas import FormQuestionCreate, FormQuestionUpdate
 
 
@@ -109,9 +116,35 @@ class QuestionService:
             .all()
         )
 
+        return questions
+
+    def list_by_public_form_id(
+        self, form_id: UUID4
+    ) -> List[Type[FormQuestion]]:
+        """
+        Get all questions for a specific form
+
+        Args:
+            form_id: UUID of the form
+
+        Returns:
+            List of Question objects
+        """
+        questions = (
+            self.session.query(PublicFormQuestion)
+            .join(PublicForm)
+            .filter(
+                PublicFormQuestion.form_id == form_id,
+            )
+            .order_by(PublicFormQuestion.order)
+            .all()
+        )
+
         # Populate next_question_id
         for i in range(len(questions) - 1):
-            questions[i].next_question_id = questions[i + 1].form_question_id
+            questions[i].next_question_id = questions[
+                i + 1
+            ].public_form_question_id
 
         return questions
 

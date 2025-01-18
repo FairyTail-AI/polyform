@@ -3,11 +3,11 @@ import {ErrorModel} from '@/types/generated';
 import { axiosInstance } from '@/lib/axios-instance';
 import {AxiosError} from "axios";
 
-export const useDeleteFormQuestion = (formId: string) => {
+export const useDeleteQuestion = () => {
   const queryClient = useQueryClient();
 
   return useMutation<void, AxiosError<ErrorModel>, string>({
-    mutationFn: (questionId) => axiosInstance.delete(`/forms/${formId}/questions/${questionId}`),
+    mutationFn: (questionId) => axiosInstance.delete(`/questions/${questionId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['formQuestions'] });
     },

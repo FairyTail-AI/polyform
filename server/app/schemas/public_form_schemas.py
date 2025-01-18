@@ -25,5 +25,6 @@ class PublicFormQuestionRead(PublicFormQuestionBase):
     public_form_question_id: UUID4
     form_id: UUID4  # References PublicForm
     options: Optional[List[PublicFormQuestionOptionRead]] = None
+    next_question_id: Optional[UUID4] = None
 
     model_config = ConfigDict(from_attributes=True)

@@ -1,7 +1,7 @@
 import {createContext, Dispatch, SetStateAction, useContext, useRef, useState} from "react";
 import {FormDetailRead, FormQuestionRead} from "@/types/generated";
 import {ImperativePanelHandle} from "react-resizable-panels";
-import {useFormQuestions} from "@/hooks/question/use-form-questions";
+import {useFormQuestions} from "@/hooks/form/use-form-questions";
 
 export type FormDetailPageContextValue = {
   formData: FormDetailRead;

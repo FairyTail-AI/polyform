@@ -1,13 +1,13 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
 import {useState} from "react";
-import {FormQuestionRead} from "@/types/generated";
+import {PublicFormQuestionRead} from "@/types/generated";
 import {Checkbox} from "@/components/ui/checkbox";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
 
 interface FormQuestionMultiSelectProps {
- question: FormQuestionRead;
+ question: PublicFormQuestionRead;
  useStoreValue?: boolean;
 }
 
@@ -24,7 +24,7 @@ export default function FormQuestionMultiSelect({
  });
 
  const value = useStoreValue
-   ? (formData[question.form_question_id] as string[] || [])
+   ? (formData[question.public_form_question_id] as string[] || [])
    : localValue;
 
  const handleChange = (optionId: string) => {
@@ -35,7 +35,7 @@ export default function FormQuestionMultiSelect({
    if (useStoreValue) {
      setFormData({
        ...formData,
-       [question.form_question_id]: newValue
+       [question.public_form_question_id]: newValue
      });
    } else {
      setLocalValue(newValue);
@@ -48,30 +48,34 @@ export default function FormQuestionMultiSelect({
        "grid grid-cols-1 gap-4",
      )}
    >
-     {question.options?.map(o => (
-       <label
-         key={o.form_question_option_id}
-         htmlFor={o.form_question_option_id}
-         className={cn(
-           "p-6 border rounded-2xl cursor-pointer transition-colors border-gray-200",
-           value.includes(o.form_question_option_id) && "bg-gray-200",
-         )}
-       >
-         <div
-           className="flex items-center w-full"
-         >
-           <span className="flex flex-1 text-xl">
-             {o.label}
-           </span>
+     {question.options?.map(o => {
+       const pk = o.public_form_question_option_id;
 
-           <Checkbox
-             id={o.form_question_option_id}
-             checked={value.includes(o.form_question_option_id)}
-             onCheckedChange={() => handleChange(o.form_question_option_id)}
-           />
-         </div>
-       </label>
-     ))}
+       return (
+         <label
+           key={pk}
+           htmlFor={pk}
+           className={cn(
+             "p-6 border rounded-2xl cursor-pointer transition-colors border-gray-200",
+             value.includes(pk) && "bg-gray-200",
+           )}
+         >
+           <div
+             className="flex items-center w-full"
+           >
+             <span className="flex flex-1 text-xl">
+               {o.label}
+             </span>
+
+             <Checkbox
+               id={pk}
+               checked={value.includes(pk)}
+               onCheckedChange={() => handleChange(pk)}
+             />
+           </div>
+         </label>
+       )
+     })}
    </div>
  )
 }

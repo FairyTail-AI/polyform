@@ -23,8 +23,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import {DotsHorizontalIcon} from "@radix-ui/react-icons"
-import {useFormQuestions} from "@/hooks/question/use-form-questions";
-import {useDeleteFormQuestion} from "@/hooks/form/use-delete-form-question";
+import {useFormQuestions} from "@/hooks/form/use-form-questions";
+import {useDeleteQuestion} from "@/hooks/question/use-delete-question";
 import {FormQuestionRead} from "@/types/generated";
 import {toast} from "sonner";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
@@ -36,7 +36,7 @@ export function NavFormQuestions() {
   const {formData, focusedQuestion, setFocusedQuestion} = useFormDetailPage()
 
   const {data, isLoading, isSuccess} = useFormQuestions(formData.form_id)
-  const deleteFormQuestionMutation = useDeleteFormQuestion(formData.form_id)
+  const deleteFormQuestionMutation = useDeleteQuestion()
 
   const handleDeleteFormQuestion = (formQuestion: FormQuestionRead) => {
     deleteFormQuestionMutation.mutate(formQuestion.form_question_id, {

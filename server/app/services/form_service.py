@@ -1,4 +1,4 @@
-from typing import List, Type
+from typing import List, Type, Optional
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -27,12 +27,13 @@ from app.utils import generate_short_slug
 
 class FormService:
     def __init__(self, session: Session) -> None:
-        from app.services import QuestionService
+        from .form_question_service import QuestionService
+        from .public_form_service import PublicFormService
 
         self.model = Form
-        # self.public_model = PublicForm
         self.session = session
         self.question_service = QuestionService
+        self.public_form_service = PublicFormService
 
     def create(self, form_data: FormCreate, current_user: User) -> Form:
         """Create a new draft form"""
@@ -117,58 +118,37 @@ class FormService:
         self.session.commit()
 
     def publish(self, pk: UUID4, current_user: User) -> PublicForm:
-        """Publish a form by creating/updating its public version"""
-        # Retrieve the draft form
-        draft_form = self.retrieve(pk, current_user)
-
-        # Create or update public form
-        if draft_form.public_form:
-            public_form = draft_form.public_form
-            public_form.title = draft_form.title
-            public_form.slug = draft_form.slug
-
-            # Clear existing questions to rebuild them
-            self.session.query(PublicFormQuestion).filter(
-                PublicFormQuestion.form_id == public_form.public_form_id
-            ).delete()
-        else:
-            public_form = PublicForm(
-                title=draft_form.title, slug=draft_form.slug
+        """Publish a form by creating/updating its public version with synchronized IDs"""
+        # Retrieve the draft form with all relationships
+        draft_form = (
+            self.session.query(self.model)
+            .options(
+                joinedload(self.model.questions).joinedload(
+                    FormQuestion.options
+                )
             )
-            self.session.add(public_form)
-            self.session.flush()
+            .filter(self.model.form_id == pk)
+            .first()
+        )
 
-            # Link draft to public form
-            draft_form.public_form = public_form
+        if not draft_form:
+            raise FormNotFoundException()
 
-        # Copy questions and options
-        for question in draft_form.questions:
-            public_question = PublicFormQuestion(
-                type=question.type,
-                title=question.title,
-                placeholder=question.placeholder,
-                help_text=question.help_text,
-                order=question.order,
-                is_required=question.is_required,
-                settings=question.settings,
-                form_id=public_form.public_form_id,
-            )
+        if draft_form.created_by_id != current_user.id:
+            raise PermissionDeniedException()
 
-            # Copy options if they exist
-            if question.options:
-                for option in question.options:
-                    public_option = PublicFormQuestionOption(
-                        label=option.label,
-                        image_url=option.image_url,
-                        order=option.order,
-                    )
-                    public_question.options.append(public_option)
+        # Use PublicFormService to handle synchronization
+        public_form = self.public_form_service(self.session).sync_form(
+            draft_form
+        )
 
-            self.session.add(public_question)
+        # Update the relationship
+        draft_form.public_form = public_form
 
         self.session.commit()
         self.session.refresh(public_form)
-        return public_form
+
+        return draft_form
 
     def paginated_list(
         self,
@@ -204,11 +184,8 @@ class FormService:
         """Get list of questions for a public form by slug"""
         instance = self.public_retrieve_by_slug(slug)
 
-        questions = (
-            self.session.query(PublicFormQuestion)
-            .filter(PublicFormQuestion.form_id == instance.public_form_id)
-            .order_by(PublicFormQuestion.order)
-            .all()
+        questions = self.question_service(self.session).list_by_public_form_id(
+            form_id=instance.public_form_id
         )
 
         return questions
