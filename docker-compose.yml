@@ -1,13 +1,13 @@
 version: '3.8'
 
 services:
-  postgres:
+  polyform-postgres:
+    container_name: polyform-postgres
     env_file:
       - .env
-    image: postgres:latest
+    image: postgres:16
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    container_name: polyform-postgres
     environment:
       POSTGRES_DB: '${DB_NAME}'
       POSTGRES_USER: '${DB_USER}'
@@ -22,30 +22,42 @@ services:
       timeout: 2s
       retries: 15
 
-#  polyform_server:
-#    build:
-#      context: .
-#      dockerfile: Dockerfile
-#    container_name: polyform-server
-#    env_file:
-#      - .env
-#    ports:
-#      - "8080:8080"
-#    depends_on:
-#      postgres:
-#        condition: service_healthy
-#    networks:
-#      - shared_network
+  polyform-server:
+    container_name: polyform-server
+    build:
+      context: ./server
+      dockerfile: ./Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      polyform-postgres:
+        condition: service_healthy
+    networks:
+      - shared_network
+
+  polyform-web:
+    container_name: polyform-web
+    build:
+      context: ./web
+      dockerfile: ./Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - polyform-server
+    networks:
+      - shared_network
 
 #  nginx:
 #    image: nginx:latest
-#    container_name: phys-tech-nginx
+#    container_name: nginx
 #    ports:
 #      - "80:80"
 #    volumes:
 #      - ./nginx.conf:/etc/nginx/nginx.conf:ro
 #    depends_on:
-#      - fastapi
+#      - polyform-server
 #    networks:
 #      - shared_network
 

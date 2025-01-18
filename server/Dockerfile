@@ -1,20 +1,19 @@
-FROM python:3.12
+FROM python:3.11.1-slim-bullseye
 
 WORKDIR /app
 
 # Copy requirements
 COPY pyproject.toml poetry.lock /app/
 
-# Install Poetry
-RUN pip install poetry
+# Install Specified Poetry Version
+RUN pip install poetry==1.7.1
 
-# Install dependencies
-RUN poetry config virtualenvs.create false && poetry install --no-dev
+RUN poetry config virtualenvs.create false
+RUN poetry install --no-interaction
 
 # Copy the rest of the application code
 COPY . /app
 
-# Expose port 8080 as required by App Platform
-EXPOSE 8080
+EXPOSE 8000
 
-CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--forwarded-allow-ips", "*", "--proxy-headers"]
+CMD ["python", "main.py"]
