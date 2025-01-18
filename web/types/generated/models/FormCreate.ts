@@ -7,7 +7,6 @@
  */
 export type FormCreate = {
   title: string;
-  description?: (string | null);
   slug?: (string | null);
 };
 

@@ -3,9 +3,7 @@
 import * as React from "react"
 import {
   ColumnDef,
-  ColumnFiltersState,
   SortingState,
-  VisibilityState,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
@@ -13,12 +11,10 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react"
+import {ArrowUpDown, CircleCheckBigIcon, MoreHorizontal} from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -42,32 +38,16 @@ import Link from "next/link";
 
 export const columns: ColumnDef<FormListRead>[] = [
   {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-  {
     accessorKey: "title",
     header: "Name",
     cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("title")}</div>
+      <div className="capitalize">
+        <Button variant="link">
+          <Link href={`/forms/${row.original.form_id}`}>
+            {row.getValue("title")}
+          </Link>
+        </Button>
+      </div>
     ),
   },
   {
@@ -94,6 +74,15 @@ export const columns: ColumnDef<FormListRead>[] = [
     },
   },
   {
+    accessorKey: "is_published_sharable",
+    header: () => <div className="text-right">Is Published</div>,
+    cell: ({ row }) => (
+      row.original.is_published_sharable
+        ? <CircleCheckBigIcon className="ml-auto size-4 fill-green-500" />
+        : null
+    ),
+  },
+  {
     accessorKey: "created_at",
     header: () => <div className="text-right">Created At</div>,
     cell: ({ row }) => {
@@ -116,7 +105,7 @@ export const columns: ColumnDef<FormListRead>[] = [
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
               <span className="sr-only">Open menu</span>
-              <MoreHorizontal className="h-4 w-4" />
+              <MoreHorizontal className="size-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -133,6 +122,7 @@ export const columns: ColumnDef<FormListRead>[] = [
             <DropdownMenuItem>
               Copy Public Link
             </DropdownMenuItem>
+
             <FormDeleteAlert form={form} />
           </DropdownMenuContent>
         </DropdownMenu>
@@ -143,17 +133,13 @@ export const columns: ColumnDef<FormListRead>[] = [
 
 export function FormsDataTable() {
   const [sorting, setSorting] = React.useState<SortingState>([])
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({})
-  const [rowSelection, setRowSelection] = React.useState({})
   const [pageIndex, setPageIndex] = React.useState(1)
-  const [pageSize, setPageSize] = React.useState(10)
   const [searchQuery, setSearchQuery] = React.useState("")
 
   // Use the forms hook with pagination and search
   const { data: formsPage, isLoading } = useForms({
     page: pageIndex,
-    size: pageSize,
+    size: 10,
     search: searchQuery,
     orderBy: sorting.length > 0 ? `${sorting[0].id}:${sorting[0].desc ? 'desc' : 'asc'}` : undefined,
   })
@@ -162,18 +148,12 @@ export function FormsDataTable() {
     data: formsPage?.items ?? [],
     columns,
     onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    onColumnVisibilityChange: setColumnVisibility,
-    onRowSelectionChange: setRowSelection,
     state: {
       sorting,
-      columnFilters,
-      columnVisibility,
-      rowSelection,
     },
     manualPagination: true,
     pageCount: formsPage?.pages ?? -1,
@@ -183,35 +163,11 @@ export function FormsDataTable() {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter forms..."
+          placeholder="Filter forms by title and slug"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           className="max-w-sm"
         />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
-              Columns <ChevronDown className="ml-2 h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {table
-              .getAllColumns()
-              .filter((column) => column.getCanHide())
-              .map((column) => {
-                return (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) => column.toggleVisibility(!!value)}
-                  >
-                    {column.id}
-                  </DropdownMenuCheckboxItem>
-                )
-              })}
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
       <div className="rounded-md border">
         <Table>

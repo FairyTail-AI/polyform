@@ -1,5 +1,5 @@
-import {QuestionRead} from "@/types/generated";
-import {useParams, useSearchParams} from "next/navigation";
+import {PublicFormQuestionRead} from "@/types/generated";
+import {useSearchParams} from "next/navigation";
 import FormQuestionDetailHeader from "@/components/pages/form-question-detail/form-question-detail-header";
 import FormQuestionDetailTitle from "@/components/pages/form-question-detail/form-question-detail-title";
 import {
@@ -13,7 +13,7 @@ import * as React from "react";
 import {useMemo} from "react";
 
 interface PublishedFormQuestionsProps {
-  formQuestionsData: QuestionRead[]
+  formQuestionsData: PublicFormQuestionRead[]
 }
 
 export default function PublishedFormQuestions({formQuestionsData}: PublishedFormQuestionsProps) {
@@ -22,7 +22,7 @@ export default function PublishedFormQuestions({formQuestionsData}: PublishedFor
 
   const activeQuestionData = useMemo(() => {
     if (activeQuestionId) {
-      return formQuestionsData.find(q => q.question_id === activeQuestionId)
+      return formQuestionsData.find(q => q.public_form_question_id === activeQuestionId)
     }
 
     return formQuestionsData[0]

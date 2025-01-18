@@ -3,7 +3,7 @@ import {SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem} fr
 import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/ui/collapsible";
 import {ChevronRightIcon} from "@radix-ui/react-icons";
 import {Label} from "@/components/ui/label";
-import {QuestionUpdate} from "@/types/generated";
+import {FormQuestionUpdate} from "@/types/generated";
 import {Input} from "@/components/ui/input";
 import {UseFormReturnType} from "@mantine/form";
 import {Button} from "@/components/ui/button";
@@ -11,14 +11,14 @@ import {Plus, Trash2Icon} from "lucide-react";
 import { v4 as uuidv4 } from 'uuid';
 
 interface CollapseQuestionOptionsUpdateProps {
-  form: UseFormReturnType<QuestionUpdate>;
+  form: UseFormReturnType<FormQuestionUpdate>;
 }
 
 export function CollapseQuestionOptionsUpdate({form}: CollapseQuestionOptionsUpdateProps) {
 
   const handleAddOption = () => {
     form.insertListItem('options', {
-      option_id: uuidv4(),
+      form_question_option_id: uuidv4(),
       label: 'New option',
       imgUrl: null,
       order: 1

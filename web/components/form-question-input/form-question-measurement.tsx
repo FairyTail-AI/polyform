@@ -1,12 +1,12 @@
 import {cn} from "@/lib/utils";
 import {Input} from "@/components/ui/input";
 import * as React from "react";
-import {QuestionRead} from "@/types/generated";
+import {FormQuestionRead} from "@/types/generated";
 import {Card, CardContent} from "@/components/ui/card";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 
 interface FormQuestionMeasurementProps {
-  question: QuestionRead;
+  question: FormQuestionRead;
 }
 
 export default function FormQuestionMeasurement({

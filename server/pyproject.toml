@@ -42,7 +42,7 @@ exclude = '''
         | buck-out
         | build
         | dist
-        | migrations/versions
+        | app/models/versions
     )/
 '''
 
@@ -51,7 +51,7 @@ profile = "black"
 known_third_party = ["fastapi"]
 known_first_party = ["your_project_name"]
 line_length = 79
-skip = ["migrations/versions"]
+skip = ["app/models/versions", "app/models/models/__init__.py"]
 
 #[tool.flake8]
 #max-line-length = 79

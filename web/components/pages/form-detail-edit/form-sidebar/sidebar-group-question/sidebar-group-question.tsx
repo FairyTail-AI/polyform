@@ -1,37 +1,39 @@
+import * as React from "react";
 import {SidebarGroup, SidebarSeparator} from "@/components/ui/sidebar";
 import {
   CollapseQuestionGeneralUpdate
 } from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-general-update";
-import * as React from "react";
-import {OptionUpdate, QuestionRead, QuestionType, QuestionUpdate} from "@/types/generated";
+import {
+  CollapseQuestionOptionsUpdate
+} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-options-update";
+import {FormQuestionUpdate, FormQuestionOptionUpdate, FormQuestionRead, QuestionType} from "@/types/generated";
 import {useUpdateQuestion} from "@/hooks/question/use-update-question";
 import {useForm} from "@mantine/form";
 import {isEqual} from "lodash";
 import {useDebouncedCallback} from "@mantine/hooks";
 import {toast} from "sonner";
-import {
-  CollapseQuestionOptionsUpdate
-} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-options-update";
 
-interface FormValues extends QuestionUpdate {
+interface FormValues extends FormQuestionUpdate {
   type: QuestionType;
-  title: string;
+  title?: (string | null);
   placeholder?: (string | null);
   help_text?: (string | null);
-  order: number;
   is_required?: (boolean | null);
   settings?: Record<string, string>;
-  options?: (Array<OptionUpdate> | null);
+  order: number;
+  form_question_id: string;
+  options?: (Array<FormQuestionOptionUpdate> | null);
 }
 
 interface SidebarGroupQuestionProps {
-  focusedQuestion: QuestionRead;
+  focusedQuestion: FormQuestionRead;
 }
 
 export function SidebarGroupQuestion({focusedQuestion}: SidebarGroupQuestionProps) {
-  const updateQuestionMutation = useUpdateQuestion(focusedQuestion.question_id)
+  const updateQuestionMutation = useUpdateQuestion(focusedQuestion.form_question_id)
 
   const initialValues: FormValues = {
+    form_question_id: focusedQuestion.form_question_id,
     type: focusedQuestion.type,
     title: focusedQuestion.title,
     placeholder: focusedQuestion.placeholder,
@@ -86,7 +88,7 @@ export function SidebarGroupQuestion({focusedQuestion}: SidebarGroupQuestionProp
 
       {/*<SidebarGroup  className="py-0">*/}
       {/*  <CollapseQuestionUpdate*/}
-      {/*    key={focusedQuestion.question_id}*/}
+      {/*    key={focusedQuestion.form_question_id}*/}
       {/*    questionData={focusedQuestion}*/}
       {/*  />*/}
       {/*</SidebarGroup>*/}

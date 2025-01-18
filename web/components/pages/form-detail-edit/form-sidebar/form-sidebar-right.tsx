@@ -31,7 +31,7 @@ export function FormSidebarRight({
       <SidebarContent>
         {focusedQuestion && (
           <SidebarGroupQuestion
-            key={focusedQuestion.question_id}
+            key={focusedQuestion.form_question_id}
             focusedQuestion={focusedQuestion}
           />
         )}

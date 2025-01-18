@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from "@/components/ui/dialog";
-import {Loader2, Plus} from "lucide-react";
+import {Plus} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {useParams} from "next/navigation";
 import {toast} from "sonner";
@@ -82,8 +82,7 @@ export default function DialogFormCreateQuestionButton() {
   return (
     <Dialog open={isOpen} onOpenChange={toggle}>
       <DialogTrigger asChild>
-        <Button className="w-full" disabled={isFormLoading}>
-          {isFormLoading && <Loader2 className="animate-spin"/>}
+        <Button className="w-full" loading={isFormLoading}>
           <Plus/>
           Add Question
         </Button>
@@ -112,11 +111,8 @@ export default function DialogFormCreateQuestionButton() {
           <Button
             type="button"
             variant="secondary"
-            disabled={isFormLoading}
+            loading={isFormLoading}
           >
-            {isFormLoading && (
-              <Loader2 className="animate-spin"/>
-            )}
             Close
           </Button>
         </DialogFooter>

@@ -1,13 +1,14 @@
-import {QuestionRead} from "@/types/generated";
+import {PublicFormQuestionRead, QuestionType} from "@/types/generated";
 import {cn} from "@/lib/utils";
 import * as React from "react";
 
 interface FormQuestionDetailTitleProps {
-  question: QuestionRead;
+  question: PublicFormQuestionRead;
 }
 
 export default function FormQuestionDetailTitle({ question }: FormQuestionDetailTitleProps) {
-  const isHelpTextVisible = ["select"].includes(question.type)
+  const helpTextVisibleArray: Array<QuestionType> = ["select", "multi_select"];
+  const isHelpTextVisible = helpTextVisibleArray.includes(question.type);
 
   return (
     <div>

@@ -1,7 +1,6 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
-import CompanyLogoMock from "@/components/mocks/CompanyLogoMock";
-import CompanyLogoMock2 from "@/components/mocks/CompanyLogoMock2";
+import PolyformLogo from "@/components/logos/polyform-logo";
 
 export default function FormQuestionDetailHeader() {
   const isLogoCentered = false
@@ -22,8 +21,7 @@ export default function FormQuestionDetailHeader() {
             isLogoCentered && "mx-auto"
           )}
         >
-          <CompanyLogoMock />
-          {/*<CompanyLogoMock2 />*/}
+          <PolyformLogo />
         </div>
 
       </div>

@@ -7,7 +7,6 @@
  */
 export type FormRead = {
   title: string;
-  description?: (string | null);
   slug?: (string | null);
   form_id: string;
   created_by_id: string;

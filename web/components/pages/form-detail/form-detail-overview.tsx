@@ -16,7 +16,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import {useFormSubmissionsCount} from "@/hooks/form/use-form-submissions-count";
+import {useFormSubmissionsCount} from "@/hooks/form-submission/use-form-submissions-count";
+import {Skeleton} from "@/components/ui/skeleton";
 
 export const description = "An interactive bar chart"
 
@@ -32,11 +33,11 @@ const chartConfig = {
 } satisfies ChartConfig
 
 interface FormDetailOverviewProps {
-  formId: string
+  formId: string | null;
 }
 
 export default function FormDetailOverview({ formId }: FormDetailOverviewProps) {
-  const {data, isLoading} = useFormSubmissionsCount({
+  const {data, isLoading, isSuccess} = useFormSubmissionsCount({
     formId,
   })
 
@@ -66,7 +67,7 @@ export default function FormDetailOverview({ formId }: FormDetailOverviewProps) 
                   {chartConfig[chart].label}
                 </span>
                 <span className="text-lg font-bold leading-none sm:text-3xl">
-                  {key === "count" && data?.total}
+                  {key === "count" && (data?.total || 0)}
                 </span>
               </button>
             )
@@ -74,51 +75,63 @@ export default function FormDetailOverview({ formId }: FormDetailOverviewProps) 
         </div>
       </CardHeader>
       <CardContent className="px-2 sm:p-6">
-        <ChartContainer
-          config={chartConfig}
-          className="aspect-auto h-[250px] w-full"
-        >
-          <BarChart
-            accessibilityLayer
-            data={data?.items || []}
-            margin={{
-              left: 12,
-              right: 12,
-            }}
+        {!formId && (
+          <p className="my-8 text-center font-medium tracking-tight">
+            Your form is not published. Publish your form to see analytics.
+          </p>
+        )}
+
+        {formId && isLoading && (
+          <Skeleton className="h-[250px] rounded-sm" />
+        )}
+
+        {formId && isSuccess && (
+          <ChartContainer
+            config={chartConfig}
+            className="aspect-auto h-[250px] w-full"
           >
-            <CartesianGrid vertical={false}/>
-            <XAxis
-              dataKey="date"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              minTickGap={32}
-              tickFormatter={(value) => {
-                const date = new Date(value)
-                return date.toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })
+            <BarChart
+              accessibilityLayer
+              data={data?.items || []}
+              margin={{
+                left: 12,
+                right: 12,
               }}
-            />
-            <ChartTooltip
-              content={
-                <ChartTooltipContent
-                  className="w-[150px]"
-                  nameKey="count"
-                  labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })
-                  }}
-                />
-              }
-            />
-            <Bar dataKey={activeChart} fill={`var(--color-${activeChart})`} />
-          </BarChart>
-        </ChartContainer>
+            >
+              <CartesianGrid vertical={false}/>
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                minTickGap={32}
+                tickFormatter={(value) => {
+                  const date = new Date(value)
+                  return date.toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })
+                }}
+              />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    className="w-[150px]"
+                    nameKey="count"
+                    labelFormatter={(value) => {
+                      return new Date(value).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })
+                    }}
+                  />
+                }
+              />
+              <Bar dataKey={activeChart} fill={`var(--color-${activeChart})`} />
+            </BarChart>
+          </ChartContainer>
+        )}
       </CardContent>
     </Card>
   )
