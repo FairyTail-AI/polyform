@@ -1,6 +1,6 @@
 from calendar import monthrange
 from datetime import date, datetime
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, List
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -34,12 +34,20 @@ class FormSubmissionService:
         self.session = session
         self.form_service = FormService(session)
 
-    def create_response(
+    def create(
         self, slug: str, answers: Dict[str, Any]
     ) -> FormSubmission:
         """Create a form submission for a public form"""
-        # Retrieve the public form
+        # Retrieve the public form with ordered questions
         public_form = self.form_service.public_retrieve_by_slug(slug)
+
+        # Get ordered questions
+        ordered_questions = (
+            self.session.query(PublicFormQuestion)
+            .filter(PublicFormQuestion.form_id == public_form.public_form_id)
+            .order_by(PublicFormQuestion.order)
+            .all()
+        )
 
         # Create form submission
         submission = FormSubmission(
@@ -49,8 +57,8 @@ class FormSubmissionService:
         self.session.add(submission)
         self.session.flush()
 
-        # Process answers
-        self._process_answers(submission, public_form, answers)
+        # Process answers in order
+        self._process_answers(submission, ordered_questions, answers)
 
         # Mark submission as completed
         submission.created_at = datetime.utcnow()
@@ -62,11 +70,11 @@ class FormSubmissionService:
     def _process_answers(
         self,
         submission: FormSubmission,
-        public_form: PublicForm,
+        ordered_questions: List[PublicFormQuestion],
         answers: Dict[str, Any],
     ) -> None:
         """Process and validate answers for a form submission"""
-        for question in public_form.questions:
+        for question in ordered_questions:
             question_id = str(question.public_form_question_id)
 
             # Check required questions
@@ -79,6 +87,16 @@ class FormSubmissionService:
 
             answer_value = answers[question_id]
 
+            # Validate answer value is not empty
+            if answer_value is None or (
+                isinstance(answer_value, str) and not answer_value.strip()
+            ):
+                if question.is_required:
+                    raise FormValidationError(
+                        f"Required question: '{question.title}' cannot be empty"
+                    )
+                continue
+
             # Create answer
             answer = FormSubmissionAnswer(
                 form_submission_id=submission.form_submission_id,
@@ -88,6 +106,14 @@ class FormSubmissionService:
 
             # Handle different question types
             if question.type in [QuestionType.TEXT, QuestionType.NUMBER]:
+                # For NUMBER type, validate it's actually a number
+                if question.type == QuestionType.NUMBER:
+                    try:
+                        float(str(answer_value))
+                    except (ValueError, TypeError):
+                        raise FormValidationError(
+                            f"Question '{question.title}' requires a numeric value"
+                        )
                 answer.text_value = str(answer_value)
             elif question.type in [
                 QuestionType.SELECT,
@@ -102,9 +128,19 @@ class FormSubmissionService:
         answer_value: Any,
     ) -> None:
         """Process SELECT and MULTI_SELECT type answers"""
-        selected_values = (
-            answer_value if isinstance(answer_value, list) else [answer_value]
-        )
+        # Ensure answer_value is a list for MULTI_SELECT or single value for SELECT
+        if question.type == QuestionType.MULTI_SELECT:
+            if not isinstance(answer_value, list):
+                raise FormValidationError(
+                    f"Question '{question.title}' requires multiple selections"
+                )
+            selected_values = answer_value
+        else:  # SELECT
+            if isinstance(answer_value, list):
+                raise FormValidationError(
+                    f"Question '{question.title}' requires a single selection"
+                )
+            selected_values = [answer_value]
 
         # Validate selected options
         options = (
@@ -120,7 +156,9 @@ class FormSubmissionService:
         )
 
         if len(options) != len(selected_values):
-            raise FormValidationError("Invalid options selected")
+            raise FormValidationError(
+                f"Invalid options selected for question: '{question.title}'"
+            )
 
         answer.selected_options = options
 

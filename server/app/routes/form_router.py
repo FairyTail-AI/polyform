@@ -32,7 +32,7 @@ from database import get_session
 
 form_router = APIRouter()
 form_service = FormService
-form_response_service = FormSubmissionService
+form_submission_service = FormSubmissionService
 
 
 @form_router.get(
@@ -158,7 +158,7 @@ async def create_form_submission(
     session: Session = Depends(get_session),
 ):
     """Submit a form response"""
-    return form_response_service(session).create_response(
+    return form_submission_service(session).create(
         form_slug, response_data
     )
 
@@ -175,7 +175,7 @@ async def paginated_list_form_submissions(
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ) -> Page[FormSubmissionListRead]:
-    return form_response_service(session).paginated_list(
+    return form_submission_service(session).paginated_list(
         form_id,
         form_submission_filter,
         current_user,
@@ -193,7 +193,7 @@ async def list_form_submissions_count(
     current_user: User = Depends(current_active_user),
     session: Session = Depends(get_session),
 ) -> FormSubmissionsCount:
-    return form_response_service(session).list_submissions_count(
+    return form_submission_service(session).list_submissions_count(
         form_id=form_id,
         year=year,
         month=month,

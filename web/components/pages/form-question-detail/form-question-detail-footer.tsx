@@ -2,7 +2,7 @@ import {cn} from "@/lib/utils";
 import * as React from "react";
 import {PublicFormQuestionRead} from "@/types/generated";
 import {useParams, useRouter} from "next/navigation";
-import {useFormSubmit} from "@/hooks/form/use-form-submit";
+import {useCreateFormSubmission} from "@/hooks/form-submission/use-create-form-submission";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
 import {toast} from "sonner";
@@ -23,7 +23,7 @@ export default function FormQuestionDetailFooter({
 
   const formSlug = params.formSlug as string;
 
-  const formSubmitMutation = useFormSubmit(formSlug)
+  const formSubmitMutation = useCreateFormSubmission(formSlug)
 
   const formDataKey = getFormDataKey(question.form_id);
 
@@ -73,6 +73,8 @@ export default function FormQuestionDetailFooter({
             "text-black px-12 py-4 rounded-full tracking-widest uppercase font-bold bg-transparent",
             "hover:bg-[#616467] hover:text-white",
             "dark:text-neutral-200 transition duration-200",
+            "disabled:pointer-events-none disabled:opacity-50",
+            "flex gap-2"
           )}
           onClick={handleSubmit}
           disabled={readonly || formSubmitMutation.isPending}

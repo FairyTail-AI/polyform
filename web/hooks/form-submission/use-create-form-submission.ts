@@ -4,10 +4,10 @@ import { axiosInstance } from '@/lib/axios-instance';
 import {AxiosError} from "axios";
 import {FormDataType} from "@/lib/form-data-helper";
 
-export const useFormSubmit = (formSlug: string) => {
+export const useCreateFormSubmission = (formSlug: string) => {
 
   return useMutation<FormQuestionRead, AxiosError<ErrorModel>, FormDataType>({
-    mutationFn: (data) => axiosInstance.post(`/forms/${formSlug}/submission`, data),
+    mutationFn: (data) => axiosInstance.post(`/forms/${formSlug}/submissions`, data),
     onSuccess: () => {},
   });
 };
