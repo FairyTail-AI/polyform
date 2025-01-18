@@ -148,40 +148,6 @@ async def create_form_question(
     )
 
 
-@form_router.post(
-    "/{form_slug}/submissions",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-async def create_form_submission(
-    form_slug: str,
-    response_data: Dict[str, Any],
-    session: Session = Depends(get_session),
-):
-    """Submit a form response"""
-    return form_submission_service(session).create(
-        form_slug, response_data
-    )
-
-
-@form_router.get(
-    "/{form_id}/submissions",
-    response_model=Page[FormSubmissionListRead],
-)
-async def paginated_list_form_submissions(
-    form_id: UUID4,
-    form_submission_filter: FormSubmissionFilter = FilterDepends(
-        FormSubmissionFilter
-    ),
-    current_user: User = Depends(current_active_user),
-    session: Session = Depends(get_session),
-) -> Page[FormSubmissionListRead]:
-    return form_submission_service(session).paginated_list(
-        form_id,
-        form_submission_filter,
-        current_user,
-    )
-
-
 @form_router.get(
     "/{form_id}/submissions/count",
     response_model=FormSubmissionsCount,

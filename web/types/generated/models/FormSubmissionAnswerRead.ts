@@ -9,7 +9,6 @@ import type { PublicFormQuestionOptionRead } from './PublicFormQuestionOptionRea
 export type FormSubmissionAnswerRead = {
   form_submission_answer_id: string;
   text_value?: (string | null);
-  form_submission_id: string;
   question_id: string;
   selected_options?: Array<PublicFormQuestionOptionRead>;
 };

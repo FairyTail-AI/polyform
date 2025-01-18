@@ -4,25 +4,25 @@ import {AxiosError} from "axios";
 import {axiosInstance} from "@/lib/axios-instance";
 
 interface UseFormSubmissionsParams {
-  formId: string | null;
+  publicFormId: string | null;
   page?: number;
   size?: number;
   orderBy?: string;
 }
 
 export const useFormSubmissions = ({
-  formId,
+  publicFormId,
   page = 1,
   size = 10,
   orderBy,
 }: UseFormSubmissionsParams) => {
   const queryFn = (): Promise<Page_FormSubmissionListRead_> => {
-    return axiosInstance.get(`/forms/${formId}/submissions`)
+    return axiosInstance.get(`/form-submissions/${publicFormId}`)
   }
 
   return useQuery<Page_FormSubmissionListRead_, AxiosError<ErrorModel>>({
-    queryKey: ['formSubmissions', formId, page, size, orderBy],
+    queryKey: ['formSubmissions', publicFormId, page, size, orderBy],
     queryFn,
-    enabled: !!formId,
+    enabled: !!publicFormId,
   });
 };

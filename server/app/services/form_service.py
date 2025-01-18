@@ -1,4 +1,4 @@
-from typing import List, Type, Optional
+from typing import List, Optional, Type
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page

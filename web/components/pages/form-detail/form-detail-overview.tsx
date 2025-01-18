@@ -16,7 +16,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import {useFormSubmissionsCount} from "@/hooks/form/use-form-submissions-count";
+import {useFormSubmissionsCount} from "@/hooks/form-submission/use-form-submissions-count";
 import {Skeleton} from "@/components/ui/skeleton";
 
 export const description = "An interactive bar chart"

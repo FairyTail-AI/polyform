@@ -28,6 +28,7 @@ export type { Links } from './models/Links';
 export type { OAuth2AuthorizeResponse } from './models/OAuth2AuthorizeResponse';
 export type { Page_FormListRead_ } from './models/Page_FormListRead_';
 export type { Page_FormSubmissionListRead_ } from './models/Page_FormSubmissionListRead_';
+export type { PublicFormDetailRead } from './models/PublicFormDetailRead';
 export type { PublicFormQuestionOptionRead } from './models/PublicFormQuestionOptionRead';
 export type { PublicFormQuestionRead } from './models/PublicFormQuestionRead';
 export type { QuestionType } from './models/QuestionType';

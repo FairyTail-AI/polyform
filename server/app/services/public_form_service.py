@@ -1,7 +1,9 @@
 from typing import List, Type
 
-from sqlalchemy.orm import Session
+from pydantic import UUID4
+from sqlalchemy.orm import Session, joinedload
 
+from app.exceptions import FormNotFoundException
 from app.models import (
     Form,
     FormQuestion,
@@ -10,11 +12,36 @@ from app.models import (
     PublicFormQuestion,
     PublicFormQuestionOption,
 )
+from app.services import QuestionService
 
 
 class PublicFormService:
     def __init__(self, session: Session) -> None:
         self.session = session
+        self.model = PublicForm
+        self.question_service = QuestionService
+
+    def retrieve(self, pk: UUID4) -> Type[PublicForm]:
+        """Get form by ID with all relationships loaded"""
+        instance = (
+            self.session.query(self.model)
+            .options(joinedload(PublicForm.questions))
+            .filter(self.model.public_form_id == pk)
+            .first()
+        )
+
+        if instance is None:
+            raise FormNotFoundException()
+
+        return instance
+
+    def list_questions_by_pk(self, pk: UUID4) -> List[Type[FormQuestion]]:
+        """Get list of questions for a public form by ID"""
+        questions = self.question_service(self.session).list_by_public_form_id(
+            pk
+        )
+
+        return questions
 
     def sync_form(self, draft_form: Type[Form]) -> PublicForm:
         """Synchronize draft form with its public version"""

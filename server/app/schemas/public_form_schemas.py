@@ -1,30 +1,13 @@
-from typing import Dict, List, Optional
-
-from pydantic import UUID4, BaseModel, ConfigDict, Field
-
-from app.models import QuestionType
-
-from .public_form_question_option_schemas import PublicFormQuestionOptionRead
+from pydantic import UUID4, BaseModel, ConfigDict
 
 
-class PublicFormQuestionBase(BaseModel):
-    """Base Question schema with common attributes"""
-
-    type: QuestionType
+class PublicFormBase(BaseModel):
     title: str
-    placeholder: Optional[str] = None
-    help_text: Optional[str] = None
-    is_required: bool = True
-    settings: Dict[str, str] = Field(default_factory=dict)
-    order: int
+    slug: str
 
 
-class PublicFormQuestionRead(PublicFormQuestionBase):
-    """Schema for reading public question data"""
+class PublicFormDetailRead(PublicFormBase):
+    public_form_id: UUID4
 
-    public_form_question_id: UUID4
-    form_id: UUID4  # References PublicForm
-    options: Optional[List[PublicFormQuestionOptionRead]] = None
-    next_question_id: Optional[UUID4] = None
-
+    # questions
     model_config = ConfigDict(from_attributes=True)

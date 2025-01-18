@@ -21,9 +21,7 @@ class FormSubmissionFilter(Filter):
 
 
 class FormSubmissionListRead(BaseModel):
-    """Schema for form response list items"""
-
-    form_response_id: UUID4
+    form_submission_id: UUID4
     started_at: datetime
     created_at: Optional[datetime]
     answers: List[FormSubmissionAnswerRead] = []

@@ -7,7 +7,12 @@ from app.dependencies.user import (
     fastapi_users,
     google_oauth_client,
 )
-from app.routes import form_router, question_router
+from app.routes import (
+    form_router,
+    form_submission_router,
+    public_form_router,
+    question_router,
+)
 from app.schemas import UserCreate, UserRead, UserUpdate
 from config import (
     AUTH_SECRET_KEY,
@@ -16,7 +21,7 @@ from config import (
     GOOGLE_OAUTH_REDIRECT_URL,
 )
 
-app_configs = {"title": "EazyForm API"}
+app_configs = {"title": "PolyForm API"}
 
 if ENVIRONMENT == "production":
     app_configs["openapi_url"] = None
@@ -79,7 +84,17 @@ app.include_router(
     tags=["auth"],
 )
 
-app.include_router(form_router, prefix=f"{API_PREFIX}/forms", tags=["form"])
+app.include_router(form_router, prefix=f"{API_PREFIX}/forms", tags=["Forms"])
 app.include_router(
-    question_router, prefix=f"{API_PREFIX}/questions", tags=["question"]
+    question_router, prefix=f"{API_PREFIX}/questions", tags=["FormQuestions"]
+)
+app.include_router(
+    public_form_router,
+    prefix=f"{API_PREFIX}/public-forms",
+    tags=["PublicForms"],
+)
+app.include_router(
+    form_submission_router,
+    prefix=f"{API_PREFIX}/form-submissions",
+    tags=["FormSubmissions"],
 )

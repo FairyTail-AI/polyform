@@ -5,7 +5,7 @@
 import type { PublicFormQuestionOptionRead } from './PublicFormQuestionOptionRead';
 import type { QuestionType } from './QuestionType';
 /**
- * Schema for reading public question data
+ * Schema for reading PublicQuestion data
  */
 export type PublicFormQuestionRead = {
   type: QuestionType;

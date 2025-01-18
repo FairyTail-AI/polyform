@@ -1,6 +1,6 @@
 from calendar import monthrange
 from datetime import date, datetime
-from typing import Any, Dict, Optional, List
+from typing import Any, Dict, List, Optional
 
 from fastapi_pagination.ext.sqlalchemy import paginate
 from fastapi_pagination.links import Page
@@ -28,15 +28,14 @@ from app.schemas import (
 
 class FormSubmissionService:
     def __init__(self, session: Session) -> None:
-        from app.services import FormService
+        from app.services import FormService, PublicFormService
 
         self.model = FormSubmission
         self.session = session
         self.form_service = FormService(session)
+        self.public_form_service = PublicFormService(session)
 
-    def create(
-        self, slug: str, answers: Dict[str, Any]
-    ) -> FormSubmission:
+    def create(self, slug: str, answers: Dict[str, Any]) -> FormSubmission:
         """Create a form submission for a public form"""
         # Retrieve the public form with ordered questions
         public_form = self.form_service.public_retrieve_by_slug(slug)
@@ -164,15 +163,15 @@ class FormSubmissionService:
 
     def paginated_list(
         self,
-        form_id: UUID4,
+        public_form_id: UUID4,
         form_submission_filter: FormSubmissionFilter,
         current_user: User,
     ) -> Page[FormSubmissionListRead]:
         """Get paginated list of form submissions"""
         # Verify user has access to the form
-        form = self.form_service.retrieve(form_id, current_user)
+        public_form = self.public_form_service.retrieve(public_form_id)
 
-        if not form.public_form:
+        if not public_form:
             raise FormNotFoundException("No published form found")
 
         query = (
@@ -185,9 +184,7 @@ class FormSubmissionService:
                     FormSubmissionAnswer.question
                 ),
             )
-            .filter(
-                self.model.public_form_id == form.public_form.public_form_id
-            )
+            .filter(self.model.public_form_id == public_form.public_form_id)
         )
 
         # Apply filters and sorting

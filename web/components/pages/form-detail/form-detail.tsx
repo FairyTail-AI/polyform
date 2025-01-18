@@ -144,10 +144,10 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
               </TabsTrigger>
             </TabsList>
             <TabsContent value="overview">
-              <FormDetailOverview formId={formData.published_form_id}/>
+              <FormDetailOverview formId={formData.public_form_id}/>
             </TabsContent>
             <TabsContent value="submissions">
-              <FormDetailSubmissions formId={formData.published_form_id}/>
+              <FormDetailSubmissions publicFormId={formData.public_form_id}/>
             </TabsContent>
             <TabsContent value="settings">Change your password here.</TabsContent>
           </Tabs>

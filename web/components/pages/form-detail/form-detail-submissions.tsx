@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import {
   ColumnDef,
@@ -18,37 +16,37 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { useFormSubmissions } from "@/hooks/form/use-form-submissions"
-import { useFormQuestions } from "@/hooks/form/use-form-questions"
-import { FormResponseListRead, AnswerRead } from "@/types/generated"
-import dayjs from "@/lib/dayjs";
-import {cn} from "@/lib/utils";
+import { useFormSubmissions } from "@/hooks/form-submission/use-form-submissions"
+import { usePublicFormQuestions } from "@/hooks/public-form/use-public-form-questions"
+import { FormSubmissionListRead, FormSubmissionAnswerRead } from "@/types/generated"
+import dayjs from "@/lib/dayjs"
+import { cn } from "@/lib/utils"
 
 interface FormDetailSubmissionsProps {
-  formId: string | null;
+  publicFormId: string | null
 }
 
 // Helper function to get answer for a question
-const getAnswerForQuestion = (answers: AnswerRead[] | undefined, questionId: string): AnswerRead | undefined => {
+const getAnswerForQuestion = (answers: FormSubmissionAnswerRead[] | undefined, questionId: string): FormSubmissionAnswerRead | undefined => {
   return answers?.find(answer => answer.question_id === questionId)
 }
 
-export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
+export function FormDetailSubmissions({ publicFormId }: FormDetailSubmissionsProps) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [pageIndex, setPageIndex] = React.useState(1)
 
-  const { data: questions, isLoading: isQuestionsLoading } = useFormQuestions(formId)
+  const { data: questions, isLoading: isQuestionsLoading } = usePublicFormQuestions(publicFormId)
   const { data: submissionsPage, isLoading: isSubmissionsLoading } = useFormSubmissions({
-    formId,
+    publicFormId: publicFormId,
     page: pageIndex,
     size: 10,
   })
 
   // Generate columns based on questions
-  const columns = React.useMemo<ColumnDef<FormResponseListRead>[]>(() => {
+  const columns = React.useMemo<ColumnDef<FormSubmissionListRead>[]>(() => {
     if (!questions) return []
 
-    const baseColumns: ColumnDef<FormResponseListRead>[] = [
+    const baseColumns: ColumnDef<FormSubmissionListRead>[] = [
       {
         id: "submitted_at",
         header: "Submitted At",
@@ -63,8 +61,8 @@ export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
       },
     ]
 
-    const questionColumns: ColumnDef<FormResponseListRead>[] = questions.map((question) => ({
-      id: question.question_id,
+    const questionColumns: ColumnDef<FormSubmissionListRead>[] = questions.map((question) => ({
+      id: question.public_form_question_id,
       header: () => (
         <div className="font-medium">
           {question.title}
@@ -72,7 +70,7 @@ export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
         </div>
       ),
       cell: ({ row }) => {
-        const answer = getAnswerForQuestion(row.original.answers, question.question_id)
+        const answer = getAnswerForQuestion(row.original.answers, question.public_form_question_id)
 
         if (!answer) return <div className="text-muted-foreground">-</div>
 
@@ -129,7 +127,7 @@ export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
             ))}
           </TableHeader>
 
-          <TableBody className="">
+          <TableBody>
             {isLoading ? (
               <TableRow>
                 <TableCell
@@ -193,5 +191,5 @@ export function FormDetailSubmissions({ formId }: FormDetailSubmissionsProps) {
         </div>
       </div>
     </div>
-  );
+  )
 }

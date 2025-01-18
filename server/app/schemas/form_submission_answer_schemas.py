@@ -15,7 +15,7 @@ class FormSubmissionAnswerRead(FormSubmissionAnswerBase):
     """Schema for reading form answer data"""
 
     text_value: Optional[str] = None
-    form_submission_id: UUID4
+    form_submission_answer_id: UUID4
     question_id: UUID4  # References PublicFormQuestion
     selected_options: List[PublicFormQuestionOptionRead] = []
 
