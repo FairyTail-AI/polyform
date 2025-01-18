@@ -10,5 +10,6 @@ export type PublicFormQuestionOptionRead = {
   image_url?: (string | null);
   order: number;
   public_form_question_option_id: string;
+  option_id: string;
 };
 

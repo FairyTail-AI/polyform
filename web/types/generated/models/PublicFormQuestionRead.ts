@@ -16,6 +16,7 @@ export type PublicFormQuestionRead = {
   settings?: Record<string, string>;
   order: number;
   public_form_question_id: string;
+  question_id: string;
   form_id: string;
   options?: (Array<PublicFormQuestionOptionRead> | null);
   next_question_id?: (string | null);
