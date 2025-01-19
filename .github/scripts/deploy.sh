@@ -3,8 +3,11 @@
 # Exit on any error
 set -e
 
-# Create application directory
+# Create application directory if it doesn't exist
 mkdir -p ~/polyform
+
+# Create .env file from the environment variable passed from GitHub Actions
+echo "${ENV_FILE}" > ~/polyform/.env
 
 # Create docker-compose.yml using your existing template
 cat > ~/polyform/docker-compose.yml << 'EOL'
@@ -35,7 +38,7 @@ services:
     env_file:
       - .env
     container_name: polyform-server
-    image: ${DOCKERHUB_USERNAME}/polyform-server:${GITHUB_SHA}  # Use image instead of build
+    image: ${DOCKERHUB_USERNAME}/polyform-server:${GITHUB_SHA}
     ports:
       - "8000:8000"
     depends_on:
@@ -48,7 +51,7 @@ services:
     env_file:
       - .env
     container_name: polyform-web
-    image: ${DOCKERHUB_USERNAME}/polyform-web:${GITHUB_SHA}  # Use image instead of build
+    image: ${DOCKERHUB_USERNAME}/polyform-web:${GITHUB_SHA}
     ports:
       - "3000:3000"
     depends_on:
