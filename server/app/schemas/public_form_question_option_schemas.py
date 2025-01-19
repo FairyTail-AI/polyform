@@ -15,5 +15,6 @@ class PublicFormQuestionOptionRead(PublicFormOptionBase):
     """Schema for reading public form option data"""
 
     public_form_question_option_id: UUID4
+    option_id: UUID4
 
     model_config = ConfigDict(from_attributes=True)

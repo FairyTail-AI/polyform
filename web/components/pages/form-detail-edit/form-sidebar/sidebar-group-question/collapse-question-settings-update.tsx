@@ -4,7 +4,7 @@ import {Collapsible, CollapsibleContent, CollapsibleTrigger} from "@/components/
 import {ChevronRightIcon} from "@radix-ui/react-icons";
 import {Label} from "@/components/ui/label";
 import {SelectQuestionType} from "@/components/autocomplete/question-type-select";
-import {QuestionType, QuestionUpdate} from "@/types/generated";
+import {QuestionType, FormQuestionUpdate} from "@/types/generated";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
 import {Checkbox} from "@/components/ui/checkbox";
@@ -12,7 +12,7 @@ import {UseFormReturnType} from "@mantine/form";
 
 
 interface CollapseQuestionSettingsUpdateProps {
-  form: UseFormReturnType<QuestionUpdate>;
+  form: UseFormReturnType<FormQuestionUpdate>;
 }
 
 export function CollapseQuestionSettingsUpdate({form}: CollapseQuestionSettingsUpdateProps) {

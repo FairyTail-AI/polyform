@@ -1,14 +1,14 @@
 import {cn} from "@/lib/utils";
 import {Input} from "@/components/ui/input";
 import * as React from "react";
-import {PublicFormQuestionRead} from "@/types/generated";
+import {FormQuestionRead, PublicFormQuestionRead} from "@/types/generated";
 import {Card, CardContent} from "@/components/ui/card";
 import {useLocalStorage} from "@mantine/hooks";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useMemo} from "react";
 
 interface FormQuestionTextInputProps {
-  question: PublicFormQuestionRead;
+  question:  FormQuestionRead | PublicFormQuestionRead;
   useStoreValue?: boolean
 }
 
@@ -23,13 +23,13 @@ export default function FormQuestionTextInput({
     defaultValue: {}
   })
 
-  const value = formData[question.public_form_question_id] || "";
+  const value = formData[question.question_id] || "";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (useStoreValue) {
       setFormData({
        ...formData,
-       [question.public_form_question_id]: e.target.value
+       [question.question_id]: e.target.value
       });
     }
   }
@@ -43,7 +43,9 @@ export default function FormQuestionTextInput({
     }
 
     return {}
-  }, [value, handleChange, useStoreValue])
+  },
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [value, useStoreValue])
 
   return (
     <Card

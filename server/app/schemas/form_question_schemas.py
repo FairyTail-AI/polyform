@@ -26,6 +26,8 @@ class FormQuestionRead(FormQuestionBase):
     """Schema for reading draft question data"""
 
     form_question_id: UUID4
+    question_id: UUID4
+
     form_id: UUID4
     options: Optional[List[FormQuestionOptionRead]] = None
     next_question_id: Optional[UUID4] = None

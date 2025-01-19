@@ -38,3 +38,7 @@ class PublicFormQuestionOption(Base):
         secondary="form_submission_answer_option",
         back_populates="selected_options",
     )
+
+    @property
+    def option_id(self) -> UUID:
+        return self.public_form_question_option_id

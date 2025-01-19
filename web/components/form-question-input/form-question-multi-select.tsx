@@ -1,13 +1,13 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
 import {useState} from "react";
-import {PublicFormQuestionRead} from "@/types/generated";
+import {FormQuestionRead, PublicFormQuestionRead} from "@/types/generated";
 import {Checkbox} from "@/components/ui/checkbox";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
 
 interface FormQuestionMultiSelectProps {
- question: PublicFormQuestionRead;
+ question: FormQuestionRead | PublicFormQuestionRead;
  useStoreValue?: boolean;
 }
 
@@ -24,7 +24,7 @@ export default function FormQuestionMultiSelect({
  });
 
  const value = useStoreValue
-   ? (formData[question.public_form_question_id] as string[] || [])
+   ? (formData[question.question_id] as string[] || [])
    : localValue;
 
  const handleChange = (optionId: string) => {
@@ -35,7 +35,7 @@ export default function FormQuestionMultiSelect({
    if (useStoreValue) {
      setFormData({
        ...formData,
-       [question.public_form_question_id]: newValue
+       [question.question_id]: newValue
      });
    } else {
      setLocalValue(newValue);
@@ -45,19 +45,20 @@ export default function FormQuestionMultiSelect({
  return (
    <div
      className={cn(
-       "grid grid-cols-1 gap-4",
+       "grid grid-cols-1 md:grid-cols-2 gap-4",
      )}
    >
      {question.options?.map(o => {
-       const pk = o.public_form_question_option_id;
+       const optionId = o.option_id;
+       const isChecked = value.includes(optionId);
 
        return (
          <label
-           key={pk}
-           htmlFor={pk}
+           key={optionId}
+           htmlFor={optionId}
            className={cn(
              "p-6 border rounded-2xl cursor-pointer transition-colors border-gray-200",
-             value.includes(pk) && "bg-gray-200",
+             isChecked && "bg-gray-200",
            )}
          >
            <div
@@ -68,9 +69,9 @@ export default function FormQuestionMultiSelect({
              </span>
 
              <Checkbox
-               id={pk}
-               checked={value.includes(pk)}
-               onCheckedChange={() => handleChange(pk)}
+               id={optionId}
+               checked={isChecked}
+               onCheckedChange={() => handleChange(optionId)}
              />
            </div>
          </label>

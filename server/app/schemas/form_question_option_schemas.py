@@ -15,6 +15,7 @@ class FormQuestionOptionRead(FormQuestionOptionBase):
     """Schema for reading draft form option data"""
 
     form_question_option_id: UUID4
+    option_id: UUID4
 
     model_config = ConfigDict(from_attributes=True)
 

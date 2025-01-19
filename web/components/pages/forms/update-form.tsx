@@ -11,7 +11,6 @@ import React from "react";
 
 interface FormValues {
   title: string;
-  description: string | null;
   slug: string | null;
 }
 
@@ -30,7 +29,6 @@ export default function UpdateForm({
     mode: 'uncontrolled',
     initialValues: {
       title: formData.title,
-      description: formData.description || null,
       slug: formData.slug || null,
     },
   });
