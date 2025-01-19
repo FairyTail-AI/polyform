@@ -6,15 +6,13 @@ set -e
 # Create application directory
 mkdir -p ~/polyform
 mkdir -p ~/polyform/nginx
-mkdir -p ~/polyform/certbot/conf
-mkdir -p ~/polyform/certbot/www
 
 # Create .env file
 echo "${ENV_FILE}" > ~/polyform/.env
 
 # Create Nginx config
 cat > ~/polyform/nginx/nginx.conf << EOL
-$(cat .github/scripts/nginx.conf | sed "s/\${DOMAIN}/${DOMAIN}/g")
+$(cat nginx.conf)
 EOL
 
 # Create docker-compose.yml
@@ -72,24 +70,13 @@ services:
     container_name: nginx
     ports:
       - "80:80"
-      - "443:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
     depends_on:
       - polyform-server
       - polyform-web
     networks:
       - shared_network
-
-  certbot:
-    image: certbot/certbot
-    container_name: certbot
-    volumes:
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
-    command: certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}
 
 volumes:
   postgres_data:
@@ -97,11 +84,6 @@ volumes:
 networks:
   shared_network: {}
 EOL
-
-# Initial SSL certificate setup
-if [ ! -d "~/polyform/certbot/conf/live/${DOMAIN}" ]; then
-  docker-compose up certbot
-fi
 
 # Deploy
 cd ~/polyform
