@@ -6,6 +6,15 @@ set -e
 # Create application directory
 mkdir -p ~/polyform
 mkdir -p ~/polyform/nginx
+mkdir -p ~/polyform/certbot/conf
+mkdir -p ~/polyform/certbot/www
+
+# Copy renew-certs script
+cp renew-certs.sh ~/polyform/certbot/renew-certs.sh
+chmod +x ~/polyform/certbot/renew-certs.sh
+
+# Set up cron job for certificate renewal
+(crontab -l 2>/dev/null || echo "") | { cat; echo "0 12 * * * /home/$USER/polyform/certbot/renew-certs.sh >> /home/$USER/polyform/certbot/renew.log 2>&1"; } | crontab -
 
 # Create .env file
 echo "${ENV_FILE}" > ~/polyform/.env
