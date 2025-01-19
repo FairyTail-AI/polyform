@@ -4,3 +4,4 @@ web/.next
 web/node_modules
 web/schema.yaml
 /.env.prod
+__pycache__
