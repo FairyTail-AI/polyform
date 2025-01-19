@@ -36,6 +36,9 @@ jobs:
           context: .
           file: ./web/Dockerfile
           push: true
+          build-args: |
+            NEXT_PUBLIC_BASE_CLIENT_URL=${{ secrets.NEXT_PUBLIC_BASE_CLIENT_URL }}
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:${{ github.sha }}
           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:latest
           cache-to: type=inline

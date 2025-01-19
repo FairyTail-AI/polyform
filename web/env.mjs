@@ -18,6 +18,7 @@ export const env = createEnv({
    */
   client: {
     NEXT_PUBLIC_BASE_CLIENT_URL: z.string().url(),
+    NEXT_PUBLIC_API_URL: z.string().url(),
   },
   /*
    * Due to how Next.js bundles environment variables on Edge and Client,
@@ -29,5 +30,6 @@ export const env = createEnv({
     // DATABASE_URL: process.env.DATABASE_URL,
     // OPEN_AI_API_KEY: process.env.OPEN_AI_API_KEY,
     NEXT_PUBLIC_BASE_CLIENT_URL: process.env.NEXT_PUBLIC_BASE_CLIENT_URL,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
 });
