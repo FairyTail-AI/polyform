@@ -2,10 +2,11 @@ name: Deploy to DigitalOcean
 on:
   push:
     branches:
-#      - main
+      - main
       - DEV-8-ci-cd-piplines
+
 jobs:
-  build-and-push:
+  dockerize:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +45,7 @@ jobs:
           cache-to: type=inline
 
   deploy:
-    needs: build-and-push
+    needs: dockerize
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
