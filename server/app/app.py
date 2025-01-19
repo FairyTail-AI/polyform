@@ -29,6 +29,7 @@ if ENVIRONMENT == "production":
         BASE_CLIENT_URL,
         "http://167.172.54.82:3000",
         "http://thepolyform.com",
+        "https://thepolyform.com",
     ]
 else:
     origins = [
