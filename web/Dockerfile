@@ -3,14 +3,20 @@ FROM node:lts-alpine AS base
 # Stage 1: Install dependencies
 FROM base AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY ./web/package.json ./web/package-lock.json ./
 RUN npm ci
 
 # Stage 2: Build the application
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY ./web/ .
+
+# Set default build-time environment variables
+ENV NEXT_PUBLIC_BASE_CLIENT_URL=http://thepolyform.com
+ENV NEXT_PUBLIC_API_URL=http://thepolyform.com/api
+
+# Build the application
 RUN npm run build
 
 # Stage 3: Production server

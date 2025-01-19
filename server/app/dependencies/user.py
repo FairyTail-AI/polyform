@@ -46,7 +46,9 @@ def get_jwt_strategy() -> JWTStrategy[models.UP, models.ID]:
 cookie_transport = CookieTransport(
     cookie_max_age=lifetime_seconds,
     cookie_httponly=True,
-    cookie_secure=ENVIRONMENT == "production",
+    # cookie_secure=ENVIRONMENT == "production",
+    # TODO - rollback once https is fixed
+    cookie_secure=False,
     cookie_name="eazyformauth",
     cookie_path="/",
     cookie_samesite="lax",
