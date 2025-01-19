@@ -2,8 +2,8 @@ name: Deploy to DigitalOcean
 on:
   push:
     branches:
-      - main
-
+#      - main
+      - DEV-8-ci-cd-piplines
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
