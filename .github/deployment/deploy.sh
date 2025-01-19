@@ -8,7 +8,6 @@ mkdir -p ~/polyform
 mkdir -p ~/polyform/nginx
 mkdir -p ~/polyform/certbot/conf
 mkdir -p ~/polyform/certbot/www
-mkdir -p ~/polyform/certbot/dhparam
 
 # Copy renew-certs script
 cp renew-certs.sh ~/polyform/certbot/renew-certs.sh
@@ -20,14 +19,9 @@ chmod +x ~/polyform/certbot/renew-certs.sh
 # Create .env file
 echo "${ENV_FILE}" > ~/polyform/.env
 
-# Generate DH parameters if they don't exist
-if [ ! -f ~/polyform/certbot/dhparam/dhparam.pem ]; then
-    openssl dhparam -out ~/polyform/certbot/dhparam/dhparam.pem 2048
-fi
-
-# Create Nginx config with domain replacement
+# Create Nginx config
 cat > ~/polyform/nginx/nginx.conf << EOL
-$(cat nginx.conf | sed "s/\${DOMAIN}/${DOMAIN}/g")
+$(cat nginx.conf)
 EOL
 
 # Create docker-compose.yml
@@ -85,12 +79,12 @@ services:
     container_name: nginx
     ports:
       - "80:80"
-      - "443:443"
+      - "443:443"  # Added HTTPS port
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
-      - ./certbot/dhparam:/etc/ssl/certs
+      - ./certbot/conf:/etc/letsencrypt  # SSL certificates
+      - ./certbot/www:/var/www/certbot   # Certbot webroot
+      - ./certbot/dhparam:/etc/ssl/certs # DH parameters
     depends_on:
       - polyform-server
       - polyform-web
@@ -103,7 +97,7 @@ services:
     volumes:
       - ./certbot/conf:/etc/letsencrypt
       - ./certbot/www:/var/www/certbot
-    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    command: certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}
 
 volumes:
   postgres_data:
@@ -114,30 +108,11 @@ networks:
   shared_network: {}
 EOL
 
-# Initial SSL certificate setup (if not exists)
-if [ ! -d "~/polyform/certbot/conf/live/${DOMAIN}" ]; then
-    # Start nginx with HTTP only config first
-    docker-compose up -d nginx
-
-    # Get the certificate
-    docker-compose run --rm certbot certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}
-
-    # Stop nginx to apply SSL config
-    docker-compose stop nginx
-fi
-
 # Deploy
+cd ~/polyform
 docker login -u ${DOCKERHUB_USERNAME} -p ${DOCKERHUB_TOKEN}
 docker-compose pull
 docker-compose up -d --remove-orphans
-
-# Check nginx status and logs
-echo "Checking Nginx container status..."
-docker ps | grep nginx
-echo "Nginx logs:"
-docker logs nginx
-echo "Nginx error logs:"
-docker exec nginx cat /var/log/nginx/error.log
 
 # Cleanup
 docker system prune -af

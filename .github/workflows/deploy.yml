@@ -58,15 +58,11 @@ jobs:
 
       - name: Copy deployment files
         run: |
-          mkdir -p deployment_files
-          cp .github/deployment/deploy.sh deployment_files/
-          cp .github/deployment/nginx.conf deployment_files/
-          cp .github/deployment/renew-certs.sh deployment_files/
-
-          chmod +x deployment_files/deploy.sh
-          chmod +x deployment_files/renew-certs.sh
-
-          scp -i ~/.ssh/id_rsa -r deployment_files/* ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/
+          chmod +x .github/deployment/deploy.sh
+          chmod +x .github/deployment/renew-certs.sh
+          scp -i ~/.ssh/id_rsa .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+          scp -i ~/.ssh/id_rsa .github/deployment/renew-certs.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-certs.sh
+          scp -i ~/.ssh/id_rsa .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/nginx.conf
 
       - name: Execute deployment
         env:
@@ -77,11 +73,11 @@ jobs:
           DOMAIN: ${{ secrets.DOMAIN }}
           EMAIL: ${{ secrets.EMAIL }}
         run: |
-          ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "cd ~/ && \
-            export DOCKERHUB_USERNAME='${DOCKERHUB_USERNAME}' && \
-            export DOCKERHUB_TOKEN='${DOCKERHUB_TOKEN}' && \
-            export GITHUB_SHA='${GITHUB_SHA}' && \
+          ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "\
+            export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME} && \
+            export DOCKERHUB_TOKEN=${DOCKERHUB_TOKEN} && \
+            export GITHUB_SHA=${GITHUB_SHA} && \
             export ENV_FILE='${ENV_FILE}' && \
-            export DOMAIN='${DOMAIN}' && \
-            export EMAIL='${EMAIL}' && \
-            bash deploy.sh"
+            export DOMAIN=${DOMAIN} && \
+            export EMAIL=${EMAIL} && \
+            bash ~/deploy.sh"
