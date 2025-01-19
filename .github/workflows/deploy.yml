@@ -59,9 +59,7 @@ jobs:
       - name: Copy deployment files
         run: |
           chmod +x .github/deployment/deploy.sh
-          chmod +x .github/deployment/renew-certs.sh
           scp -i ~/.ssh/id_rsa .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
-          scp -i ~/.ssh/id_rsa .github/deployment/renew-certs.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-certs.sh
           scp -i ~/.ssh/id_rsa .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/nginx.conf
 
       - name: Execute deployment
@@ -71,7 +69,6 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           ENV_FILE: ${{ secrets.ENV_FILE }}
           DOMAIN: ${{ secrets.DOMAIN }}
-          EMAIL: ${{ secrets.EMAIL }}
         run: |
           ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "\
             export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME} && \
@@ -79,5 +76,4 @@ jobs:
             export GITHUB_SHA=${GITHUB_SHA} && \
             export ENV_FILE='${ENV_FILE}' && \
             export DOMAIN=${DOMAIN} && \
-            export EMAIL=${EMAIL} && \
             bash ~/deploy.sh"
