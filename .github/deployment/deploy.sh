@@ -79,16 +79,30 @@ services:
     container_name: nginx
     ports:
       - "80:80"
+      - "443:443"  # Added HTTPS port
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt  # SSL certificates
+      - ./certbot/www:/var/www/certbot   # Certbot webroot
+      - ./certbot/dhparam:/etc/ssl/certs # DH parameters
     depends_on:
       - polyform-server
       - polyform-web
     networks:
       - shared_network
 
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    command: certonly --webroot --webroot-path=/var/www/certbot --email ${EMAIL} --agree-tos --no-eff-email -d ${DOMAIN}
+
 volumes:
   postgres_data:
+  certbot-etc:
+  certbot-var:
 
 networks:
   shared_network: {}
