@@ -22,12 +22,11 @@ services:
       retries: 15
 
   polyform-server:
-    container_name: polyform-server
-    build:
-      context: ./server
-      dockerfile: ./Dockerfile
     env_file:
       - .env
+    container_name: polyform-server
+    build:
+      dockerfile: ./server/Dockerfile
     ports:
       - "8000:8000"
     depends_on:
@@ -37,12 +36,11 @@ services:
       - shared_network
 
   polyform-web:
-    container_name: polyform-web
-    build:
-      context: ./web
-      dockerfile: ./Dockerfile
     env_file:
       - .env
+    container_name: polyform-web
+    build:
+      dockerfile: ./web/Dockerfile
     ports:
       - "3000:3000"
     depends_on:
