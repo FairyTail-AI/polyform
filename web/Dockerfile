@@ -13,8 +13,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY ./web/ .
 
 # Set default build-time environment variables
-ENV NEXT_PUBLIC_BASE_CLIENT_URL=http://localhost:3000
-ENV NEXT_PUBLIC_API_URL=http://localhost:8000/api
+ENV NEXT_PUBLIC_BASE_CLIENT_URL=http://thepolyform.com
+ENV NEXT_PUBLIC_API_URL=http://thepolyform.com/api
 
 # Build the application
 RUN npm run build
