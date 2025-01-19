@@ -127,7 +127,6 @@ if [ ! -d "~/polyform/certbot/conf/live/${DOMAIN}" ]; then
 fi
 
 # Deploy
-cd ~/polyform
 docker login -u ${DOCKERHUB_USERNAME} -p ${DOCKERHUB_TOKEN}
 docker-compose pull
 docker-compose up -d --remove-orphans
