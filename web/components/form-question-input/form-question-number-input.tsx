@@ -5,7 +5,7 @@ import {FormQuestionRead, PublicFormQuestionRead} from "@/types/generated";
 import {Card, CardContent} from "@/components/ui/card";
 import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
 import {useLocalStorage} from "@mantine/hooks";
-import {useMemo} from "react";
+import {useCallback, useMemo} from "react";
 
 interface FormQuestionNumberInputProps {
   question: FormQuestionRead | PublicFormQuestionRead;
@@ -25,14 +25,14 @@ export default function FormQuestionNumberInput({
 
   const value = formData[question.question_id] || "";
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (useStoreValue) {
       setFormData({
        ...formData,
        [question.question_id]: e.target.value
       });
     }
-  }
+  }, [formData, question.question_id, setFormData, useStoreValue])
 
   const inputProps = useMemo(() => {
     if (useStoreValue) {
@@ -43,8 +43,7 @@ export default function FormQuestionNumberInput({
     }
 
     return {}
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, useStoreValue])
+  }, [useStoreValue, value, handleChange])
 
   return (
     <Card

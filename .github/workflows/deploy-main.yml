@@ -2,8 +2,7 @@ name: Deployment to DigitalOcean
 on:
   push:
     branches:
-#      - main
-      - DEV-8-ci-cd-piplines
+      - main
 
 jobs:
   build-and-push:

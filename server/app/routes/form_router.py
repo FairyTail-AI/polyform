@@ -14,8 +14,6 @@ from app.schemas import (
     FormFilter,
     FormListRead,
     FormRead,
-    FormSubmissionFilter,
-    FormSubmissionListRead,
     FormSubmissionsCount,
     FormUpdate,
     PublicFormQuestionRead,
@@ -165,16 +163,3 @@ async def list_form_submissions_count(
         month=month,
         current_user=current_user,
     )
-
-
-@form_router.get(
-    "/{form_slug}/public",
-    response_model=List[PublicFormQuestionRead],
-    tags=["Public Forms"],
-)
-async def list_public_form_questions_by_slug(
-    form_slug: str,
-    session: Session = Depends(get_session),
-):
-    """Get published form questions by form slug"""
-    return form_service(session).list_questions_by_slug(form_slug)

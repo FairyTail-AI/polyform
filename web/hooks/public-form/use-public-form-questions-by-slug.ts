@@ -5,8 +5,8 @@ import {axiosInstance} from "@/lib/axios-instance";
 
 export const usePublicFormQuestionsBySlug = (formSlug: string) => {
   return useQuery<PublicFormQuestionRead[], AxiosError<ErrorModel>>({
-    queryKey: ['formQuestionsBySlug', formSlug],
-    queryFn: () => axiosInstance.get(`/forms/${formSlug}/public`),
+    queryKey: ['publicForms', formSlug],
+    queryFn: () => axiosInstance.get(`/public-forms/r/${formSlug}/questions`),
     enabled: !!formSlug,
   });
 };

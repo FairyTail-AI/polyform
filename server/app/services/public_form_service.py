@@ -153,11 +153,11 @@ class PublicFormService:
 
         return public_form
 
-    def get_by_slug(self, slug: str) -> PublicForm:
+    def get_by_slug(self, slug: str) -> Type[PublicForm] | None:
         """Get public form by slug"""
         return (
-            self.session.query(PublicForm)
-            .filter(PublicForm.slug == slug)
+            self.session.query(self.model)
+            .filter(self.model.slug == slug)
             .first()
         )
 
