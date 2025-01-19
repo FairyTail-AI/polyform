@@ -13,7 +13,6 @@ RUN poetry install --no-interaction
 
 # Copy the rest of the application code
 COPY ./server/ .
-COPY .env .
 
 EXPOSE 8000
 
