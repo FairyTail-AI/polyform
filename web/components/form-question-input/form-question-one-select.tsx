@@ -39,7 +39,7 @@ export default function FormQuestionOneSelect({
  return (
    <div
      className={cn(
-       "grid grid-cols-1 gap-4",
+       "grid grid-cols-1 md:grid-cols-2 gap-4",
      )}
    >
      {question.options?.map(o => {
