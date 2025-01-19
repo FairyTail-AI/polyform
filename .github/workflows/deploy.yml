@@ -1,0 +1,176 @@
+name: Deploy to DigitalOcean
+on:
+  push:
+    branches:
+#      - main
+      - DEV-8-ci-cd-piplines
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Backend
+        uses: docker/build-push-action@v5
+        with:
+          context: ./server
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-server:${{ github.sha }}
+          cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/polyform-server:latest
+          cache-to: type=inline
+
+      - name: Build and push Frontend
+        uses: docker/build-push-action@v5
+        with:
+          context: ./web
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:${{ github.sha }}
+          cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:latest
+          cache-to: type=inline
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+      - name: Deploy to DigitalOcean Droplet
+        env:
+          PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DO_HOST: ${{ secrets.DO_HOST }}
+          DO_USERNAME: ${{ secrets.DO_USERNAME }}
+        run: |
+          # Write the private key to a file
+          echo "$PRIVATE_KEY" > deploy_key
+          chmod 600 deploy_key
+          
+          # Create docker-compose.prod.yml on the server
+          ssh -i deploy_key -o StrictHostKeyChecking=no $DO_USERNAME@$DO_HOST "cat > ~/docker-compose.prod.yml" << 'EOL'
+          version: '3.8'
+          
+          services:
+            postgres:
+              image: postgres:16
+              volumes:
+                - postgres_data:/var/lib/postgresql/data
+              env_file:
+                - .env
+              environment:
+                POSTGRES_DB: ${DB_NAME}
+                POSTGRES_USER: ${DB_USER}
+                POSTGRES_PASSWORD: ${DB_PASS}
+              healthcheck:
+                test: [ "CMD-SHELL", "pg_isready -U ${DB_USER}" ]
+                interval: 2s
+                timeout: 2s
+                retries: 15
+              networks:
+                - app_network
+            
+            polyform-server:
+              image: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-server:${{ github.sha }}
+              env_file:
+                - .env
+              ports:
+                - "8000:8000"
+              depends_on:
+                postgres:
+                  condition: service_healthy
+              networks:
+                - app_network
+            
+            polyform-web:
+              image: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:${{ github.sha }}
+              env_file:
+                - .env
+              ports:
+                - "3000:3000"
+              depends_on:
+                - polyform-server
+              networks:
+                - app_network
+            
+            nginx:
+              image: nginx:latest
+              ports:
+                - "80:80"
+                - "443:443"
+              volumes:
+                - ./nginx.conf:/etc/nginx/nginx.conf:ro
+                - ./certbot/conf:/etc/letsencrypt
+                - ./certbot/www:/var/www/certbot
+              depends_on:
+                - polyform-server
+                - polyform-web
+              networks:
+                - app_network
+          
+          volumes:
+            postgres_data:
+          
+          networks:
+            app_network:
+              driver: bridge
+          EOL
+          
+          # Create Nginx config
+          ssh -i deploy_key -o StrictHostKeyChecking=no $DO_USERNAME@$DO_HOST "cat > ~/nginx.conf" << 'EOL'
+          events {
+              worker_connections 1024;
+          }
+          
+          http {
+              upstream frontend {
+                  server polyform-web:3000;
+              }
+              
+              upstream backend {
+                  server polyform-server:8000;
+              }
+              
+              server {
+                  listen 80;
+                  server_name thepolyform.com;
+                  
+                  location / {
+                      proxy_pass http://frontend;
+                      proxy_set_header Host $host;
+                      proxy_set_header X-Real-IP $remote_addr;
+                  }
+                  
+                  location /api {
+                      proxy_pass http://backend;
+                      proxy_set_header Host $host;
+                      proxy_set_header X-Real-IP $remote_addr;
+                      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                      proxy_set_header X-Forwarded-Proto $scheme;
+                  }
+              }
+          }
+          EOL
+          
+          # Copy .env file to server (make sure to add it to GitHub Secrets)
+          echo "${{ secrets.ENV_FILE }}" | ssh -i deploy_key -o StrictHostKeyChecking=no $DO_USERNAME@$DO_HOST "cat > ~/.env"
+          
+          # Pull and deploy the new images
+          ssh -i deploy_key -o StrictHostKeyChecking=no $DO_USERNAME@$DO_HOST "\
+            docker-compose -f docker-compose.yml pull && \
+            docker-compose -f docker-compose.yml up -d --remove-orphans"
+          
+          # Cleanup old images
+          ssh -i deploy_key -o StrictHostKeyChecking=no $DO_USERNAME@$DO_HOST "docker image prune -af"
