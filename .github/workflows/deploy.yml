@@ -20,7 +20,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # Create env file from secrets
       - name: Create env file
         run: |
           echo "${{ secrets.ENV_FILE }}" > .env
@@ -44,3 +43,39 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:${{ github.sha }}
           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/polyform-web:latest
           cache-to: type=inline
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create SSH key
+        run: |
+          mkdir -p ~/.ssh/
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.DO_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Copy deployment script and .env
+        run: |
+          # Make script executable
+          chmod +x .github/scripts/deploy.sh
+          
+          # Copy script to server
+          scp -i ~/.ssh/id_rsa .github/scripts/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+          
+          # Copy .env file
+          echo "${{ secrets.ENV_FILE }}" | ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "cat > ~/polyform/.env"
+
+      - name: Execute deployment
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "\
+            export DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME} && \
+            export DOCKERHUB_TOKEN=${DOCKERHUB_TOKEN} && \
+            export GITHUB_SHA=${GITHUB_SHA} && \
+            bash ~/deploy.sh"
