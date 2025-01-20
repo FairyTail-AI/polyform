@@ -90,7 +90,8 @@ jobs:
         scp docker-compose.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/docker-compose.yml  
         scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/
         scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
-         
+        scp .github/deployment/init-letsencrypt.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/init-letsencrypt.sh
+
         # Set permissions on remote server
         ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "chmod +x ~/deploy.sh"
 

@@ -24,6 +24,12 @@ echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-s
 docker compose pull
 docker compose up -d --remove-orphans
 
+# Run init-letsencrypt.sh if SSL certificates don't exist
+if [ ! -d "/root/polyform/certbot/conf/live/thepolyform.com" ]; then
+    chmod +x /root/polyform/init-letsencrypt.sh
+    /root/polyform/init-letsencrypt.sh
+fi
+
 # Clean up old images
 docker system prune -af --volumes
 
