@@ -4,7 +4,7 @@
 set -e
 
 # Set path variables
-REPO_ROOT="/home/ubuntu/polyform"
+REPO_ROOT="/root/polyform"
 mkdir -p ${REPO_ROOT}/{nginx,certbot/www,certbot/conf}
 
 # Write environment file

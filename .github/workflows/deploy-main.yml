@@ -10,11 +10,11 @@ env:
   REGISTRY: docker.io
   SERVER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-server
   WEB_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web
-  REPO_ROOT: /home/ubuntu/polyform
+  REPO_ROOT: /root/polyform
 
 jobs:
   build-and-push:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +56,7 @@ jobs:
 
   deploy:
     needs: build-and-push
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 
