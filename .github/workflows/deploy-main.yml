@@ -69,19 +69,29 @@ jobs:
           echo "Host *
             StrictHostKeyChecking no" > ~/.ssh/config
 
+      - name: Check files before deployment
+        run: |
+          pwd
+          ls -la
+          ls -la .github/deployment/
+
       - name: Deploy to DigitalOcean
         env:
           GITHUB_SHA: ${{ github.sha }}
           ENV_FILE: ${{ secrets.ENV_FILE }}
         run: |
+          # Debug: Print current directory and list files
+          echo "Current directory: $(pwd)"
+          ls -la
+          
           # Create deployment directory if it doesn't exist
           ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ~/polyform/nginx"
           
-          # Copy deployment files
-          scp docker-compose.prod.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/docker-compose.yml
-          scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/nginx/
-          scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
-          scp .github/deployment/renew-ssl.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-ssl.sh
+          # Copy deployment files with absolute paths
+          scp ./docker-compose.prod.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/docker-compose.yml
+          scp ./.github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/nginx/
+          scp ./.github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+          scp ./.github/deployment/renew-ssl.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-ssl.sh
           
           # Execute deployment
           ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "export GITHUB_SHA=${GITHUB_SHA} && \
