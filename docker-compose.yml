@@ -36,6 +36,8 @@ services:
 
   polyform-web:
     image: ${DOCKERHUB_USERNAME}/polyform-web:${GITHUB_SHA}
+    volumes:
+      - ./certbot/www:/app/public/.well-known/acme-challenge
     env_file:
       - .env
     expose:
