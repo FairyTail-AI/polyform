@@ -11,6 +11,7 @@ env:
   REGISTRY: docker.io
   SERVER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-server
   WEB_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web
+  NGINX_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-nginx
   REPO_ROOT: /root/polyform
 
 jobs:
@@ -56,9 +57,19 @@ jobs:
         cache-from: type=registry,ref=${{ env.WEB_IMAGE }}:latest
         cache-to: type=inline
 
+    - name: Build and push nginx
+      uses: docker/build-push-action@v5
+      with:
+        context: ./nginx
+        push: true
+        tags: |
+          ${{ env.NGINX_IMAGE }}:latest
+          ${{ env.NGINX_IMAGE }}:${{ github.sha }}
+        cache-from: type=registry,ref=${{ env.NGINX_IMAGE }}:latest
+        cache-to: type=inline
+
   deploy:
     needs: build-and-push
-
     runs-on: ubuntu-22.04
     steps:
     - uses: actions/checkout@v4
@@ -91,6 +102,7 @@ jobs:
         scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/
         scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
         scp .github/deployment/init-letsencrypt.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/init-letsencrypt.sh
+        scp nginx/entrypoint.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/entrypoint.sh
 
         # Set permissions on remote server
         ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "chmod +x ~/deploy.sh"
