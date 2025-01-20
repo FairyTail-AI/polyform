@@ -5,7 +5,11 @@ set -e
 
 # Set path variables
 REPO_ROOT="/root/polyform"
-mkdir -p ${REPO_ROOT}/{nginx,certbot/www,certbot/conf,certbot/conf/live/thepolyform.com}
+
+# Create necessary directories
+mkdir -p ${REPO_ROOT}/nginx
+mkdir -p ${REPO_ROOT}/certbot/www
+mkdir -p ${REPO_ROOT}/certbot/conf
 
 # Write environment file
 echo "${ENV_FILE}" > ${REPO_ROOT}/.env
@@ -20,26 +24,23 @@ cd ${REPO_ROOT}
 # Login to Docker Hub
 echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
 
-# Initial SSL certificate setup (only if certs don't exist)
-if [ ! -d "./certbot/conf/live/thepolyform.com" ]; then
-    # Start nginx without SSL first
-    docker compose up -d nginx
+# Start nginx without SSL first (for initial certificate setup)
+docker compose up -d nginx
 
-    # Wait for nginx to start
-    sleep 5
+# Wait for nginx to start
+sleep 5
 
-    # Get the certificate
-    docker compose run --rm certbot certonly \
-        --webroot \
-        --webroot-path /var/www/certbot \
-        --email admin@thepolyform.com \
-        --agree-tos \
-        --no-eff-email \
-        -d thepolyform.com
-fi
+# Get or renew SSL certificate
+docker compose run --rm certbot certonly \
+    --webroot \
+    --webroot-path /var/www/certbot \
+    --email admin@thepolyform.com \
+    --agree-tos \
+    --no-eff-email \
+    -d thepolyform.com \
+    --force-renewal
 
-# Pull latest images and deploy
-docker compose pull
+# Restart all services
 docker compose up -d --remove-orphans
 
 # Clean up old images
