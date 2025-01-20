@@ -20,9 +20,6 @@ cd ${REPO_ROOT}
 # Login to Docker Hub
 echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
 
-# Pull and run Certbot container (Step 5)
-docker compose run --rm certbot
-
 # Pull latest images and deploy
 docker compose pull
 docker compose up -d --remove-orphans
