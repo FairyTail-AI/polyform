@@ -11,8 +11,8 @@ mkdir -p ${REPO_ROOT}/{nginx,certbot/www,certbot/conf}
 echo "${ENV_FILE}" > ${REPO_ROOT}/.env
 
 # Copy configuration files
-cp docker-compose.yml ${REPO_ROOT}/docker-compose.yml
-cp nginx/nginx.conf ${REPO_ROOT}/nginx/
+cp ${REPO_ROOT}/docker-compose.yml ${REPO_ROOT}/docker-compose.yml
+cp ${REPO_ROOT}/nginx/nginx.conf ${REPO_ROOT}/nginx/
 
 # Change to app directory
 cd ${REPO_ROOT}
