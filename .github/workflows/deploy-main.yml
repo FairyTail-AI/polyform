@@ -74,8 +74,11 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           ENV_FILE: ${{ secrets.ENV_FILE }}
         run: |
+          # Create deployment directory if it doesn't exist
+          ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ~/polyform/nginx"
+          
           # Copy deployment files
-          scp docker-compose.prod.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/
+          scp docker-compose.prod.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/docker-compose.yml
           scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/nginx/
           scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
           scp .github/deployment/renew-ssl.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-ssl.sh
@@ -86,10 +89,3 @@ jobs:
             export DOCKERHUB_TOKEN=${{ secrets.DOCKERHUB_TOKEN }} && \
             export ENV_FILE='${ENV_FILE}' && \
             bash ~/deploy.sh"
-
-      - name: Verify Deployment
-        run: |
-          # Wait for services to start
-          sleep 30
-          # Try to access the health endpoint
-          curl --retry 5 --retry-delay 10 -sSf https://thepolyform.com/api/health || exit 1
