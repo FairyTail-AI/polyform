@@ -13,7 +13,7 @@ echo "${ENV_FILE}" > ${REPO_ROOT}/.env
 # Copy configuration files
 rm -f ${REPO_ROOT}/docker-compose.yml
 cp ${REPO_ROOT}/docker-compose.prod.yml ${REPO_ROOT}/docker-compose.yml
-cp ${REPO_ROOT}/nginx/nginx.conf ${REPO_ROOT}/nginx/
+#cp ${REPO_ROOT}/nginx/nginx.conf ${REPO_ROOT}/nginx/
 
 # Change to app directory
 cd ${REPO_ROOT}
