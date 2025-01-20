@@ -47,7 +47,7 @@ cookie_transport = CookieTransport(
     cookie_max_age=lifetime_seconds,
     cookie_httponly=True,
     cookie_secure=ENVIRONMENT == "production",
-    cookie_name="eazyformauth",
+    cookie_name="polyformauth",
     cookie_path="/",
     cookie_samesite="lax",
 )
