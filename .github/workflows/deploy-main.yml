@@ -72,13 +72,26 @@ jobs:
 
     - name: Create deployment directories
       run: |
-        ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ${REPO_ROOT}/nginx"
+        ssh -i ~/.ssh/id_rsa ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "\
+          set -a && \
+          export REPO_ROOT=${REPO_ROOT} && \
+          export GITHUB_SHA=${GITHUB_SHA} && \
+          export DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} && \
+          export DOCKERHUB_TOKEN=${{ secrets.DOCKERHUB_TOKEN }} && \
+          export ENV_FILE='${ENV_FILE}' && \
+          set +a && \mkdir -p ${REPO_ROOT}/nginx"
 
     - name: Copy deployment files
-      run: |
+      run: |  
+        # Make scripts executable before copying
         chmod +x .github/deployment/deploy.sh
-        scp -i ~/.ssh/id_rsa .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
-        scp -i ~/.ssh/id_rsa .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/nginx.conf
+        
+        scp docker-compose.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/docker-compose.yml  
+        scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/
+        scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+         
+        # Set permissions on remote server
+        ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "chmod +x ~/deploy.sh"
 
     - name: Execute deployment
       env:
