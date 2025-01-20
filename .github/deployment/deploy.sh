@@ -8,6 +8,8 @@ REPO_ROOT="/root/polyform"
 
 # Create necessary directories
 mkdir -p ${REPO_ROOT}/nginx
+mkdir -p ${REPO_ROOT}/certbot/conf
+mkdir -p ${REPO_ROOT}/certbot/www
 
 # Write environment file
 echo "${ENV_FILE}" > ${REPO_ROOT}/.env

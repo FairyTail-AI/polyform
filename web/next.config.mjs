@@ -6,6 +6,15 @@ const nextConfig = {
     async headers() {
       return [
         {
+          source: '/.well-known/acme-challenge/:path*',
+          headers: [
+            {
+              key: 'Access-Control-Allow-Origin',
+              value: '*',
+            },
+          ],
+        },
+        {
           source: '/:path*',
           headers: [
             {
