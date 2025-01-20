@@ -75,16 +75,10 @@ jobs:
         ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ${REPO_ROOT}/nginx"
 
     - name: Copy deployment files
-      run: |  
-        # Make scripts executable before copying
+      run: |
         chmod +x .github/deployment/deploy.sh
-        
-        scp docker-compose.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/docker-compose.yml  
-        scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/
-        scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
-         
-        # Set permissions on remote server
-        ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "chmod +x ~/deploy.sh"
+        scp -i ~/.ssh/id_rsa .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+        scp -i ~/.ssh/id_rsa .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/nginx.conf
 
     - name: Execute deployment
       env:
