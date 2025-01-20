@@ -49,17 +49,9 @@ services:
   nginx:
     image: nginx:alpine
     volumes:
-      - type: bind
-        source: ./nginx/nginx.conf
-        target: /etc/nginx/nginx.conf
-        read_only: true
-      - type: bind
-        source: ./certbot/www
-        target: /var/www/certbot
-        read_only: true
-      - type: volume
-        source: ssl_certs
-        target: /etc/nginx/ssl
+      - /root/polyform/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /root/polyform/certbot/www:/var/www/certbot:ro
+      - /root/polyform/certbot/conf:/etc/nginx/ssl:ro
     ports:
       - "80:80"
       - "443:443"
@@ -73,18 +65,14 @@ services:
   certbot:
     image: certbot/certbot:latest
     volumes:
-      - type: bind
-        source: ./certbot/www
-        target: /var/www/certbot
-      - type: volume
-        source: ssl_certs
-        target: /etc/letsencrypt
+      - /root/polyform/certbot/www:/var/www/certbot:rw
+      - /root/polyform/certbot/conf:/etc/letsencrypt:rw
+    depends_on:
+      - nginx
 
 volumes:
   postgres_data:
     name: polyform_postgres_data
-  ssl_certs:
-    name: polyform_ssl_certs
 
 networks:
   polyform_network:
