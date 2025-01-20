@@ -8,6 +8,8 @@ REPO_ROOT="/root/polyform"
 
 # Create necessary directories
 mkdir -p ${REPO_ROOT}/nginx
+mkdir -p ${REPO_ROOT}/certbot/conf
+mkdir -p ${REPO_ROOT}/certbot/www
 
 # Write environment file
 echo "${ENV_FILE}" > ${REPO_ROOT}/.env
@@ -17,6 +19,9 @@ cd ${REPO_ROOT}
 
 # Login to Docker Hub
 echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
+
+# Pull and run Certbot container (Step 5)
+docker compose run --rm certbot
 
 # Pull latest images and deploy
 docker compose pull

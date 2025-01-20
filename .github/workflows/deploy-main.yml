@@ -3,7 +3,8 @@ name: Deploy to Production
 on:
   push:
     branches:
-      - main
+      - DEV-10-https
+
   workflow_dispatch:
 
 env:

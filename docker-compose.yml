@@ -50,14 +50,24 @@ services:
     image: nginx:alpine
     volumes:
       - /root/polyform/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
     ports:
       - "80:80"
+      - "443:443"
     depends_on:
       - polyform-server
       - polyform-web
     networks:
       - polyform_network
     restart: unless-stopped
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    command: certonly --webroot -w /var/www/certbot --force-renewal --email asgardpavlov@gmail.com -d thepolyform.com -d www.thepolyform.com --agree-tos
 
 volumes:
   postgres_data:
