@@ -22,6 +22,8 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     email: Mapped[str] = mapped_column(
         String(length=320), unique=True, index=True, nullable=False
     )
+    first_name: Mapped[str] = mapped_column(String(100), nullable=True)
+    last_name: Mapped[str] = mapped_column(String(100), nullable=True)
     hashed_password: Mapped[str] = mapped_column(
         String(length=1024), nullable=False
     )
@@ -41,3 +43,14 @@ class User(SQLAlchemyBaseUserTableUUID, Base):
     forms: Mapped[List["Form"]] = relationship(
         "Form", back_populates="created_by", cascade="all, delete-orphan"
     )
+
+    @property
+    def full_name(self) -> str | None:
+        if self.first_name and self.last_name:
+            return f"{self.first_name} {self.last_name}"
+
+        return None
+
+    @property
+    def is_onboarded(self) -> bool:
+        return bool(self.full_name)
