@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  postgres:
+    networks:
+      - polyform_network
+    env_file:
+      - .env
+    image: postgres:16-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: '${DB_NAME}'
+      POSTGRES_USER: '${DB_USER}'
+      POSTGRES_PASSWORD: '${DB_PASS}'
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  polyform-server:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - ENVIRONMENT=development
+    volumes:
+      - ./server:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - polyform_network
+
+  polyform-web:
+    build:
+      context: .
+      dockerfile: ./web/Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    depends_on:
+      - polyform-server
+    networks:
+      - polyform_network
+
+volumes:
+  postgres_data:
+    name: polyform_postgres_data_dev
+
+networks:
+  polyform_network:
+    name: polyform_network_dev
