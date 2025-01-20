@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
   postgres:
     networks:
@@ -11,63 +13,54 @@ services:
       POSTGRES_DB: '${DB_NAME}'
       POSTGRES_USER: '${DB_USER}'
       POSTGRES_PASSWORD: '${DB_PASS}'
+    ports:
+      - "5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
       retries: 5
-    restart: unless-stopped
 
   polyform-server:
-    image: ${DOCKERHUB_USERNAME}/polyform-server:${GITHUB_SHA}
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
     env_file:
       - .env
     environment:
       - DB_HOST=postgres
-      - ENVIRONMENT=production
-    expose:
-      - "8000"
+      - ENVIRONMENT=development
+    volumes:
+      - ./server:/app
+    ports:
+      - "8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
     networks:
       - polyform_network
-    restart: unless-stopped
 
   polyform-web:
-    image: ${DOCKERHUB_USERNAME}/polyform-web:${GITHUB_SHA}
+    build:
+      context: .
+      dockerfile: ./web/Dockerfile
     env_file:
       - .env
-    expose:
-      - "3000"
-    depends_on:
-      - polyform-server
-    networks:
-      - polyform_network
-    restart: unless-stopped
-
-  nginx:
-    build:
-      context: ./nginx
-      dockerfile: Dockerfile
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./certbot/www:/var/www/certbot/:ro
-      - ./certbot/conf/:/etc/nginx/ssl/:ro
+      - ./web:/app
+      - /app/node_modules
+      - /app/.next
     ports:
-      - "80:80"
-      - "443:443"
+      - "3000:3000"
     depends_on:
       - polyform-server
-      - polyform-web
     networks:
       - polyform_network
-    restart: unless-stopped
 
 volumes:
   postgres_data:
-    name: polyform_postgres_data
+    name: polyform_postgres_data_dev
 
 networks:
   polyform_network:
-    name: polyform_network
+    name: polyform_network_dev
