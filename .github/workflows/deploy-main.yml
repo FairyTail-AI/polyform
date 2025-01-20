@@ -3,8 +3,6 @@ name: Deploy to Production
 on:
   push:
     branches:
-#      - main
-#      TODO change to main once it's tested
       - DEV-9-add-reliablie-infrastructure
   workflow_dispatch:
 
@@ -12,6 +10,7 @@ env:
   REGISTRY: docker.io
   SERVER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-server
   WEB_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/polyform-web
+  REPO_ROOT: /home/ubuntu/polyform
 
 jobs:
   build-and-push:
@@ -69,39 +68,25 @@ jobs:
           echo "Host *
             StrictHostKeyChecking no" > ~/.ssh/config
 
-      - name: Prepare files for deployment
+      - name: Create deployment directories
         run: |
-          WORKSPACE=${GITHUB_WORKSPACE}
-          echo "Workspace directory: ${WORKSPACE}"
-          cd ${WORKSPACE}
-          echo "Current directory: $(pwd)"
-          ls -la
-          
-          # Verify files exist
-          test -f docker-compose.prod.yml || (echo "docker-compose.prod.yml not found" && exit 1)
-          test -f .github/deployment/nginx.conf || (echo "nginx.conf not found" && exit 1)
-          test -f .github/deployment/deploy.sh || (echo "deploy.sh not found" && exit 1)
-          test -f .github/deployment/renew-ssl.sh || (echo "renew-ssl.sh not found" && exit 1)
+          ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ${REPO_ROOT}/{nginx,certbot/www,certbot/conf}"
 
-      - name: Deploy to DigitalOcean
+      - name: Copy deployment files
+        run: |
+          scp docker-compose.prod.yml ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/docker-compose.yml
+          scp .github/deployment/nginx.conf ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:${REPO_ROOT}/nginx/
+          scp .github/deployment/deploy.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh
+          scp .github/deployment/renew-ssl.sh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-ssl.sh
+
+      - name: Execute deployment
         env:
           GITHUB_SHA: ${{ github.sha }}
           ENV_FILE: ${{ secrets.ENV_FILE }}
-          WORKSPACE: ${{ github.workspace }}
         run: |
-          cd ${WORKSPACE}
-          
-          # Create deployment directory if it doesn't exist
-          ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "mkdir -p ~/polyform/nginx"
-          
-          # Copy deployment files with absolute paths and verbose output
-          scp -v "${WORKSPACE}/docker-compose.prod.yml" "${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/docker-compose.yml"
-          scp -v "${WORKSPACE}/.github/deployment/nginx.conf" "${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/polyform/nginx/"
-          scp -v "${WORKSPACE}/.github/deployment/deploy.sh" "${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/deploy.sh"
-          scp -v "${WORKSPACE}/.github/deployment/renew-ssl.sh" "${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }}:~/renew-ssl.sh"
-          
-          # Execute deployment
-          ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "export GITHUB_SHA=${GITHUB_SHA} && \
+          ssh ${{ secrets.DO_USERNAME }}@${{ secrets.DO_HOST }} "
+            export REPO_ROOT=${REPO_ROOT} && \
+            export GITHUB_SHA=${GITHUB_SHA} && \
             export DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} && \
             export DOCKERHUB_TOKEN=${{ secrets.DOCKERHUB_TOKEN }} && \
             export ENV_FILE='${ENV_FILE}' && \

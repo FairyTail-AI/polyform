@@ -3,18 +3,19 @@
 # Exit on any error
 set -e
 
-# Create required directories
-mkdir -p ~/polyform/{nginx,certbot/www,certbot/conf}
+# Set path variables
+REPO_ROOT="/home/ubuntu/polyform"
+mkdir -p ${REPO_ROOT}/{nginx,certbot/www,certbot/conf}
 
 # Write environment file
-echo "${ENV_FILE}" > ~/polyform/.env
+echo "${ENV_FILE}" > ${REPO_ROOT}/.env
 
 # Copy configuration files
-cp docker-compose.prod.yml ~/polyform/docker-compose.yml
-cp nginx/nginx.conf ~/polyform/nginx/
+cp docker-compose.yml ${REPO_ROOT}/docker-compose.yml
+cp nginx/nginx.conf ${REPO_ROOT}/nginx/
 
 # Change to app directory
-cd ~/polyform
+cd ${REPO_ROOT}
 
 # Login to Docker Hub
 echo "${DOCKERHUB_TOKEN}" | docker login -u "${DOCKERHUB_USERNAME}" --password-stdin
@@ -35,3 +36,5 @@ docker compose up -d --remove-orphans
 
 # Clean up old images
 docker system prune -af --volumes
+
+echo "Deployment completed successfully at $(date)"
