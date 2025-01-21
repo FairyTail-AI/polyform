@@ -5,6 +5,7 @@ import "./globals.css";
 import {cn} from "@/lib/utils";
 import { Gabarito } from 'next/font/google'
 import {Toaster as SonnerToaster} from "@/components/ui/sonner";
+import GoogleAnalytics from "@/components/gtag/google-analytics";
 
 const gabarito = Gabarito({
   weight: [
@@ -55,6 +56,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <GoogleAnalytics />
+
       <body
         className={cn(
           gilroyRegular.variable,
