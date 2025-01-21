@@ -54,6 +54,7 @@ jobs:
         build-args: |  
           NEXT_PUBLIC_BASE_CLIENT_URL=${{ secrets.NEXT_PUBLIC_BASE_CLIENT_URL }}
           NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+          GTAG=${{ secrets.GTAG }}
         cache-from: type=registry,ref=${{ env.WEB_IMAGE }}:latest
         cache-to: type=inline
 
