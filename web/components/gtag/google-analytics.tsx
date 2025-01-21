@@ -1,14 +1,14 @@
-"use client"
-
 import Script from "next/script";
 import {env} from "@/env.mjs";
 
 const GoogleAnalytics = () => {
+  const GTAG = env.GTAG;
+
   return (
     <>
       <Script
         async
-        src={`https://www.googletagmanager.com/gtag/js?id=${env.NEXT_PUBLIC_GTAG}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${GTAG}`}
       />
       <Script id=''>
         {`
@@ -16,7 +16,7 @@ const GoogleAnalytics = () => {
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           
-          gtag('config', '${env.NEXT_PUBLIC_GTAG}');
+          gtag('config', '${GTAG}');
         `}
       </Script>
     </>
