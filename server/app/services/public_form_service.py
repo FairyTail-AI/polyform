@@ -155,11 +155,16 @@ class PublicFormService:
 
     def get_by_slug(self, slug: str) -> Type[PublicForm] | None:
         """Get public form by slug"""
-        return (
+        instance = (
             self.session.query(self.model)
             .filter(self.model.slug == slug)
             .first()
         )
+
+        if instance is None:
+            raise FormNotFoundException()
+
+        return instance
 
     def delete(self, public_form: PublicForm) -> None:
         """Delete public form and all its related entities"""

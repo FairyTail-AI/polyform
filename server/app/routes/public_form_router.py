@@ -49,9 +49,7 @@ async def list_public_form_questions_by_slug(
     session: Session = Depends(get_session),
 ):
     """Get published form questions by form slug"""
-    print(form_slug, "form_slug")
     instance = public_form_service(session).get_by_slug(form_slug)
-    print(instance.public_form_id, "instance id")
 
     return public_form_service(session).list_questions_by_pk(
         instance.public_form_id

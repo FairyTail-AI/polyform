@@ -65,7 +65,7 @@ export function LoginForm() {
             <Input
               id="email"
               type="email"
-              placeholder="asgard@polyform.com"
+              placeholder="welcome@thepolyform.com"
               {...form.getInputProps('username')}
             />
           </div>
