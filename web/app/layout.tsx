@@ -6,6 +6,7 @@ import {cn} from "@/lib/utils";
 import { Gabarito } from 'next/font/google'
 import {Toaster as SonnerToaster} from "@/components/ui/sonner";
 import GoogleAnalytics from "@/components/gtag/google-analytics";
+import Head from "next/head";
 
 const gabarito = Gabarito({
   weight: [
@@ -56,6 +57,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <Head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+        />
+      </Head>
+
       <GoogleAnalytics />
 
       <body
