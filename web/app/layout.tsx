@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type {Metadata, Viewport} from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
@@ -6,7 +6,6 @@ import {cn} from "@/lib/utils";
 import { Gabarito } from 'next/font/google'
 import {Toaster as SonnerToaster} from "@/components/ui/sonner";
 import GoogleAnalytics from "@/components/gtag/google-analytics";
-import Head from "next/head";
 
 const gabarito = Gabarito({
   weight: [
@@ -50,6 +49,13 @@ export const metadata: Metadata = {
   description: "One form, endless possibilities.",
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,26 +63,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
-        />
-      </Head>
-
-      <GoogleAnalytics />
+      <GoogleAnalytics/>
 
       <body
         className={cn(
-          gilroyRegular.variable,
-          gilroyMedium.variable,
-          gilroySemibold.variable,
-          gilroyBold.variable,
-          geistMono.variable,
-          gabarito.variable,
-          `antialiased font-sans`
-        )}
-      >
+            gilroyRegular.variable,
+            gilroyMedium.variable,
+            gilroySemibold.variable,
+            gilroyBold.variable,
+            geistMono.variable,
+            gabarito.variable,
+            `antialiased font-sans`
+          )}
+        >
         <main>
           {children}
           {/*<Toaster />*/}
