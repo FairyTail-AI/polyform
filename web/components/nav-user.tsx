@@ -1,10 +1,10 @@
 "use client"
 
 import {
-  BadgeCheck,
-  Bell,
+  // BadgeCheck,
+  // Bell,
   LogOut,
-  Sparkles,
+  // Sparkles,
 } from "lucide-react"
 
 import {
@@ -15,10 +15,10 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
+  // DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
+  // DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -27,9 +27,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { CaretSortIcon, ComponentPlaceholderIcon } from "@radix-ui/react-icons"
+import {
+  CaretSortIcon,
+  // ComponentPlaceholderIcon,
+} from "@radix-ui/react-icons"
 import {UserRead} from "@/types/generated";
 import {useAuth} from "@/context/auth-context";
+import {cn} from "@/lib/utils";
 
 export function NavUser({
   user,
@@ -39,7 +43,9 @@ export function NavUser({
   const { isMobile } = useSidebar()
   const { logout } = useAuth()
 
-  const avatartFallbackText = user.email[0].toUpperCase();
+  const avatarFallbackText = user.email[0].toUpperCase();
+  const fullName = user.full_name;
+
 
   return (
     <SidebarMenu>
@@ -53,16 +59,21 @@ export function NavUser({
               <Avatar className="h-8 w-8 rounded-lg">
                 {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
                 <AvatarFallback className="rounded-lg">
-                  {avatartFallbackText}
+                  {avatarFallbackText}
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                {user.full_name && (
+                {!fullName && (
                   <span className="truncate font-semibold">
-                    {user.full_name}
+                    {fullName}
                   </span>
                 )}
-                <span className="truncate text-xs">
+                <span
+                  className={cn(
+                    "truncate text-xs",
+                    !fullName && "text-base font-medium"
+                  )}
+                >
                   {user.email}
                 </span>
               </div>
@@ -80,42 +91,44 @@ export function NavUser({
                 <Avatar className="h-8 w-8 rounded-lg">
                   {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
                   <AvatarFallback className="rounded-lg">
-                    {avatartFallbackText}
+                    {avatarFallbackText}
                   </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  {user.full_name && (
+                  {fullName && (
                     <span className="truncate font-semibold">
-                      {user.full_name}
+                      {fullName}
                     </span>
                   )}
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate text-xs">
+                    {user.email}
+                  </span>
                 </div>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Sparkles />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheck />
-                Account
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <ComponentPlaceholderIcon />
-                Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Bell />
-                Notifications
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
+            {/*<DropdownMenuSeparator />*/}
+            {/*<DropdownMenuGroup>*/}
+            {/*  <DropdownMenuItem>*/}
+            {/*    <Sparkles />*/}
+            {/*    Upgrade to Pro*/}
+            {/*  </DropdownMenuItem>*/}
+            {/*</DropdownMenuGroup>*/}
+            {/*<DropdownMenuSeparator />*/}
+            {/*<DropdownMenuGroup>*/}
+            {/*  <DropdownMenuItem>*/}
+            {/*    <BadgeCheck />*/}
+            {/*    Account*/}
+            {/*  </DropdownMenuItem>*/}
+            {/*  <DropdownMenuItem>*/}
+            {/*    <ComponentPlaceholderIcon />*/}
+            {/*    Billing*/}
+            {/*  </DropdownMenuItem>*/}
+            {/*  <DropdownMenuItem>*/}
+            {/*    <Bell />*/}
+            {/*    Notifications*/}
+            {/*  </DropdownMenuItem>*/}
+            {/*</DropdownMenuGroup>*/}
+            {/*<DropdownMenuSeparator />*/}
             <DropdownMenuItem onClick={logout}>
               <LogOut />
               Log out

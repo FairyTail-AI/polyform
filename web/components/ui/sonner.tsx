@@ -1,23 +1,27 @@
 "use client"
 
-// import { useTheme } from "next-themes"
-import { Toaster as Sonner } from "sonner"
+import {Toaster as Sonner} from "sonner"
+import {cn} from "@/lib/utils";
 
-type ToasterProps = React.ComponentProps<typeof Sonner>
+type CustomToasterProps = Omit<React.ComponentProps<typeof Sonner>, 'position'>
 
-const Toaster = ({ ...props }: ToasterProps) => {
+const Toaster = ({ ...props }: CustomToasterProps) => {
   // const { theme = "system" } = useTheme()
 
   return (
     <Sonner
       expand
       richColors
+      position="bottom-center"
       // theme={theme as ToasterProps["theme"]}
       className="toaster group"
       toastOptions={{
         classNames: {
-          toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+          toast: cn(
+            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground",
+            "group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+            "text-base"
+          ),
           description: "group-[.toast]:text-muted-foreground",
           actionButton:
             "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",

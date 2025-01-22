@@ -5,7 +5,7 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import Link from "next/link";
 import FormDetailOverview from "@/components/pages/form-detail/form-detail-overview";
 import {Button} from "@/components/ui/button";
-import {EllipsisIcon, LinkIcon, PencilLineIcon, TagIcon} from "lucide-react";
+import {EllipsisIcon, LinkIcon, PencilLineIcon} from "lucide-react";
 import {FormDetailSubmissions} from "@/components/pages/form-detail/form-detail-submissions";
 import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip";
 import {useClipboard} from "@mantine/hooks";
@@ -14,6 +14,7 @@ import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 import UpdateForm from "@/components/pages/forms/update-form";
 import React, {useState} from "react";
 import {ResponsiveDialog} from "@/components/responsive-dialog";
+import {toast} from "sonner";
 
 interface FormDetailProps {
   formData: FormDetailRead;
@@ -31,6 +32,7 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
   const handleCopyFormShareableLink = () => {
     if (formData.published_slug) {
       clipboard.copy(`${env.NEXT_PUBLIC_BASE_CLIENT_URL}/r/${formData.published_slug}`);
+      toast.success("Link copied to clipboard")
     }
   };
 
@@ -67,13 +69,13 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
                 </DropdownMenuTrigger>
 
                 <DropdownMenuContent align="start">
-                  <DropdownMenuItem
-                    onSelect={(e) => e.preventDefault()}
-                    // onClick={handleOpenUpdateForm}
-                  >
-                    <TagIcon />
-                    Rename
-                  </DropdownMenuItem>
+                  {/*<DropdownMenuItem*/}
+                  {/*  onSelect={(e) => e.preventDefault()}*/}
+                  {/*  onClick={handleOpenUpdateForm}*/}
+                  {/*>*/}
+                  {/*  <TagIcon />*/}
+                  {/*  Rename*/}
+                  {/*</DropdownMenuItem>*/}
 
                   <DropdownMenuItem
                     disabled={isCopyFormShareableLinkDisabled}

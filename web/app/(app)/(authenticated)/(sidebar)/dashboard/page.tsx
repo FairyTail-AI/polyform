@@ -1,3 +1,5 @@
+import {Alert, AlertDescription, AlertTitle} from "@/components/ui/alert";
+import {LineChart} from "lucide-react";
 
 export default function DashboardPage() {
   return (
@@ -12,6 +14,17 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      <div>
+        <Alert className="max-w-xl">
+          <LineChart className="h-4 w-4 mb-0.5" />
+          <AlertTitle>
+            Analytics dashboard in progress
+          </AlertTitle>
+          <AlertDescription>
+            {"We're crafting a beautiful analytics hub where you'll be able to track responses and gain insights from your forms. Check back soon!"}
+          </AlertDescription>
+        </Alert>
+      </div>
     </div>
   )
 }
