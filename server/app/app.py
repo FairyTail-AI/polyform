@@ -17,13 +17,13 @@ from app.schemas import UserCreate, UserRead, UserUpdate
 from config import (
     AUTH_SECRET_KEY,
     BASE_CLIENT_URL,
-    ENVIRONMENT,
     GOOGLE_OAUTH_REDIRECT_URL,
+    IS_PRODUCTION_ENV,
 )
 
 app_configs = {"title": "PolyForm API"}
 
-if ENVIRONMENT == "production":
+if IS_PRODUCTION_ENV:
     app_configs["openapi_url"] = None
     origins = [
         BASE_CLIENT_URL,

@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 ENVIRONMENT = os.environ.get("ENVIRONMENT", "development")
+IS_DEVELOPMENT_ENV = ENVIRONMENT == "development"
+IS_PRODUCTION_ENV = ENVIRONMENT == "production"
 
 BASE_CLIENT_URL = os.environ.get("NEXT_PUBLIC_BASE_CLIENT_URL")
 

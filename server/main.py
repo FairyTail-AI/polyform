@@ -1,6 +1,6 @@
 import uvicorn
 
-from config import ENVIRONMENT
+from config import IS_DEVELOPMENT_ENV
 
 if __name__ == "__main__":
     uvicorn.run(
@@ -9,6 +9,6 @@ if __name__ == "__main__":
         port=8000,
         forwarded_allow_ips="*",
         proxy_headers=True,
-        reload=ENVIRONMENT == "development",
+        reload=IS_DEVELOPMENT_ENV,
         log_level="info",
     )
