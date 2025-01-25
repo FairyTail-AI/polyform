@@ -2,25 +2,33 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import {cn} from "@/lib/utils";
+import {Separator} from "@/components/ui/separator";
 
 export const Header = () => {
 
  return (
    <header className="fixed top-0 left-0 z-40 w-full bg-background">
-     <div className="container mx-auto flex min-h-20 flex-row items-center gap-4 lg:grid lg:grid-cols-3">
-       <div className="hidden items-center justify-start gap-4 lg:flex">
+     <div
+       className={cn(
+         "container mx-auto min-h-20",
+         "flex flex-row items-center justify-between",
+         "gap-4",
+       )}
+     >
+       <div className="flex items-center">
          <p className="font-semibold">Polyform</p>
        </div>
 
-       <div className="flex lg:justify-center"></div>
-
-       <div className="flex w-full justify-end gap-4">
+       <div className="flex gap-4">
          <Button variant="ghost" className="hidden md:inline">
            Book a demo
          </Button>
-         <div className="hidden border-r md:inline">
 
+         <div className="my-2">
+           <Separator orientation="vertical" />
          </div>
+
          <Button>
            <Link href="/login">
              Login

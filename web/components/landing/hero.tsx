@@ -12,10 +12,12 @@ import {cn} from "@/lib/utils";
 export const Hero = () => {
   const flippingWords: Array<string> = [
     'User Onboarding',
+    'Lead Capture',
     'Survey Flow',
-    'Contact Form',
-    'Support System',
-    'Assessment',
+    'Support Ticket',
+    'Feedback Survey',
+    'Security Assessment',
+    'Enterprise Intake',
   ]
 
   return (
