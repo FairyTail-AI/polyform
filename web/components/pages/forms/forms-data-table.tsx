@@ -11,7 +11,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import {ArrowUpDown, CircleCheckBigIcon, MoreHorizontal} from "lucide-react"
+import {ArrowUpDown, MoreHorizontal} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -35,6 +35,7 @@ import {useForms} from "@/hooks/form/use-forms";
 import dayjs from "@/lib/dayjs";
 import FormDeleteAlert from "@/components/pages/forms/form-delete-alert";
 import Link from "next/link";
+import {Badge} from "@/components/ui/badge";
 
 export const columns: ColumnDef<FormListRead>[] = [
   {
@@ -75,12 +76,14 @@ export const columns: ColumnDef<FormListRead>[] = [
   },
   {
     accessorKey: "is_published_sharable",
-    header: () => <div className="text-right">Is Published</div>,
-    cell: ({ row }) => (
-      row.original.is_published_sharable
-        ? <CircleCheckBigIcon className="ml-auto size-4 fill-green-500" />
-        : null
-    ),
+    header: () => <div className="text-right">Published</div>,
+    cell: ({ row }) => {
+      const badge = row.original.is_published_sharable
+        ? <Badge className="ml-auto">True</Badge>
+        : <Badge className="ml-auto" variant="secondary">False</Badge>
+
+      return <div className="text-right font-medium">{badge}</div>
+    },
   },
   {
     accessorKey: "created_at",

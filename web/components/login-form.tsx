@@ -66,6 +66,8 @@ export function LoginForm() {
               id="email"
               type="email"
               placeholder="welcome@thepolyform.com"
+              aria-label="Enter your email"
+              disabled
               {...form.getInputProps('username')}
             />
           </div>
@@ -79,7 +81,10 @@ export function LoginForm() {
             <Input
               id="password"
               type="password"
+              placeholder="••••••••"
+              aria-label="Enter your password"
               required
+              disabled
               {...form.getInputProps('password')}
             />
           </div>
@@ -87,6 +92,7 @@ export function LoginForm() {
             type="submit"
             className="w-full"
             loading={isLoading}
+            disabled
           >
             Login
           </Button>
