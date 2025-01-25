@@ -1,9 +1,11 @@
-import {AuroraBackgroundHero} from "@/components/landing";
+import {Header, Hero} from "@/components/landing";
 
 export default function Home() {
   return (
     <>
-      <AuroraBackgroundHero />
+      <Header />
+      <Hero />
+      {/*<AuroraBackgroundHero />*/}
     </>
   );
 }
