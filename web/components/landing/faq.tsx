@@ -1,6 +1,4 @@
 import {Badge} from "@/components/ui/badge";
-import {Button} from "@/components/ui/button";
-import {PhoneCall} from "lucide-react";
 import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "@/components/ui/accordion";
 
 export const FAQ = () => (
@@ -20,9 +18,6 @@ export const FAQ = () => (
              Everything you need to know about PolyForm and how it can help you build better forms
            </p>
          </div>
-         <Button className="gap-4" variant="outline">
-           Have more questions? Join Discord <PhoneCall className="w-4 h-4" />
-         </Button>
        </div>
        <div className="max-w-3xl w-full mx-auto">
          <Accordion type="single" collapsible className="w-full">
