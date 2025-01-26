@@ -2,8 +2,8 @@ import {Badge} from "@/components/ui/badge";
 import {Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "@/components/ui/accordion";
 
 export const FAQ = () => (
- <div className="w-full py-20 lg:py-40">
-   <div className="container lg:mx-auto px-4">
+ <div className="w-full py-10 lg:py-40">
+   <div className="container mx-auto px-4">
      <div className="flex flex-col gap-10">
        <div className="flex text-center justify-center items-center gap-4 flex-col">
          <Badge variant="landing">

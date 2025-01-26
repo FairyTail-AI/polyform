@@ -2,7 +2,7 @@ import {Check} from "lucide-react";
 import {Badge} from "@/components/ui/badge";
 
 export const UseCases = () => (
- <div className="w-full py-20 lg:py-40">
+ <div className="w-full py-10 lg:py-40">
    <div className="container mx-auto px-4">
      <div className="flex gap-4 py-20 lg:py-0 flex-col items-start">
        <Badge variant="landing">Use Cases</Badge>
@@ -17,7 +17,7 @@ export const UseCases = () => (
        </div>
 
        <div className="flex gap-10 pt-12 flex-col w-full">
-         <div className="grid grid-cols-2 items-start lg:grid-cols-4 gap-10">
+         <div className="grid grid-cols-1 md:grid-cols-2 items-start lg:grid-cols-4 gap-10">
            <UseCase
              title="Basic Forms"
              description="Quick data collection forms"
@@ -48,7 +48,7 @@ export const UseCases = () => (
 
 const UseCase = ({ title, description, examples }: { title: string, description: string, examples: string[] }) => (
  <div className="flex flex-row gap-6 w-full items-start">
-   <Check className="w-4 h-4 mt-2 text-primary" />
+   <Check className="size-5 mt-2 text-primary" />
    <div className="flex flex-col gap-1">
      <p className="text-xl">{title}</p>
      <p className="text-muted-foreground">{description}</p>
