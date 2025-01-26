@@ -17,7 +17,7 @@ export const Header = () => {
        )}
      >
        <div className="flex items-center">
-         <p className="font-semibold">Polyform</p>
+         <p className="font-semibold text-lg md:text-xl">Polyform</p>
        </div>
 
        <div className="flex gap-4">
