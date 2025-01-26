@@ -45,7 +45,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "PolyForm",
+  title: "Polyform",
   description: "One form, endless possibilities.",
 };
 

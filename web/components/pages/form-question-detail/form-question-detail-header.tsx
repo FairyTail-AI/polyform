@@ -1,9 +1,8 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
-import PolyformLogo from "@/components/logos/polyform-logo";
+import {PRODUCTION_URL} from "@/lib/variables";
 
 export default function FormQuestionDetailHeader() {
-  const isLogoCentered = false
 
   return (
     <header
@@ -15,13 +14,18 @@ export default function FormQuestionDetailHeader() {
       <div className="container mx-auto px-4">
 
         <div
-          // className="max-w-40"
           className={cn(
-            "flex max-w-40",
-            isLogoCentered && "mx-auto"
+            "inline-flex items-center max-w-40 gap-1",
+            "mx-auto"
           )}
         >
-          <PolyformLogo />
+          <span className="text-sm font-light text-neutral-500">
+            Powered by
+          </span>
+          {" "}
+          <a href={PRODUCTION_URL} className="text-sm font-bold hover:underline hover:underline-offset-2">
+            Polyform
+          </a>
         </div>
 
       </div>
