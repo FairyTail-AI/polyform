@@ -1,0 +1,36 @@
+import {Badge} from "@/components/ui/badge";
+import {MoveRight} from "lucide-react";
+import Link from "next/link";
+import {ShimmerButton} from "@/components/ui/shimmer-button";
+
+export const B2BSuite = () => (
+  <div className="w-full py-20 lg:py-40">
+   <div className="container mx-auto">
+     <div className="flex flex-col text-center bg-muted rounded-md p-4 lg:p-14 gap-8 items-center">
+       <Badge variant="landing">
+         B2B SaaS Suite
+       </Badge>
+
+       <div className="flex flex-col gap-2">
+         <h3 className="text-3xl md:text-5xl tracking-tighter max-w-xl text-pretty">
+           The easy solution to multi-tenancy
+         </h3>
+         <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl">
+           PolyForm has all the features you need to onboard and manage forms across organizations in your multi-tenant SaaS application.
+         </p>
+       </div>
+
+       <div className="flex flex-row gap-4">
+        <ShimmerButton>
+          <Link
+            href="/#waitlist"
+            className="inline-flex gap-4 items-center"
+          >
+            Join Waitlist <MoveRight className="w-4 h-4" />
+          </Link>
+        </ShimmerButton>
+       </div>
+     </div>
+   </div>
+ </div>
+);

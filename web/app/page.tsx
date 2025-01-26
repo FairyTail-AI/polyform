@@ -1,9 +1,18 @@
-import {AuroraBackgroundHero} from "@/components/landing";
+import {B2BSuite, FAQ, Feature, Footer, Header, Hero, UseCases} from "@/components/landing";
 
 export default function Home() {
   return (
     <>
-      <AuroraBackgroundHero />
+      <Header />
+      <Hero />
+      {/*<Stats />           /!* Social proof early *!/*/}
+      <Feature />         {/* Core value proposition */}
+      <UseCases />        {/* Show versatility */}
+      <B2BSuite />        {/* Enterprise features */}
+      {/*<Testimonials />    /!* Customer validation *!/*/}
+      {/*<PricingCTA />      /!* Clear next steps *!/*/}
+      <FAQ />             {/* Address concerns */}
+      <Footer />
     </>
   );
 }
