@@ -8,11 +8,11 @@ export const Footer = () => {
       description: "",
       items: [
         {
-          title: "Use Cases",
+          title: "Features",
           href: "/",
         },
         {
-          title: "Key Features",
+          title: "Use Cases",
           href: "/",
         },
         {
@@ -21,6 +21,10 @@ export const Footer = () => {
         },
         {
           title: "Platform Support",
+          href: "/",
+        },
+        {
+          title: "Join Waitlist",
           href: "/",
         },
       ]
@@ -55,14 +59,14 @@ export const Footer = () => {
           title: "About us",
           href: "/about",
         },
-        {
-          title: "Fundraising",
-          href: "/fundraising",
-        },
-        {
-          title: "Investors",
-          href: "/investors",
-        },
+        // {
+        //   title: "Fundraising",
+        //   href: "/fundraising",
+        // },
+        // {
+        //   title: "Investors",
+        //   href: "/investors",
+        // },
         {
           title: "Contact us",
           href: "/contact",

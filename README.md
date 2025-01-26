@@ -1,98 +1,24 @@
 # PolyForm
 
-Hero Section
+Form complexity levels from simple to advanced:
 
-typescriptCopy// One line to rule them all
-import { Form } from '@polyform/react'
-<Form id="onboarding" />
+1. Basic Forms
+* Email capture/waitlist
+* Simple contact forms
+* Newsletter signup
 
-Templates Gallery
-Each template shows:
+2. Multi-step Forms
+* User registration
+* Onboarding flows
+* Account setup
 
-
-Live preview
-Use case description
-Integration code
-Success metrics
-
-Templates:
-
-Onboarding Form
-Lead Magnet
-Support Request
-Customer Survey
-Security Assessment
-Feature Request
+3. Conditional Forms
+* Product configuration
+* Service quotes
+* Assessment flows
 
 
-Features
-
-Developer Experience:
-
-TypeScript support
-Custom styling API
-Validation rules
-Event hooks
-Analytics
-
-Platform Support:
-
-Web (React, Vue, Angular)
-Mobile (React Native)
-Native (iOS/Android)
-WordPress plugin
-
-Security:
-
-Bot prevention
-Rate limiting
-GDPR compliance
-Data encryption
-
-
-Use Cases
-
-SaaS Onboarding:
-typescriptCopy// User profile completion
-<Form 
-  id="user-onboarding"
-  steps={['profile', 'preferences', 'team']}
-  onComplete={handleComplete}
-/>
-Enterprise Forms:
-typescriptCopy// Vendor assessment
-<Form
-  id="vendor-assessment"
-  validation="strict"
-  workflow={['submit', 'review', 'approve']}
-/>
-Support System:
-typescriptCopy// Ticket creation
-<Form
-  id="support-ticket"
-  attachments={true}
-  priority={true}
-/>
-
-Pricing
-
-Free:
-
-10K submissions/month
-Basic templates
-Community support
-
-Business ($49/mo):
-
-100K submissions
-Custom templates
-Priority support
-
-Enterprise:
-
-Unlimited submissions
-SSO/SAML
-SLA
-Custom contract
-
-Want more details on any section?
+4. Dynamic Forms
+* Enterprise intake with branching
+* Complex surveys
+* Interactive applications

@@ -22,7 +22,7 @@ export const Header = () => {
 
        <div className="flex gap-4">
          <Button variant="ghost" className="hidden md:inline">
-           Book a demo
+           {"Join Waitlist"}
          </Button>
 
          <div className="my-2">
