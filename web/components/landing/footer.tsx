@@ -89,10 +89,15 @@ export const Footer = () => {
               </p>
             </div>
             <div className="flex gap-20 flex-row">
-              {/*<div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">*/}
-              {/*  <p>Kazakhstan</p>*/}
-              {/*  <p>Almaty</p>*/}
-              {/*</div>*/}
+              <div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
+                {/*<p>*/}
+                {/*  With love from Kazakhstan*/}
+                {/*  {" "}*/}
+                {/*  <span className="text-lg">*/}
+                {/*    🇰🇿*/}
+                {/*  </span>*/}
+                {/*</p>*/}
+              </div>
               <div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
                 <Link href="/">Terms of service</Link>
                 <Link href="/">Privacy Policy</Link>

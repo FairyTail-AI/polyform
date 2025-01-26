@@ -12,16 +12,11 @@ import {ShimmerButton} from "@/components/ui/shimmer-button";
 
 export const Hero = () => {
   const flippingWords: Array<string> = [
-   'Customer Onboarding',
-   'Product Signup',
-   'Application Form',
-   'Payment Flow',
-   'Order Request',
-   'Contact Form',
-   'Health Assessment',
-   'Job Application',
-   'Service Request',
-   'Membership Form'
+   'Newsletter signup',
+   'Contact forms',
+   'Onboarding flows',
+   'Assessment flows',
+   'Custom workflows',
   ];
 
   return (
