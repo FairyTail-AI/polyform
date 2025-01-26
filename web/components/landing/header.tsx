@@ -11,7 +11,7 @@ export const Header = () => {
    <header className="fixed top-0 left-0 z-40 w-full bg-background">
      <div
        className={cn(
-         "container mx-auto min-h-20",
+         "container mx-auto px-4 min-h-20",
          "flex flex-row items-center justify-between",
          "gap-4",
        )}
@@ -21,8 +21,8 @@ export const Header = () => {
        </div>
 
        <div className="flex gap-4">
-         <Button variant="ghost" className="hidden md:inline">
-           {"Join Waitlist"}
+         <Button variant="outline">
+           {"Request Demo"}
          </Button>
 
          <div className="my-2">

@@ -26,13 +26,13 @@ export const Hero = () => {
 
   return (
     <div className="w-full py-20 lg:py-40">
-      <div className="container mx-auto">
+      <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0.0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{
             delay: 0.3,
-            duration: 0.8,
+            duration: 0.3,
             ease: "easeInOut",
           }}
           className="grid grid-cols-1 gap-8 items-center md:grid-cols-2"

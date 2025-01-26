@@ -10,7 +10,7 @@ const FeatureCard = ({ title, description }: { title: string, description: strin
 
 export const Feature = () => (
  <div className="w-full py-20 lg:py-40">
-   <div className="container mx-auto">
+   <div className="container mx-auto px-4">
      <div className="flex flex-col gap-10">
        <div className="flex gap-4 flex-col items-start">
          <Badge variant="landing">

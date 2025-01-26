@@ -19,7 +19,7 @@ export const ShimmerButton = React.forwardRef<
   (
     {
       shimmerColor = "#ffffff",
-      shimmerSize = "0.05em",
+      shimmerSize = "0.1em",
       shimmerDuration = "3s",
       borderRadius = "8px",
       background = "rgba(0, 0, 0, 1)",
@@ -43,7 +43,7 @@ export const ShimmerButton = React.forwardRef<
         }
         className={cn(
           "group relative z-0 flex cursor-pointer items-center justify-center overflow-hidden whitespace-nowrap border border-white/10 px-8 h-10 text-white [background:var(--bg)] [border-radius:var(--radius)] dark:text-black",
-          "transform-gpu transition-transform duration-300 ease-in-out active:translate-y-px",
+          "transform-gpu transition-transform duration-300 ease-in-out active:translate-y-px text-sm",
           className,
         )}
         ref={ref}
