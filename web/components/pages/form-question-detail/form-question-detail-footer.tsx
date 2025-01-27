@@ -1,29 +1,28 @@
-import {cn} from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import * as React from "react";
-import {FormQuestionRead, PublicFormQuestionRead} from "@/types/generated";
-import {useParams, useRouter} from "next/navigation";
-import {useCreateFormSubmission} from "@/hooks/form-submission/use-create-form-submission";
-import {FormDataType, getFormDataKey} from "@/lib/form-data-helper";
-import {useLocalStorage} from "@mantine/hooks";
-import {toast} from "sonner";
-import {Loader2} from "lucide-react";
-import {useMemo} from "react";
+import { FormQuestionRead, PublicFormQuestionRead } from "@/types/generated";
+import { Loader2 } from "lucide-react";
+import { useCreateFormSubmission } from "@/hooks/form-submission/use-create-form-submission";
+import { FormDataType, getFormDataKey } from "@/lib/form-data-helper";
+import { useLocalStorage } from "@mantine/hooks";
+import { toast } from "sonner";
 
 interface FormQuestionDetailFooterProps {
   question: FormQuestionRead | PublicFormQuestionRead;
+  formSlug?: string;
   readonly?: boolean;
+  onNext?: () => void;
+  onSubmitSuccess?: () => void;
 }
 
 export default function FormQuestionDetailFooter({
   question,
+  formSlug,
   readonly = false,
+  onNext,
+  onSubmitSuccess,
 }: FormQuestionDetailFooterProps) {
-  const router = useRouter()
-  const params = useParams()
-
-  const formSlug = params.formSlug as string;
-
-  const formSubmitMutation = useCreateFormSubmission(formSlug)
+  const formSubmitMutation = useCreateFormSubmission(formSlug);
 
   const formDataKey = getFormDataKey(question.form_id);
 
@@ -31,28 +30,23 @@ export default function FormQuestionDetailFooter({
     key: formDataKey
   })
 
-  const buttonTitle = useMemo(() => {
-    if (readonly) {
-      return "Continue"
-    }
-
-    return question.next_question_id ? "Continue" : "Submit"
-  }, [readonly, question]);
+  const buttonTitle = question.next_question_id ? "Continue" : "Submit";
+  const isSubmitting = formSubmitMutation.isPending;
 
   const handleSubmit = () => {
     if (question.next_question_id) {
-      router.push(`/r/${formSlug}?q=${question.next_question_id}`)
+      onNext?.();
     } else {
       formSubmitMutation.mutate(formData, {
         onError: (e) => {
           toast.error("Submit form error", {
             description: e.response?.data.detail as string,
-          })
+          });
         },
         onSuccess: () => {
-          removeFormData()
-          router.push(`/r/${formSlug}`)
-          // TODO handle successful submit statement
+          removeFormData();
+          onSubmitSuccess?.();
+          // Optionally navigate or show success message
         }
       });
     }
@@ -66,7 +60,7 @@ export default function FormQuestionDetailFooter({
         "border-t border-sidebar-border"
       )}
     >
-      <div className="container mx-auto px-4 flex flex-col flex-1 items-center gap-2">
+      <div className="container mx-auto px-4 flex justify-center gap-4">
         <button
           className={cn(
             "shadow-[inset_0_0_0_2px_#616467]",
@@ -77,14 +71,14 @@ export default function FormQuestionDetailFooter({
             "flex gap-2"
           )}
           onClick={handleSubmit}
-          disabled={readonly || formSubmitMutation.isPending}
+          disabled={readonly || isSubmitting}
         >
-          {formSubmitMutation.isPending && (
+          {isSubmitting && (
             <Loader2 className="animate-spin"/>
           )}
           {buttonTitle}
         </button>
       </div>
     </footer>
-  )
+  );
 }

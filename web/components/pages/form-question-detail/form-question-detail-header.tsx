@@ -1,9 +1,23 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
 import {env} from "@/env.mjs";
+import {Button} from "@/components/ui/button";
+import {ArrowLeft} from "lucide-react";
 
-export default function FormQuestionDetailHeader() {
-  const PRODUCTION_URL = env.NEXT_PUBLIC_BASE_CLIENT_URL
+interface FormQuestionDetailHeaderProps {
+  onPrevious?: () => void;
+  showPrevious?: boolean;
+  isSubmitted?: boolean;
+  readonly?: boolean;
+}
+
+export default function FormQuestionDetailHeader({
+  onPrevious,
+  showPrevious = true,
+  isSubmitted = false,
+  readonly = false,
+}: FormQuestionDetailHeaderProps) {
+  const PRODUCTION_URL = env.NEXT_PUBLIC_BASE_CLIENT_URL;
 
   return (
     <header
@@ -12,25 +26,26 @@ export default function FormQuestionDetailHeader() {
         "h-16 border-b border-sidebar-border"
       )}
     >
-      <div className="container mx-auto px-4">
+      <div className="container grid grid-cols-3 px-4 gap-4 mx-auto items-center">
+        {(!isSubmitted && showPrevious) && (
+          <Button
+            variant="outline"
+            className="size-10 rounded-full"
+            onClick={onPrevious}
+            disabled={readonly}
+          >
+            <ArrowLeft className="!size-5" />
+          </Button>
+        )}
 
-        <div
-          className={cn(
-            "inline-flex items-center max-w-40 gap-1",
-            "mx-auto"
-          )}
+        <a
+          href={PRODUCTION_URL}
+          className="col-start-2 text-neutral-700 text-xl text-center font-medium hover:underline underline-offset-2"
         >
-          <span className="text-sm font-light text-neutral-500">
-            Powered by
-          </span>
-          {" "}
-          <a href={PRODUCTION_URL} className="text-neutral-700 text-sm font-medium hover:underline underline-offset-2">
-            Polyform
-          </a>
-        </div>
+          Polyform
+        </a>
 
       </div>
-
     </header>
   )
 }

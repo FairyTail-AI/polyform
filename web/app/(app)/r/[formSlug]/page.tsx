@@ -14,5 +14,10 @@ export default function PublishedFormBySlugPage() {
     return <LoaderFull />
   }
   
-  return <PublishedFormQuestions formQuestionsData={formQuestionsData} />
+  return (
+    <PublishedFormQuestions
+      formSlug={formSlug}
+      formQuestionsData={formQuestionsData}
+    />
+  )
 }
