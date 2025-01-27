@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {cn} from "@/lib/utils";
-import {Separator} from "@/components/ui/separator";
+// import {Separator} from "@/components/ui/separator";
 
 export const Header = () => {
 
