@@ -71,7 +71,7 @@ export const FAQ = () => (
                Can I customize form styling?
              </AccordionTrigger>
              <AccordionContent>
-               Absolutely! PolyForm forms can be styled using any CSS framework, and we provide built-in themes that match popular design systems.
+               Absolutely! PolyForm forms can be styled using any CSS, and we provide built-in themes that match popular design systems.
              </AccordionContent>
            </AccordionItem>
 
