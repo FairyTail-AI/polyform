@@ -1,0 +1,1 @@
+export const WAITLIST_FORM_URL = "https://thepolyform.com/r/polyform-waitlist";

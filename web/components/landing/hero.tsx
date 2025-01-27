@@ -8,6 +8,7 @@ import {FlipWords} from "@/components/ui/flip-words";
 import {cn} from "@/lib/utils";
 import Link from "next/link";
 import {ShimmerButton} from "@/components/ui/shimmer-button";
+import { WAITLIST_FORM_URL } from "@/lib/external-variables";
 
 
 export const Hero = () => {
@@ -59,13 +60,13 @@ export const Hero = () => {
                   Try Beta
                 </Link>
               </Button>
-                <Link
-                  href="/#waitlist"
-                >
-                  <ShimmerButton className="inline-flex gap-4 items-center">
-                    Join Waitlist <MoveRight className="w-4 h-4" />
-                  </ShimmerButton>
-                </Link>
+              <a
+                href={WAITLIST_FORM_URL}
+              >
+                <ShimmerButton className="inline-flex gap-4 items-center">
+                  Join Waitlist <MoveRight className="w-4 h-4" />
+                </ShimmerButton>
+              </a>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-8">

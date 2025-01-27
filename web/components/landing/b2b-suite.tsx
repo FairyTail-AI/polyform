@@ -1,7 +1,7 @@
 import {Badge} from "@/components/ui/badge";
 import {MoveRight} from "lucide-react";
-import Link from "next/link";
 import {ShimmerButton} from "@/components/ui/shimmer-button";
+import { WAITLIST_FORM_URL } from "@/lib/external-variables";
 
 export const B2BSuite = () => (
   <div className="w-full py-10 lg:py-40">
@@ -21,14 +21,14 @@ export const B2BSuite = () => (
        </div>
 
        <div className="flex flex-row gap-4">
-        <ShimmerButton>
-          <Link
-            href="/#waitlist"
-            className="inline-flex gap-4 items-center"
-          >
-            Join Waitlist <MoveRight className="w-4 h-4" />
-          </Link>
-        </ShimmerButton>
+         <a
+           href={WAITLIST_FORM_URL}
+           className="inline-flex gap-4 items-center"
+         >
+           <ShimmerButton>
+             Join Waitlist <MoveRight className="w-4 h-4" />
+           </ShimmerButton>
+         </a>
        </div>
      </div>
    </div>
