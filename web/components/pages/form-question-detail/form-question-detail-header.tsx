@@ -1,8 +1,9 @@
 import {cn} from "@/lib/utils";
 import * as React from "react";
-import {PRODUCTION_URL} from "@/lib/variables";
+import {env} from "@/env.mjs";
 
 export default function FormQuestionDetailHeader() {
+  const PRODUCTION_URL = env.NEXT_PUBLIC_BASE_CLIENT_URL
 
   return (
     <header
@@ -23,7 +24,7 @@ export default function FormQuestionDetailHeader() {
             Powered by
           </span>
           {" "}
-          <a href={PRODUCTION_URL} className="text-sm font-bold hover:underline hover:underline-offset-2">
+          <a href={PRODUCTION_URL} className="text-neutral-700 text-sm font-medium hover:underline underline-offset-2">
             Polyform
           </a>
         </div>

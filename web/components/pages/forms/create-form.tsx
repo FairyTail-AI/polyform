@@ -16,7 +16,7 @@ interface FormValues {
   slug: string | null;
 }
 
-const MEMORABLE_URL_EXAMPLE = `${env.NEXT_PUBLIC_BASE_CLIENT_URL}/my-awesome-form`;
+const MEMORABLE_URL_EXAMPLE = `${env.NEXT_PUBLIC_BASE_CLIENT_URL}/r/my-awesome-form`;
 
 interface CreateFormProps {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
