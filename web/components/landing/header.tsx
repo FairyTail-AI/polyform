@@ -21,13 +21,13 @@ export const Header = () => {
        </div>
 
        <div className="flex gap-4">
-         <Button variant="outline">
-           {"Request Demo"}
-         </Button>
+         {/*<Button variant="outline">*/}
+         {/*  {"Request Demo"}*/}
+         {/*</Button>*/}
 
-         <div className="my-2">
-           <Separator orientation="vertical" />
-         </div>
+         {/*<div className="my-2">*/}
+         {/*  <Separator orientation="vertical" />*/}
+         {/*</div>*/}
 
          <Button>
            <Link href="/login">
