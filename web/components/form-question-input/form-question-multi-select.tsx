@@ -62,9 +62,9 @@ export default function FormQuestionMultiSelect({
            )}
          >
            <div
-             className="flex items-center w-full"
+             className="flex items-center w-full gap-2"
            >
-             <span className="flex flex-1 text-xl">
+             <span className="flex flex-1 text-lg md:text-xl">
                {o.label}
              </span>
 

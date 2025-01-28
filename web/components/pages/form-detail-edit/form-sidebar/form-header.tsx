@@ -19,7 +19,7 @@ export default function FormHeader({
       <div className="flex flex-1 items-center gap-2 px-3">
         <SidebarTrigger/>
         <Separator orientation="vertical" className="mr-2 h-4"/>
-        <Breadcrumb>
+        <Breadcrumb >
           <BreadcrumbList>
             <BreadcrumbLink href="/forms">
               Forms
@@ -27,6 +27,10 @@ export default function FormHeader({
             <BreadcrumbSeparator/>
             <BreadcrumbLink href={`/forms/${formData.form_id}`} className="line-clamp-1">
               {formData.title}
+            </BreadcrumbLink>
+            <BreadcrumbSeparator/>
+            <BreadcrumbLink href={`/forms/${formData.form_id}/edit`} className="line-clamp-1">
+              Edit
             </BreadcrumbLink>
           </BreadcrumbList>
         </Breadcrumb>

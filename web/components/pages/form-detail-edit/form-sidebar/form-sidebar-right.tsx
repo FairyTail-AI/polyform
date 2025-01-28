@@ -8,7 +8,6 @@ import {
 // import {useAuth} from "@/context/auth-context";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
 import SidebarGroupQuestion from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question";
-import FormThemeEditDrawer from "@/components/pages/form-detail-edit/form-theme-edit-drawer";
 
 export function FormSidebarRight({
   ...props
@@ -34,7 +33,7 @@ export function FormSidebarRight({
         )}
       </SidebarContent>
       <SidebarFooter>
-        <FormThemeEditDrawer  />
+        {/*<FormThemeEditDrawer  />*/}
       </SidebarFooter>
     </Sidebar>
   )

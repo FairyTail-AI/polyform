@@ -10,6 +10,7 @@ import {
 } from "@/components/form-question-input";
 import FormQuestionDetailFooter from "@/components/pages/form-question-detail/form-question-detail-footer";
 import { Check } from "lucide-react";
+import { motion } from 'framer-motion';
 
 interface PublishedFormQuestionsProps {
   formQuestionsData: PublicFormQuestionRead[];
@@ -37,7 +38,7 @@ const PublishedFormQuestions = ({ formQuestionsData, formSlug }: PublishedFormQu
   };
 
   return (
-    <section className="relative min-h-svh">
+    <section className="relative">
       {activeQuestionData && (
         <>
           <FormQuestionDetailHeader
@@ -64,51 +65,63 @@ const PublishedFormQuestions = ({ formQuestionsData, formSlug }: PublishedFormQu
 
           {!isSubmitted && (
             <>
-              <div className="container mx-auto px-4 pb-24">
-                <div className="max-w-[552px] flex flex-col mx-auto">
-                  <FormQuestionDetailTitle question={activeQuestionData}/>
+            <motion.div
+              key={activeQuestionData.question_id}
+              initial={{opacity: 0.0, y: 40}}
+              whileInView={{opacity: 1, y: 0}}
+              transition={{
+                delay: 0.2,
+                duration: 0.2,
+                ease: "easeInOut",
+              }}
+              className="container mx-auto px-4 pb-24"
+            >
+            <div className="max-w-[552px] flex flex-col mx-auto">
+              <FormQuestionDetailTitle question={activeQuestionData}/>
 
-                  <div className="my-10 w-full">
-                    {activeQuestionData.type === "text" && (
-                      <FormQuestionTextInput
-                        question={activeQuestionData}
-                        useStoreValue
-                      />
-                    )}
-                    {activeQuestionData.type === "number" && (
-                      <FormQuestionNumberInput
-                        question={activeQuestionData}
-                        useStoreValue
-                      />
-                    )}
-                    {activeQuestionData.type === "select" && (
-                      <FormQuestionOneSelect
-                        question={activeQuestionData}
-                        useStoreValue
-                      />
-                    )}
-                    {activeQuestionData.type === "multi_select" && (
-                      <FormQuestionMultiSelect
-                        question={activeQuestionData}
-                        useStoreValue
-                      />
-                    )}
-                  </div>
-                </div>
+              <div className="my-10 w-full">
+                {activeQuestionData.type === "text" && (
+                  <FormQuestionTextInput
+                    question={activeQuestionData}
+                    useStoreValue
+                  />
+                )}
+                {activeQuestionData.type === "number" && (
+                  <FormQuestionNumberInput
+                    question={activeQuestionData}
+                    useStoreValue
+                  />
+                )}
+                {activeQuestionData.type === "select" && (
+                  <FormQuestionOneSelect
+                    question={activeQuestionData}
+                    useStoreValue
+                  />
+                )}
+                {activeQuestionData.type === "multi_select" && (
+                  <FormQuestionMultiSelect
+                    question={activeQuestionData}
+                    useStoreValue
+                  />
+                )}
               </div>
+            </div>
+            </motion.div>
 
-              <FormQuestionDetailFooter
-                question={activeQuestionData}
-                formSlug={formSlug}
-                onNext={handleNext}
-                onSubmitSuccess={handleSubmitSuccess}
-              />
-            </>
-          )}
+            <FormQuestionDetailFooter
+            question={activeQuestionData}
+          formSlug={formSlug}
+          onNext={handleNext}
+          onSubmitSuccess={handleSubmitSuccess}
+        />
         </>
-      )}
-    </section>
-  );
+        )}
+    </>
+  )
+}
+</section>
+)
+  ;
 };
 
 export default PublishedFormQuestions;
