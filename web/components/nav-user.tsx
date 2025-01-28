@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  BadgeCheck,
   // BadgeCheck,
   // Bell,
   LogOut,
@@ -15,9 +16,11 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   // DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
+  // DropdownMenuLabel,
+  DropdownMenuSeparator,
   // DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -34,6 +37,7 @@ import {
 import {UserRead} from "@/types/generated";
 import {useAuth} from "@/context/auth-context";
 import {cn} from "@/lib/utils";
+import Link from "next/link";
 
 export function NavUser({
   user,
@@ -58,7 +62,7 @@ export function NavUser({
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
-                <AvatarFallback className="rounded-lg">
+                <AvatarFallback className="bg-neutral-800 rounded-full text-white">
                   {avatarFallbackText}
                 </AvatarFallback>
               </Avatar>
@@ -86,26 +90,6 @@ export function NavUser({
             align="end"
             sideOffset={4}
           >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  {/*<AvatarImage src={user.avatar} alt={user.name} />*/}
-                  <AvatarFallback className="rounded-lg">
-                    {avatarFallbackText}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  {fullName && (
-                    <span className="truncate font-semibold">
-                      {fullName}
-                    </span>
-                  )}
-                  <span className="truncate text-xs">
-                    {user.email}
-                  </span>
-                </div>
-              </div>
-            </DropdownMenuLabel>
             {/*<DropdownMenuSeparator />*/}
             {/*<DropdownMenuGroup>*/}
             {/*  <DropdownMenuItem>*/}
@@ -114,11 +98,13 @@ export function NavUser({
             {/*  </DropdownMenuItem>*/}
             {/*</DropdownMenuGroup>*/}
             {/*<DropdownMenuSeparator />*/}
-            {/*<DropdownMenuGroup>*/}
-            {/*  <DropdownMenuItem>*/}
-            {/*    <BadgeCheck />*/}
-            {/*    Account*/}
-            {/*  </DropdownMenuItem>*/}
+            <DropdownMenuGroup>
+              <DropdownMenuItem asChild className='cursor-pointer'>
+                <Link href="/account">
+                  <BadgeCheck />
+                  Account
+                </Link>
+              </DropdownMenuItem>
             {/*  <DropdownMenuItem>*/}
             {/*    <ComponentPlaceholderIcon />*/}
             {/*    Billing*/}
@@ -127,8 +113,8 @@ export function NavUser({
             {/*    <Bell />*/}
             {/*    Notifications*/}
             {/*  </DropdownMenuItem>*/}
-            {/*</DropdownMenuGroup>*/}
-            {/*<DropdownMenuSeparator />*/}
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
             <DropdownMenuItem onClick={logout}>
               <LogOut />
               Log out
