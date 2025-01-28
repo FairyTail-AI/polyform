@@ -11,7 +11,7 @@ export default function FormQuestionDetailTitle({ question }: FormQuestionDetail
   const isHelpTextVisible = helpTextVisibleArray.includes(question.type);
 
   return (
-    <div>
+    <div className="grid gap-4">
       <h3
         className={cn(
           "mt-14 scroll-m-20 text-3xl md:text-4xl font-medium tracking-tight",
@@ -21,7 +21,7 @@ export default function FormQuestionDetailTitle({ question }: FormQuestionDetail
         {question.title}
       </h3>
       {isHelpTextVisible && question.help_text && (
-        <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
+        <p className="text-sidebar-foreground/70 text-center font-normal">
           {question.help_text}
         </p>
       )}

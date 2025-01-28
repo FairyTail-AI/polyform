@@ -67,13 +67,13 @@ export default function FormQuestionTextInput({
               "border-none",
               // "border-t-0 border-x-0 border-b-2 border-foreground",
               "rounded-none shadow-none",
-              "text-5xl text-center"
+              "text-3xl md:text-5xl text-center"
             )}
             {...inputProps}
           />
         </div>
         {question.help_text && (
-          <p className="text-sidebar-foreground/70 text-center leading-10 font-normal">
+          <p className="text-sidebar-foreground/70 text-center font-normal mt-2">
             {question.help_text}
           </p>
         )}
