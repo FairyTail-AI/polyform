@@ -40,6 +40,7 @@ export default function FormQuestionPreviewerToolbar() {
           </TabsTrigger>
           <TabsTrigger
             value="logic"
+            disabled
             className="h-[1.45rem] rounded-sm px-2 text-xs"
           >
             Logic
