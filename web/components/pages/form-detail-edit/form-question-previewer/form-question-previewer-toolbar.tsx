@@ -38,20 +38,20 @@ export default function FormQuestionPreviewerToolbar() {
           >
             Content
           </TabsTrigger>
-          <TabsTrigger
-            value="logic"
-            disabled
-            className="h-[1.45rem] rounded-sm px-2 text-xs"
-          >
-            Logic
-          </TabsTrigger>
-          <TabsTrigger
-            disabled
-            value="settings"
-            className="h-[1.45rem] rounded-sm px-2 text-xs"
-          >
-            Settings
-          </TabsTrigger>
+          {/*<TabsTrigger*/}
+          {/*  value="logic"*/}
+          {/*  disabled*/}
+          {/*  className="h-[1.45rem] rounded-sm px-2 text-xs"*/}
+          {/*>*/}
+          {/*  Logic*/}
+          {/*</TabsTrigger>*/}
+          {/*<TabsTrigger*/}
+          {/*  disabled*/}
+          {/*  value="settings"*/}
+          {/*  className="h-[1.45rem] rounded-sm px-2 text-xs"*/}
+          {/*>*/}
+          {/*  Settings*/}
+          {/*</TabsTrigger>*/}
         </TabsList>
       </Tabs>
 
