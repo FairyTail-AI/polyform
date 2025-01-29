@@ -1,17 +1,23 @@
 import { Header } from "./header";
-import { Hero } from "./hero";
+import { Hero, JOINWAITLIST_ANCHOR } from "./hero";
+import { Features, FEATURES_ANCHOR } from "./features";
+import { FAQ, FAQ_ANCHOR } from "./faq";
+import { B2BSuite, B2BSUITE_ANCHOR  } from "./b2b-suite";
+import { UseCases, USECASES_ANCHOR } from "./use-cases";
 import { Footer } from "./footer";
-import { Feature } from "./features";
-import { FAQ } from "./faq";
-import { B2BSuite } from "./b2b-suite";
-import { UseCases } from "./use-cases";
 
 export {
   Hero,
   Header,
   Footer,
-  Feature,
+  Features,
   FAQ,
   B2BSuite,
   UseCases,
+
+  JOINWAITLIST_ANCHOR,
+  FEATURES_ANCHOR,
+  FAQ_ANCHOR,
+  B2BSUITE_ANCHOR,
+  USECASES_ANCHOR,
 };

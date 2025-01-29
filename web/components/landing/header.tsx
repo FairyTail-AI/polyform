@@ -1,8 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+// import Link from "next/link";
 import {cn} from "@/lib/utils";
+import {WAITLIST_FORM_URL} from "@/lib/external-variables";
 // import {Separator} from "@/components/ui/separator";
 
 export const Header = () => {
@@ -29,11 +30,19 @@ export const Header = () => {
          {/*  <Separator orientation="vertical" />*/}
          {/*</div>*/}
 
-         <Button>
-           <Link href="/login">
-             Login
-           </Link>
-         </Button>
+         {/*<Button>*/}
+         {/*  <Link href="/login">*/}
+         {/*    Login*/}
+         {/*  </Link>*/}
+         {/*</Button>*/}
+
+         <a
+           href={WAITLIST_FORM_URL}
+         >
+           <Button variant="outline">
+             Request Demo
+           </Button>
+         </a>
        </div>
      </div>
    </header>

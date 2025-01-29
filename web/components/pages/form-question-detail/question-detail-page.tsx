@@ -12,7 +12,6 @@ import {
 } from "@/components/form-question-input";
 import FormQuestionDetailFooter from "@/components/pages/form-question-detail/form-question-detail-footer";
 import FormQuestionDetailTitle from "@/components/pages/form-question-detail/form-question-detail-title";
-import { motion } from "framer-motion";
 
 interface FormDetailPageProps {
   formQuestionData: FormQuestionRead
@@ -23,15 +22,7 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
     <section className="relative">
       <FormQuestionDetailHeader readonly />
 
-      <motion.div
-        key={formQuestionData.question_id}
-        initial={{ opacity: 0.0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.2,
-          duration: 0.2,
-          ease: "easeInOut",
-        }}
+      <div
         className="container mx-auto px-4 pb-24"
       >
 
@@ -56,7 +47,7 @@ export default function QuestionDetailPage({ formQuestionData }: FormDetailPageP
           </div>
         </div>
 
-      </motion.div>
+      </div>
 
       <FormQuestionDetailFooter question={formQuestionData} readonly />
     </section>

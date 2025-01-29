@@ -24,8 +24,13 @@ const FAQ_ITEMS = [
   }
 ];
 
+export const FAQ_ANCHOR = "FAQ";
+
 export const FAQ = () => (
- <div className="w-full py-10 lg:py-40">
+ <section
+   id={FAQ_ANCHOR}
+   className="w-full py-10 lg:py-40"
+ >
    <div className="container mx-auto px-4">
      <div className="flex flex-col gap-10">
        <div className="flex text-center justify-center items-center gap-4 flex-col">
@@ -37,7 +42,7 @@ export const FAQ = () => (
            <h4 className="text-3xl md:text-5xl tracking-tighter max-w-xl text-center font-regular">
              Frequently Asked Questions
            </h4>
-           <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl text-center">
+           <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl text-center text-pretty">
              Everything you need to know about Polyform and how it can help you build better forms
            </p>
          </div>
@@ -61,5 +66,5 @@ export const FAQ = () => (
        </div>
      </div>
    </div>
- </div>
+ </section>
 );

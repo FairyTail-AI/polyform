@@ -1,6 +1,6 @@
 "use client"
 
-import {Home, Rows2, Settings} from "lucide-react"
+import {Home, Rows2} from "lucide-react"
 
 import {
   Sidebar,
@@ -26,11 +26,6 @@ const items = [
     title: "Forms",
     url: "/forms",
     icon: Rows2,
-  },
-  {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
   },
 ]
 

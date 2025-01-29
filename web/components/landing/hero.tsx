@@ -8,18 +8,23 @@ import {cn} from "@/lib/utils";
 import {ShimmerButton} from "@/components/ui/shimmer-button";
 import { WAITLIST_FORM_URL } from "@/lib/external-variables";
 
+export const JOINWAITLIST_ANCHOR = "JoinWaitlist";
 
 export const Hero = () => {
   const flippingWords: Array<string> = [
-   'Newsletter signup',
    'Contact forms',
-   'Onboarding flows',
-   'Assessment flows',
-   'Custom workflows',
+   'Lead capture',
+   'Registration forms',
+   'Feedback surveys',
+   'Job applications',
+   'Payment forms',
+   'Newsletter signup',
+   'Booking forms',
+   'Support requests'
   ];
 
   return (
-    <div className="w-full mt-20 py-10 lg:py-40 lg:mt-0">
+    <section id={JOINWAITLIST_ANCHOR} className="w-full mt-20 py-10 lg:py-40 lg:mt-0">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0.0, y: 40 }}
@@ -74,6 +79,6 @@ export const Hero = () => {
           </div>
         </motion.div>
       </div>
-    </div>
+    </section>
   )
 };
