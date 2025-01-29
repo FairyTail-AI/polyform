@@ -33,32 +33,32 @@ export const Footer = () => {
       title: "Product",
       description: "",
       items: [
-        {
-          title: "Login",
-          href: "/login",
-        },
-        {
-          title: "Register",
-          href: "/register",
-        },
-        {
-          title: "Form Builder",
-          href: "/forms",
-        },
-        {
-          title: "Form Templates",
-          href: "/forms",
-        },
+        // {
+        //   title: "Login",
+        //   href: "/login",
+        // },
+        // {
+        //   title: "Register",
+        //   href: "/register",
+        // },
+        // {
+        //   title: "Form Builder",
+        //   href: "/forms",
+        // },
+        // {
+        //   title: "Form Templates",
+        //   href: "/forms",
+        // },
       ],
     },
     {
       title: "Company",
       description: "",
       items: [
-        {
-          title: "About us",
-          href: "/about",
-        },
+        // {
+        //   title: "About us",
+        //   href: "/about",
+        // },
         // {
         //   title: "Fundraising",
         //   href: "/fundraising",
@@ -67,10 +67,10 @@ export const Footer = () => {
         //   title: "Investors",
         //   href: "/investors",
         // },
-        {
-          title: "Contact us",
-          href: "/contact",
-        },
+        // {
+        //   title: "Contact us",
+        //   href: "/contact",
+        // },
       ],
     },
   ];

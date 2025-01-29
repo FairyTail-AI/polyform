@@ -1,12 +1,10 @@
 'use client'
 
 import { MoveRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import {FlipWords} from "@/components/ui/flip-words";
 import {cn} from "@/lib/utils";
-import Link from "next/link";
 import {ShimmerButton} from "@/components/ui/shimmer-button";
 import { WAITLIST_FORM_URL } from "@/lib/external-variables";
 
@@ -51,15 +49,15 @@ export const Hero = () => {
                 Build your next
                 <FlipWords words={flippingWords} />
                 {'\n'}
-                with PolyForm: cross-platform form builder for developers
+                with Polyform: cross-platform form builder for developers
               </div>
             </div>
             <div className="flex flex-row gap-4">
-              <Button size="lg" className="gap-4" variant="outline">
-                <Link href="/login">
-                  Try Beta
-                </Link>
-              </Button>
+              {/*<Button size="lg" className="gap-4" variant="outline">*/}
+              {/*  <Link href="/login">*/}
+              {/*    Try Beta*/}
+              {/*  </Link>*/}
+              {/*</Button>*/}
               <a
                 href={WAITLIST_FORM_URL}
               >

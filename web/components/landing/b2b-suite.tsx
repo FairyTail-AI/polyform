@@ -16,7 +16,7 @@ export const B2BSuite = () => (
            The easy solution to multi-tenancy
          </h3>
          <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl">
-           PolyForm has all the features you need to onboard and manage forms across organizations in your multi-tenant SaaS application.
+           Polyform has all the features you need to onboard and manage forms across organizations in your multi-tenant SaaS application.
          </p>
        </div>
 

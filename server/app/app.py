@@ -21,7 +21,7 @@ from config import (
     IS_PRODUCTION_ENV,
 )
 
-app_configs = {"title": "PolyForm API"}
+app_configs = {"title": "Polyform API"}
 
 if IS_PRODUCTION_ENV:
     app_configs["openapi_url"] = None
