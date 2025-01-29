@@ -1,4 +1,4 @@
-# PolyForm
+# Polyform
 
 Form complexity levels from simple to advanced:
 

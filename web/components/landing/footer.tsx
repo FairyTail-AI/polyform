@@ -1,4 +1,5 @@
 import Link from "next/link";
+import {B2BSUITE_ANCHOR, FAQ_ANCHOR, FEATURES_ANCHOR, JOINWAITLIST_ANCHOR, USECASES_ANCHOR} from "@/components/landing";
 
 export const Footer = () => {
   const navigationItems = [
@@ -8,24 +9,24 @@ export const Footer = () => {
       description: "",
       items: [
         {
+          title: "Join Waitlist",
+          href: `/#${JOINWAITLIST_ANCHOR}`,
+        },
+        {
           title: "Features",
-          href: "/",
+          href: `/#${FEATURES_ANCHOR}`,
         },
         {
           title: "Use Cases",
-          href: "/",
+          href: `/#${USECASES_ANCHOR}`,
         },
         {
-          title: "Developer Experience",
-          href: "/",
+          title: "B2B Suite",
+          href: `/#${B2BSUITE_ANCHOR}`,
         },
         {
-          title: "Platform Support",
-          href: "/",
-        },
-        {
-          title: "Join Waitlist",
-          href: "/",
+          title: "FAQ",
+          href: `/#${FAQ_ANCHOR}`,
         },
       ]
     },
@@ -33,32 +34,32 @@ export const Footer = () => {
       title: "Product",
       description: "",
       items: [
-        {
-          title: "Login",
-          href: "/login",
-        },
-        {
-          title: "Register",
-          href: "/register",
-        },
-        {
-          title: "Form Builder",
-          href: "/forms",
-        },
-        {
-          title: "Form Templates",
-          href: "/forms",
-        },
+        // {
+        //   title: "Login",
+        //   href: "/login",
+        // },
+        // {
+        //   title: "Register",
+        //   href: "/register",
+        // },
+        // {
+        //   title: "Form Builder",
+        //   href: "/forms",
+        // },
+        // {
+        //   title: "Form Templates",
+        //   href: "/forms",
+        // },
       ],
     },
     {
       title: "Company",
       description: "",
       items: [
-        {
-          title: "About us",
-          href: "/about",
-        },
+        // {
+        //   title: "About us",
+        //   href: "/about",
+        // },
         // {
         //   title: "Fundraising",
         //   href: "/fundraising",
@@ -67,10 +68,10 @@ export const Footer = () => {
         //   title: "Investors",
         //   href: "/investors",
         // },
-        {
-          title: "Contact us",
-          href: "/contact",
-        },
+        // {
+        //   title: "Contact us",
+        //   href: "/contact",
+        // },
       ],
     },
   ];

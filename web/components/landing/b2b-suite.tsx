@@ -3,8 +3,10 @@ import {MoveRight} from "lucide-react";
 import {ShimmerButton} from "@/components/ui/shimmer-button";
 import { WAITLIST_FORM_URL } from "@/lib/external-variables";
 
+export const B2BSUITE_ANCHOR = "B2BSuite"
+
 export const B2BSuite = () => (
-  <div className="w-full py-10 lg:py-40">
+  <section id={B2BSUITE_ANCHOR} className="w-full py-10 lg:py-40">
    <div className="container mx-auto">
      <div className="flex flex-col text-center bg-muted rounded-md p-4 lg:p-14 gap-8 items-center">
        <Badge variant="landing">
@@ -16,7 +18,7 @@ export const B2BSuite = () => (
            The easy solution to multi-tenancy
          </h3>
          <p className="text-lg leading-relaxed tracking-tight text-muted-foreground max-w-xl">
-           PolyForm has all the features you need to onboard and manage forms across organizations in your multi-tenant SaaS application.
+           Polyform has all the features you need to onboard and manage forms across organizations in your multi-tenant SaaS application.
          </p>
        </div>
 
@@ -32,5 +34,5 @@ export const B2BSuite = () => (
        </div>
      </div>
    </div>
- </div>
+ </section>
 );

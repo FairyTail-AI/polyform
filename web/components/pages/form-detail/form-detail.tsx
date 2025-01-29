@@ -138,11 +138,11 @@ export default function FormDetail({ formData, defaultTabValue }: FormDetailProp
                   Submissions
                 </Link>
               </TabsTrigger>
-              <TabsTrigger value="settings" asChild>
-                <Link href={`/forms/${formData.form_id}/settings`}>
-                  Settings
-                </Link>
-              </TabsTrigger>
+              {/*<TabsTrigger value="settings" asChild>*/}
+              {/*  <Link href={`/forms/${formData.form_id}/settings`}>*/}
+              {/*    Settings*/}
+              {/*  </Link>*/}
+              {/*</TabsTrigger>*/}
             </TabsList>
             <TabsContent value="overview">
               <FormDetailOverview formId={formData.public_form_id}/>

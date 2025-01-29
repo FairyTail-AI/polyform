@@ -1,6 +1,6 @@
 "use client"
 
-import {Home, Rows2, Settings} from "lucide-react"
+import {Home, Rows2} from "lucide-react"
 
 import {
   Sidebar,
@@ -27,11 +27,6 @@ const items = [
     url: "/forms",
     icon: Rows2,
   },
-  {
-    title: "Settings",
-    url: "/settings",
-    icon: Settings,
-  },
 ]
 
 export function AppSidebar() {
@@ -43,7 +38,7 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>
-            PolyForm AI
+            Polyform
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
