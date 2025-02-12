@@ -25,6 +25,7 @@ engine = create_engine(
     SYNC_SQLALCHEMY_DATABASE_URL,
     pool_size=100,
     max_overflow=20,
+    echo=True,
     # pool_recycle=300,
     # pool_pre_ping=True,
     # pool_use_lifo=True,
@@ -34,6 +35,7 @@ async_engine = create_async_engine(
     ASYNC_SQLALCHEMY_DATABASE_URL,
     pool_size=100,
     max_overflow=20,
+    echo=True,
 )
 async_session = async_sessionmaker(async_engine, expire_on_commit=False)
 
