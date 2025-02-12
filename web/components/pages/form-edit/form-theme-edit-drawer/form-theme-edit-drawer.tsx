@@ -12,8 +12,8 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer"
 import {Label} from "@/components/ui/label";
-import FormThemeColorButton from "@/components/pages/form-detail-edit/form-theme-edit-drawer/form-theme-color-button";
-import FormThemeFontButton from "@/components/pages/form-detail-edit/form-theme-edit-drawer/form-theme-font-button";
+import FormThemeColorButton from "@/components/pages/form-edit/form-theme-edit-drawer/form-theme-color-button";
+import FormThemeFontButton from "@/components/pages/form-edit/form-theme-edit-drawer/form-theme-font-button";
 
 export function FormThemeEditDrawer() {
 

@@ -15,7 +15,7 @@ import {useParams} from "next/navigation";
 import {toast} from "sonner";
 import {FormQuestionCreate, QuestionType} from "@/types/generated";
 import {useCreateFormQuestion} from "@/hooks/form/use-create-form-question";
-import QuestionTypeCard from "@/components/pages/form-detail-edit/form-sidebar/question-type-card";
+import QuestionTypeCard from "@/components/pages/form-edit/form-sidebar/question-type-card";
 import {useDisclosure} from "@mantine/hooks";
 import {
   TEXT_QUESTION_TYPE_MULTI_SELECT_CREATE_PAYLOAD,

@@ -21,46 +21,10 @@ services:
       timeout: 5s
       retries: 5
 
-  polyform-server:
-    build:
-      context: .
-      dockerfile: ./server/Dockerfile
-    env_file:
-      - .env
-    environment:
-      - DB_HOST=postgres
-      - ENVIRONMENT=development
-    volumes:
-      - ./server:/app
-    ports:
-      - "8000:8000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - polyform_network
-
-  polyform-web:
-    build:
-      context: .
-      dockerfile: ./web/Dockerfile
-    env_file:
-      - .env
-    volumes:
-      - ./web:/app
-      - /app/node_modules
-      - /app/.next
-    ports:
-      - "3000:3000"
-    depends_on:
-      - polyform-server
-    networks:
-      - polyform_network
-
 volumes:
   postgres_data:
-    name: polyform_postgres_data_dev
+    name: polyform_postgres_data
 
 networks:
   polyform_network:
-    name: polyform_network_dev
+    name: polyform_network

@@ -2,10 +2,10 @@ import * as React from "react";
 import {SidebarGroup, SidebarSeparator} from "@/components/ui/sidebar";
 import {
   CollapseQuestionGeneralUpdate
-} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-general-update";
+} from "@/components/pages/form-edit/form-sidebar/sidebar-group-question/collapse-question-general-update";
 import {
   CollapseQuestionOptionsUpdate
-} from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question/collapse-question-options-update";
+} from "@/components/pages/form-edit/form-sidebar/sidebar-group-question/collapse-question-options-update";
 import {FormQuestionUpdate, FormQuestionOptionUpdate, FormQuestionRead, QuestionType} from "@/types/generated";
 import {useUpdateQuestion} from "@/hooks/question/use-update-question";
 import {useForm} from "@mantine/form";

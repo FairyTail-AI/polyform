@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/sidebar"
 // import {useAuth} from "@/context/auth-context";
 import {useFormDetailPage} from "@/context/form-detail-page-context";
-import SidebarGroupQuestion from "@/components/pages/form-detail-edit/form-sidebar/sidebar-group-question";
+import SidebarGroupQuestion from "@/components/pages/form-edit/form-sidebar/sidebar-group-question";
 
 export function FormSidebarRight({
   ...props
