@@ -84,7 +84,7 @@ export default function DialogFormCreateQuestionButton() {
       <DialogTrigger asChild>
         <Button className="w-full" loading={isFormLoading}>
           <Plus/>
-          Add Question
+          Add Block
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-2xl">
